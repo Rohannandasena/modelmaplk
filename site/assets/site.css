@@ -353,3 +353,33 @@ footer .wrap{display:grid}
 .btn{border-radius:999px}
 .arrows button{border-radius:50%}
 @media(max-width:900px){.hart{height:380px}.hc1{width:62%}.hc3{width:74%}}
+
+/* readability: larger, darker small text */
+:root{--soft:light-dark(#4F4642,#BDB3AC)}
+body{font-size:17px}
+nav a{font-size:15px;color:var(--ink);opacity:.78}
+nav a:hover,nav a[aria-current=page]{opacity:1}
+.langs button{font-size:15px}
+.hero .sub{font-size:19px;color:var(--soft)}
+.stat span{font-size:15px;color:var(--soft)}
+.hl{font-size:13px;opacity:1}
+.hc2 span span{font-size:14px}
+.hc3 b{font-size:17px}
+.ttag{font-size:13px}
+.tile small{font-size:15px;opacity:.95}
+.head p,.soft{font-size:17px}
+.crown .t{font-size:14px;color:#C9BFB8}
+.crown .r{font-size:15px}
+.crown .s{font-size:14px;color:#C9BFB8}
+.org span{font-size:14px}
+.org .desc{font-size:14px;max-width:34ch}
+.glist span{font-size:15px}
+.legend,.note2{font-size:14px}
+.fcol{font-size:16px}
+.fbase{font-size:14px}
+.g li{font-size:16px}
+ol.steps span{font-size:16px}
+.flags li{font-size:16px}
+.lform label{font-size:14px;color:var(--ink)}
+.chips button,.tools select{font-size:15px}
+.badge{font-size:12px}
