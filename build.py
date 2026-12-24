@@ -752,16 +752,24 @@ def enquiry_card(d):
   <input type="hidden" name="from_name" value="Model Map LK enquiries">
   <input type="hidden" name="academy" value="{e(d["name"])}">
   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-  <label><span data-t="en1">Your name</span><input name="name" required autocomplete="name"></label>
-  <label><span data-t="en2">Phone or WhatsApp</span><input name="phone" type="tel" required autocomplete="tel"></label>
-  <label><span data-t="en3">Age</span><input name="age" type="number" min="5" max="80" required inputmode="numeric"></label>
-  <label class="guard" hidden><span data-t="en4">Parent or guardian name and phone</span><input name="guardian"></label>
-  <label><span data-t="en5">City</span><input name="city"></label>
-  <label><span data-t="en6">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
-  <p class="enqnote" data-t="enqnote">We only share your details with this academy, to arrange your course.</p>
-  <button class="btn" type="submit" data-t="en7">Send enquiry</button>
+  <div class="efields">
+   <label class="ef"><input name="name" required autocomplete="name" placeholder=" "><span data-t="en1">Your name</span></label>
+   <label class="ef"><input name="phone" type="tel" required autocomplete="tel" placeholder=" "><span data-t="en2">Phone or WhatsApp</span></label>
+   <div class="erow">
+    <label class="ef"><input name="age" type="number" min="5" max="80" required inputmode="numeric" placeholder=" "><span data-t="en3">Age</span></label>
+    <label class="ef"><input name="city" autocomplete="address-level2" placeholder=" "><span data-t="en5">City</span></label>
+   </div>
+   <div class="guard" hidden>
+    <p class="gnote"><span class="gi" aria-hidden="true">✦</span><span data-t="gnote">Under 18? We'll contact your parent or guardian first.</span></p>
+    <label class="ef"><input name="guardian" placeholder=" " autocomplete="off"><span data-t="en4">Parent or guardian name and phone</span></label>
+   </div>
+   <label class="ef"><textarea name="message" rows="3" placeholder=" "></textarea><span data-t="en6">Message (optional)</span></label>
+  </div>
+  <button class="btn pill cta esend" type="submit"><span data-t="en7">Send enquiry</span><span class="arr" aria-hidden="true">→</span></button>
+  <p class="enqnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.6-7 10-3.8-1.4-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-t="enqnote">We only share your details with this academy, to arrange your course.</span></p>
   <p class="fmsg" role="status"></p>
  </form>
+ <div class="edone" hidden><span class="edic" aria-hidden="true">✓</span><b data-t="eokh">Enquiry sent</b><p data-t="eok">Thank you! We will contact you soon.</p><button class="cupd eagain" type="button" data-t="eagain">Send another enquiry</button></div>
  <a class="cpill wa wide" href="{WA}?text={msg}" target="_blank" rel="noopener">{WA_SVG}<span data-t="enqwa">Or WhatsApp us</span></a>
 </aside>'''
 

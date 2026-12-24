@@ -69,16 +69,24 @@
   <input type="hidden" name="from_name" value="Model Map LK enquiries">
   <input type="hidden" name="academy" value="Szaid Images by Rozanne Diasz">
   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-  <label><span data-t="en1">Your name</span><input name="name" required autocomplete="name"></label>
-  <label><span data-t="en2">Phone or WhatsApp</span><input name="phone" type="tel" required autocomplete="tel"></label>
-  <label><span data-t="en3">Age</span><input name="age" type="number" min="5" max="80" required inputmode="numeric"></label>
-  <label class="guard" hidden><span data-t="en4">Parent or guardian name and phone</span><input name="guardian"></label>
-  <label><span data-t="en5">City</span><input name="city"></label>
-  <label><span data-t="en6">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
-  <p class="enqnote" data-t="enqnote">We only share your details with this academy, to arrange your course.</p>
-  <button class="btn" type="submit" data-t="en7">Send enquiry</button>
+  <div class="efields">
+   <label class="ef"><input name="name" required autocomplete="name" placeholder=" "><span data-t="en1">Your name</span></label>
+   <label class="ef"><input name="phone" type="tel" required autocomplete="tel" placeholder=" "><span data-t="en2">Phone or WhatsApp</span></label>
+   <div class="erow">
+    <label class="ef"><input name="age" type="number" min="5" max="80" required inputmode="numeric" placeholder=" "><span data-t="en3">Age</span></label>
+    <label class="ef"><input name="city" autocomplete="address-level2" placeholder=" "><span data-t="en5">City</span></label>
+   </div>
+   <div class="guard" hidden>
+    <p class="gnote"><span class="gi" aria-hidden="true">✦</span><span data-t="gnote">Under 18? We'll contact your parent or guardian first.</span></p>
+    <label class="ef"><input name="guardian" placeholder=" " autocomplete="off"><span data-t="en4">Parent or guardian name and phone</span></label>
+   </div>
+   <label class="ef"><textarea name="message" rows="3" placeholder=" "></textarea><span data-t="en6">Message (optional)</span></label>
+  </div>
+  <button class="btn pill cta esend" type="submit"><span data-t="en7">Send enquiry</span><span class="arr" aria-hidden="true">→</span></button>
+  <p class="enqnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.6-7 10-3.8-1.4-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-t="enqnote">We only share your details with this academy, to arrange your course.</span></p>
   <p class="fmsg" role="status"></p>
  </form>
+ <div class="edone" hidden><span class="edic" aria-hidden="true">✓</span><b data-t="eokh">Enquiry sent</b><p data-t="eok">Thank you! We will contact you soon.</p><button class="cupd eagain" type="button" data-t="eagain">Send another enquiry</button></div>
  <a class="cpill wa wide" href="https://wa.me/94788806575?text=Hi%20Model%20Map%20LK%2C%20I%20would%20like%20to%20join%20a%20course%20at%20Szaid%20Images%20by%20Rozanne%20Diasz." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.1 1.6 2.5 2.9 4.2 3.7.5.2 1 .4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.1-.5 1.4-1 .2-.4.2-.8.1-1.2l-.4-.3z"/></svg><span data-t="enqwa">Or WhatsApp us</span></a>
 </aside>
 </div>

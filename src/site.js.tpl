@@ -19,19 +19,22 @@ $$(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try
 
 /* course enquiry forms */
 $$("form.w3f").forEach(f=>{
- const age=f.querySelector('[name=age]'),g=f.querySelector('.guard');
- if(age&&g)age.addEventListener("input",()=>{const u=age.value&&+age.value<18;g.hidden=!u;g.querySelector("input").required=!!u});
+ const age=f.querySelector('[name=age]'),g=f.querySelector('.guard'),gi=g&&g.querySelector("input"),done=f.parentElement.querySelector(".edone");
+ const sync=()=>{if(!g)return;const u=age.value!==""&&+age.value<18;g.hidden=!u;g.classList.toggle("open",u);gi.required=u;if(!u)gi.value=""};
+ if(age)age.addEventListener("input",sync);
  f.addEventListener("submit",async e=>{
   e.preventDefault();
-  const m=f.querySelector(".fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;m.textContent="";
+  const m=f.querySelector(".fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;b.classList.add("busy");m.textContent="";
   try{
-   const d=Object.fromEntries(new FormData(f));d.page=location.href;
+   const d=Object.fromEntries(new FormData(f));d.page=location.href;if(!d.guardian)delete d.guardian;
    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
    const j=await r.json();if(!j.success)throw 0;
-   f.reset();if(g)g.hidden=true;m.textContent=T[L].eok;
+   f.reset();sync();
+   if(done){f.hidden=true;done.hidden=false;done.classList.add("show")}else m.textContent=T[L].eok;
   }catch(_){m.textContent=T[L].fer}
-  b.disabled=false;
+  b.disabled=false;b.classList.remove("busy");
  });
+ if(done)done.querySelector(".eagain").addEventListener("click",()=>{done.hidden=true;f.hidden=false});
 });
 
 /* directory filters */
