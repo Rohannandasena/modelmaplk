@@ -135,6 +135,23 @@ def head(path, title, desc, ld=None):
 
 NAV = [('/agencies/', 'n1', 'Agencies'), ('/titleholders/', 'n2', 'Titleholders'), ('/grooming/', 'n3', 'Grooming'), ('/guides/', 'n4', 'Guides')]
 
+TAB_ICONS = {
+ '/': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+ '/agencies/': '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5h6v2M4 12h16"/>',
+ '/titleholders/': '<path d="M4 17l2-9 4 4 2-6 2 6 4-4 2 9z"/><path d="M5 20h14"/>',
+ '/grooming/': '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+ '/guides/': '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h5M9 13h5"/>',
+}
+
+def tabs(path):
+    items = [('/', 'home', 'Home')] + [(h, k, v) for h, k, v in NAV]
+    out = ''
+    for h, k, v in items:
+        cur = (path == '/') if h == '/' else path.startswith(h)
+        out += (f'<a href="{h}"{" aria-current=page" if cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{TAB_ICONS[h]}</svg>'
+                f'<span data-t="{k}">{v}</span></a>')
+    return out
+
 def header(path):
     links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) else ""}>{v}</a>' for h, k, v in NAV)
     return f'''<header class="band" style="padding-block:10px">
@@ -149,6 +166,7 @@ def header(path):
  <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </header>
+<nav class="tabbar" aria-label="Sections">{tabs(path)}</nav>
 '''
 
 FOOT = '''<footer class="foot">
