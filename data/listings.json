@@ -45,20 +45,6 @@
   "logo_bg": "#ffffff"
  },
  {
-  "name": "The Walk Academy",
-  "type": "academy",
-  "city": "Pepiliyane",
-  "description": "Modelling courses run by The Walk Agency.",
-  "url": "https://www.walkagency.lk/",
-  "source": "https://www.walkagency.lk/",
-  "color": "#a8782f",
-  "checked": false,
-  "featured": false,
-  "added": "2026-12-24",
-  "logo": "/img/logos/the-walk-agency.png",
-  "logo_bg": "#000000"
- },
- {
   "name": "Panthera Management Agency",
   "type": "agency",
   "city": "Sri Lanka",
@@ -117,5 +103,63 @@
   "rank": 2,
   "logo": "/img/logos/adam-and-eve.png",
   "logo_bg": "#fefefe"
+ },
+ {
+  "name": "Szaid Images by Rozanne Diasz",
+  "type": "academy",
+  "city": "Sri Lanka",
+  "description": "Modelling academy led by former model Rozanne Diasz, teaching catwalk, confidence and personality.",
+  "url": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799",
+  "source": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799",
+  "color": "#5b0f22",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 8
+ },
+ {
+  "name": "BK Model Academy",
+  "type": "academy",
+  "city": "Sri Lanka",
+  "description": "Modelling academy led by Brian Kerkoven.",
+  "url": "",
+  "source": "personal",
+  "color": "#2b2118",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 9,
+  "logo": "/img/logos/bk-model-agency.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "name": "Adam and Eve Academy",
+  "type": "academy",
+  "city": "Sri Lanka",
+  "description": "Modelling academy from Adam and Eve Modelling Agency.",
+  "url": "",
+  "source": "personal",
+  "color": "#3d1424",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 10,
+  "logo": "/img/logos/adam-and-eve.png",
+  "logo_bg": "#fefefe"
+ },
+ {
+  "name": "The Walk Academy",
+  "type": "academy",
+  "city": "Pepiliyane",
+  "description": "Modelling courses run by The Walk Agency.",
+  "url": "https://www.walkagency.lk/",
+  "source": "https://www.walkagency.lk/",
+  "color": "#a8782f",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 11,
+  "logo": "/img/logos/the-walk-agency.png",
+  "logo_bg": "#000000"
  }
 ]
