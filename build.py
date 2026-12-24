@@ -242,6 +242,19 @@ STEP_LINK = [('/guides/how-to-become-a-model-in-sri-lanka/', 'become'), ('/guide
              ('/agencies/', 'agency'), ('/guides/first-modelling-casting-tips/', 'casting')]
 AGENCY_ART = ('agency', '#3d1424', '#8e1230', '<path d="M12 54V22l20-12 20 12v32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 54V38h16v16M8 54h48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="26" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>')
 
+ORBIT_POS = [(8, 24, 64, 0), (16, 66, 52, 1.2), (5, 72, 44, 2.1), (90, 24, 58, .6), (95, 58, 46, 1.8), (84, 74, 60, 2.6), (26, 30, 42, 3.1), (75, 20, 44, 3.6)]
+
+def orbit():
+    seen, logos = set(), []
+    for d in LIST:
+        if d.get('logo') and d['logo'] not in seen:
+            seen.add(d['logo']); logos.append(d)
+    out = ''
+    for (x, y, s, dl), d in zip(ORBIT_POS, logos):
+        out += (f'<span class="ob" style="left:{x}%;top:{y}%;width:{s}px;height:{s}px;animation-delay:-{dl}s;background:{e(d.get("logo_bg") or "#fff")}">'
+                f'<img src="{e(d["logo"])}" alt="" loading="lazy"></span>')
+    return f'<div class="orbit" aria-hidden="true">{out}</div>'
+
 def steps_html():
     arts = {k: (a, b2, s) for k, a, b2, s in GART + [AGENCY_ART]}
     cards = ''
@@ -283,6 +296,12 @@ def gart(g, i):
 
 def readmins(g):
     return max(2, round(len(re.findall(r'\w+', g['md'])) / 200 + 0.4))
+
+def acover(g):
+    a, b2, svg = gart(g, GUIDES.index(g))
+    return (f'<div class="acover" style="--a:{a};--b:{b2}"><svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
+            f'<svg class="gvico" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
+            f'<span class="gvtag" data-t="gtag">Guide</span><span class="gvtime">{readmins(g)} <span data-t="minread">min read</span></span></div>')
 
 def glist(gs, feature=True):
     out = []
@@ -353,7 +372,7 @@ marq = ''.join(f'<span>{w}</span><i>✦</i>' for w in words)
 stats = [(len(LIST), 'st1'), (len(CROWNS), 'st2'), (len(GUIDES), 'st3'), (3, 'st4')]
 stats_html = ''.join(f'<div class="stat"><b data-count="{n}">{n}</b><span data-t="{k}">{e(T["en"][k])}</span></div>' for n, k in stats)
 home = f'''<main>
-<section class="band hero" id="top">
+<section class="band hero phero ph-soft" id="top" style="--bgimg:url(/img/bg/hero.jpg)">
 <div class="wrap hgrid">
  <div class="htext">
   <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
@@ -400,7 +419,7 @@ home += f'''<section class="band dark" id="titles">
 </div>
 </section>
 <section class="band">
-<div class="wrap notlisted">
+<div class="wrap notlisted hasorbit">{orbit()}
  <h3 data-t="nl">Your agency not listed here?</h3>
  <p data-t="np">{e(T["en"]["np"])}</p>
  <a class="btn" href="/agencies/#list" data-t="nb">Get listed free</a>
@@ -448,7 +467,7 @@ ag = f'''<main>
  <div id="dir">{dir_groups()}</div>
  <div class="empty" id="empty" hidden data-t="none">{e(T["en"]["none"])}</div>
  <p class="legend" data-t="lg">{e(T["en"]["lg"])}</p>
- <div class="notlisted" id="list">
+ <div class="notlisted hasorbit" id="list">{orbit()}
   <h2 style="font-size:clamp(24px,3vw,32px)" data-t="nl">Your agency not listed here?</h2>
   <p data-t="np">{e(T["en"]["np"])}</p>
   <form class="lform" id="lform" action="https://api.web3forms.com/submit" method="POST">
@@ -475,7 +494,7 @@ write('agencies/index.html', page('/agencies/', 'Modelling Agencies & Academies 
 
 # titleholders
 th = f'''<main>
-<section class="band dark">
+<section class="band dark phero ph-dark" style="--bgimg:url(/img/bg/titles.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("th", "Sri Lanka's titleholders")}<p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div></div>
  <div class="crowns">{crowns_html()}</div>
@@ -541,7 +560,7 @@ chk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7
 groom = ''.join(f'<div class="gcard" style="--gc:{GCOL[i % 4]}"><div class="gtop{" gimg" if g.get("image") else ""}">' + (f'<img src="{e(g["image"])}" alt="" loading="lazy" style="object-position:{e(g.get("focus", "50% 30%"))}">' if g.get('image') else '') + f'<span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(g["section"], GICON["Skin"])}</svg></span><h2>{e(g["section"])}</h2></div>'
                 f'<ul>{"".join(f"<li><span class=gck>{chk}</span><span>{e(x)}</span></li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for i, g in enumerate(GROOM))
 gr = f'''<main>
-<section class="band alt">
+<section class="band alt phero" style="--bgimg:url(/img/bg/grooming.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("gh", "Skin, hair & grooming")}<p class="soft" data-t="gs">{e(T["en"]["gs"])}</p></div></div>
  <div class="groomgrid">{groom}</div>
@@ -555,7 +574,7 @@ write('grooming/index.html', page('/grooming/', 'Skin, Hair & Grooming Tips for 
 
 # guides index
 gi = f'''<main>
-<section class="band">
+<section class="band phero" style="--bgimg:url(/img/bg/guides.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("sh", "Starting out")}<p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
  {steps_html()}
@@ -579,6 +598,7 @@ for g in GUIDES:
 <section class="band">
 <article class="article">
  <a class="crumb" href="/guides/" data-t="back">← All guides</a>
+ {acover(g)}
  <h1>{e(g["title"])}</h1>
  <p class="lede">{e(g["subtitle"])}</p>
  <div class="body">{g["html"]}</div>
