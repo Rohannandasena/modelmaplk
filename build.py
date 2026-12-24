@@ -436,7 +436,6 @@ home = f'''<main>
 <div class="wrap cmeta"><span data-t="cm1">Sri Lanka's modelling index</span><span>Colombo · Kandy · Galle · Jaffna</span></div>
 <div class="wrap hgrid">
  <div class="htext">
-  <p class="eyebrow"><span class="ebl"></span><span data-t="cm2">The index for new faces</span></p>
   <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
   <p class="sub" data-t="sub">{e(T["en"]["sub"])}</p>
   <form class="search" id="sform" role="search" action="/agencies/">
@@ -732,7 +731,7 @@ def contact_card(d):
         rows = f'<p class="cnone">We\'re adding {e(d["name"])}\'s contact details. Message us and we\'ll help you reach them.</p>'
     ask = quote(f'Hi Model Map LK, I would like to contact {d["name"]}.')
     upd = quote(f'Hi Model Map LK, I would like to update the listing for {d["name"]}.')
-    return (f'<aside class="ccard"><p class="eyebrow"><span class="ebl"></span><span data-t="cth">Contact</span></p>{rows}'
+    return (f'<aside class="ccard"><p class="eyebrow"><span data-t="cth">Contact</span></p>{rows}'
             f'<a class="cpill wa wide" href="{WA}?text={ask}" target="_blank" rel="noopener">{WA_SVG}<span data-t="askmm">Ask Model Map LK</span></a>'
             f'<a class="cupd" href="{WA}?text={upd}" target="_blank" rel="noopener" data-t="ownbiz">Is this your business? Update this listing</a></aside>')
 
@@ -744,7 +743,7 @@ CHECKS = ['Visit their office or studio, or meet in a public place, before you s
 
 def enquiry_card(d):
     msg = quote(f'Hi Model Map LK, I would like to join a course at {d["name"]}.')
-    return f'''<aside class="ccard enq" id="enquire"><p class="eyebrow"><span class="ebl"></span><span data-t="enqh">Enquire about courses</span></p>
+    return f'''<aside class="ccard enq" id="enquire"><p class="eyebrow"><span data-t="enqh">Enquire about courses</span></p>
  <p class="enqp"><span data-t="enqp">Send your details and Model Map LK will connect you with</span> <b>{e(d["name"])}</b>. <span data-t="enqfree">Free for students.</span></p>
  <form class="eform w3f" action="https://api.web3forms.com/submit" method="POST">
   <input type="hidden" name="access_key" value="{KEY}">
@@ -809,7 +808,7 @@ def listing_page(d):
  <div class="lpgrid">
   {org_logo(d, "xl")}
   <div>
-   <p class="eyebrow"><span class="ebl"></span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span><span>· {e(d["city"])}</span></p>
+   <p class="eyebrow"><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span><span>· {e(d["city"])}</span></p>
    <h1>{e(d["name"])}</h1>
    <p class="lede">{e(d["description"])}</p>
    <div class="lpbadges">{badges}</div>
@@ -832,7 +831,7 @@ def listing_page(d):
 </section>
 <section class="band alt">
 <div class="wrap">
- <div class="head"><div><p class="eyebrow"><span class="ebl"></span><span data-t="morelike">More like this</span></p><h2>More {kind}</h2></div></div>
+ <div class="head"><div><h2>More {kind}</h2></div></div>
  <div class="grid">{"".join(org_card(o) for o in same)}</div>
 </div>
 </section>
