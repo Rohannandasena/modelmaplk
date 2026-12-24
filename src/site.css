@@ -547,3 +547,13 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500;b
 .glist a::after{content:"→";position:absolute;right:18px;top:50%;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;transition:transform .35s var(--ease),background-color .25s}
 .glist a:hover{padding-left:24px;transform:translateY(-3px);box-shadow:0 16px 36px rgb(23 17 15 / .1);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
 .glist a:hover::after{background:var(--acc);color:#fff;transform:rotate(-45deg)}
+
+/* grooming card photos */
+.gtop.gimg{min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
+.gtop.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gtop.gimg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(0 0 0 / .05) 0%,transparent 35%,color-mix(in srgb,var(--gc) 85%,#000) 100%)}
+.gtop.gimg::after{z-index:1}
+.gtop.gimg .gico,.gtop.gimg h2{position:relative;z-index:2}
+.gtop.gimg .gico{position:absolute;top:18px;left:18px;margin:0}
+.gcard:hover .gtop.gimg img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.gtop.gimg img{transition:none}}

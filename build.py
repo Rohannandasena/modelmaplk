@@ -443,7 +443,7 @@ GICON = {
 }
 GCOL = ['#7E1029', '#3a2a12', '#12281d', '#1c1c2e']
 chk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-groom = ''.join(f'<div class="gcard" style="--gc:{GCOL[i % 4]}"><div class="gtop"><span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(g["section"], GICON["Skin"])}</svg></span><h2>{e(g["section"])}</h2></div>'
+groom = ''.join(f'<div class="gcard" style="--gc:{GCOL[i % 4]}"><div class="gtop{" gimg" if g.get("image") else ""}">' + (f'<img src="{e(g["image"])}" alt="" loading="lazy" style="object-position:{e(g.get("focus", "50% 30%"))}">' if g.get('image') else '') + f'<span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(g["section"], GICON["Skin"])}</svg></span><h2>{e(g["section"])}</h2></div>'
                 f'<ul>{"".join(f"<li><span class=gck>{chk}</span><span>{e(x)}</span></li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for i, g in enumerate(GROOM))
 gr = f'''<main>
 <section class="band alt">

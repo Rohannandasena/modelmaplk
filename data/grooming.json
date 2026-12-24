@@ -7,7 +7,9 @@
    "Wear sunscreen every day; Sri Lankan sun is strong",
    "Drink water and sleep well before shoots",
    "Patch-test new products on a small area first"
-  ]
+  ],
+  "image": "/img/grooming/skin.jpg",
+  "focus": "50% 30%"
  },
  {
   "section": "Hair",
@@ -17,7 +19,9 @@
    "Use conditioner, and oil the ends if hair is long",
    "Protect hair from heat styling where you can",
    "Ask agencies before big colour or length changes"
-  ]
+  ],
+  "image": "/img/grooming/hair.jpg",
+  "focus": "50% 40%"
  },
  {
   "section": "Body & fitness",
@@ -27,7 +31,9 @@
    "Eat regular, balanced meals; avoid crash diets",
    "Rest before castings and shoot days",
    "Keep nails clean and hands moisturised"
-  ]
+  ],
+  "image": "/img/grooming/body.jpg",
+  "focus": "50% 25%"
  },
  {
   "section": "Style",
@@ -37,6 +43,8 @@
    "Learn which colours suit your skin tone",
    "Keep clothes ironed and lint-free for castings",
    "Grooming for men: tidy brows and a neat beard or clean shave"
-  ]
+  ],
+  "image": "/img/grooming/style.jpg",
+  "focus": "50% 30%"
  }
 ]
