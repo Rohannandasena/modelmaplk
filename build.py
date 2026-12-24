@@ -218,11 +218,28 @@ def org_card(d):
             f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
             f'<span class="desc">{e(d["description"])}</span>{badges}{more}</div>')
 
+STEP_LINK = [('/guides/how-to-become-a-model-in-sri-lanka/', 'become'), ('/guides/model-digitals-polaroids/', 'digital'),
+             ('/guides/first-modelling-portfolio-tfp/', 'portfolio'), ('/guides/how-to-make-a-comp-card/', 'comp-card'),
+             ('/agencies/', 'agency'), ('/guides/first-modelling-casting-tips/', 'casting')]
+AGENCY_ART = ('agency', '#3d1424', '#8e1230', '<path d="M12 54V22l20-12 20 12v32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 54V38h16v16M8 54h48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="26" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>')
+
 def steps_html():
-    cards = ''.join(f'<div class="scard"><span class="snum">{i + 1}</span><b data-t="steps.{i}.0">{e(a)}</b><span data-t="steps.{i}.1">{e(c)}</span></div>' for i, (a, c) in enumerate(T['en']['steps']))
+    arts = {k: (a, b2, s) for k, a, b2, s in GART + [AGENCY_ART]}
+    cards = ''
+    for i, (a, c) in enumerate(T['en']['steps']):
+        href, key = STEP_LINK[i]
+        ca, cb, svg = arts[key]
+        lk = 'opendir' if key == 'agency' else 'readg'
+        lt = 'Open directory' if key == 'agency' else 'Read guide'
+        cards += (f'<a class="scard sc2" href="{href}" style="--a:{ca};--b:{cb}">'
+                  f'<svg class="sbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
+                  f'<span class="stop"><span class="snum">{i + 1:02d}</span><span class="sico"><svg viewBox="0 0 64 64" aria-hidden="true">{svg}</svg></span></span>'
+                  f'<b data-t="steps.{i}.0">{e(a)}</b><span class="sdesc" data-t="steps.{i}.1">{e(c)}</span>'
+                  f'<span class="smore"><span data-t="{lk}">{lt}</span> <span aria-hidden="true">→</span></span></a>')
+    cards = f'<div class="stepgrid sg2">{cards}</div>'
     x = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
     flags = ''.join(f'<li><span class="fx">{x}</span><span data-t="flags.{i}">{e(f)}</span></li>' for i, f in enumerate(T['en']['flags']))
-    return f'''<div class="stepgrid">{cards}</div>
+    return f'''{cards}
  <div class="flagcard">
   <div class="fhead"><span class="fic" aria-hidden="true">!</span><div><h3 data-t="rh">Red flags: walk away</h3><p class="fsub" data-t="s2">{e(T["en"]["s2"])}</p></div></div>
   <ul class="flaglist">{flags}</ul>

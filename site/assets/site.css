@@ -624,3 +624,29 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500;b
 @media (prefers-reduced-motion:reduce){.gv,.gvico,.gvbg,.gvarr{transition:none}.gv:hover{transform:none}}
 .gvbig .gvbody{flex:0 0 auto}
 .gvbig .gvico{width:22%}
+
+/* starting-out steps: colourful journey cards */
+.sg2{counter-reset:none;gap:16px}
+.sc2{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:250px;padding:24px 24px 22px;border:0;border-radius:26px;text-decoration:none;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 18px 40px -18px color-mix(in srgb,var(--a) 80%,transparent);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.sc2::before{content:"";position:absolute;inset:0;background:radial-gradient(380px 220px at 100% 0%,rgb(255 255 255 / .22),transparent 60%);pointer-events:none}
+.sc2::after{display:none}
+.sc2:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px color-mix(in srgb,var(--a) 90%,transparent)}
+.sc2 .sbg{position:absolute;right:-14%;bottom:-24%;width:62%;opacity:.13;transform:rotate(-12deg);transition:transform .8s var(--ease)}
+.sc2:hover .sbg{transform:rotate(-3deg) scale(1.08)}
+.sc2 .stop{position:relative;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:auto}
+.sc2 .snum{font:italic 400 64px/0.9 "Fraunces",Georgia,serif;color:transparent;-webkit-text-stroke:1.4px rgb(255 255 255 / .9);letter-spacing:-.02em;background:none;width:auto;height:auto;border:0}
+.sc2 .sico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgb(255 255 255 / .14);border:1px solid rgb(255 255 255 / .28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .45s var(--ease)}
+.sc2 .sico svg{width:30px;height:30px}
+.sc2:hover .sico{transform:rotate(-8deg) scale(1.06)}
+.sc2 b{position:relative;font:500 23px/1.2 "Fraunces",Georgia,serif;color:#fff;margin-top:18px}
+:root[lang=si] .sc2 b,:root[lang=ta] .sc2 b{font-family:var(--txt);font-weight:700;font-size:19px}
+.sc2 .sdesc{position:relative;font-size:15px;color:rgb(255 255 255 / .82)}
+.sc2 .smore{position:relative;margin-top:8px;font-size:14px;font-weight:700;color:#fff;display:inline-flex;gap:6px;align-items:center}
+.sc2 .smore span:last-child{transition:transform .35s var(--ease)}
+.sc2:hover .smore span:last-child{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.sc2,.sc2 .sbg,.sc2 .sico{transition:none}.sc2:hover{transform:none}}
+.scard.sc2,:root[data-theme=dark] .scard.sc2{background:linear-gradient(150deg,var(--a),var(--b))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scard.sc2{background:linear-gradient(150deg,var(--a),var(--b))}}
+.scard.sc2::before,.scard.sc2:hover::before{height:auto;transform:none;background:radial-gradient(380px 220px at 100% 0%,rgb(255 255 255 / .22),transparent 60%)}
+.scard.sc2 .smore,.scard.sc2 .smore span{font-size:14px;color:#fff}
+.scard.sc2 .sdesc{font-size:15px;color:rgb(255 255 255 / .82)}
