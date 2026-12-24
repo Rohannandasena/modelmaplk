@@ -8,7 +8,9 @@
   "colors": [
    "#5b0f22",
    "#b5304e"
-  ]
+  ],
+  "photo": "/img/titleholders/nimhara-sasindi.jpg",
+  "credit": ""
  },
  {
   "year": "2026",
@@ -19,7 +21,22 @@
   "colors": [
    "#3a2a12",
    "#a8782f"
-  ]
+  ],
+  "photo": "/img/titleholders/nishadi-ekanayake.jpg",
+  "credit": ""
+ },
+ {
+  "year": "2024",
+  "title": "Mr. World Sri Lanka",
+  "name": "Megha Sooriyaarachchi",
+  "note": "Multiple wins at Mr. World 2024",
+  "source": "https://adaderana.lk/entertainment/103730/sri-lankas-megha-sooriyaarachchi-shines-at-mr-world-2024-with-multiple-wins",
+  "colors": [
+   "#1c1c1c",
+   "#5a5a5a"
+  ],
+  "photo": "/img/titleholders/megha-sooriyaarachchi.jpg",
+  "credit": "worldbeauties.org"
  },
  {
   "year": "2026",
@@ -30,7 +47,22 @@
   "colors": [
    "#0f1f2e",
    "#2f5f86"
-  ]
+  ],
+  "photo": "/img/titleholders/akesh-munasinghe.jpg",
+  "credit": ""
+ },
+ {
+  "year": "2025",
+  "title": "Mister Fitness Supermodel World",
+  "name": "Vishmitha Divyanja",
+  "note": "Won the 2025 international title",
+  "source": "https://www.adaderana.lk/news.php?nid=109489",
+  "colors": [
+   "#12281d",
+   "#2e7a55"
+  ],
+  "photo": "/img/titleholders/vishmitha-divyanja.jpg",
+  "credit": ""
  },
  {
   "year": "2025",
@@ -45,17 +77,6 @@
  },
  {
   "year": "2025",
-  "title": "Mister Fitness Supermodel World",
-  "name": "Vishmitha Divyanja",
-  "note": "Won the 2025 international title",
-  "source": "https://www.adaderana.lk/news.php?nid=109489",
-  "colors": [
-   "#12281d",
-   "#2e7a55"
-  ]
- },
- {
-  "year": "2025",
   "title": "Miss Universe Sri Lanka",
   "name": "Lihasha Lindsay-White",
   "note": "Represented Sri Lanka at Miss Universe 2025 in Bangkok",
@@ -63,17 +84,6 @@
   "colors": [
    "#4a0f1b",
    "#9c2a42"
-  ]
- },
- {
-  "year": "2024",
-  "title": "Mr. World Sri Lanka",
-  "name": "Megha Sooriyaarachchi",
-  "note": "Multiple wins at Mr. World 2024",
-  "source": "https://adaderana.lk/entertainment/103730/sri-lankas-megha-sooriyaarachchi-shines-at-mr-world-2024-with-multiple-wins",
-  "colors": [
-   "#1c1c1c",
-   "#5a5a5a"
   ]
  },
  {

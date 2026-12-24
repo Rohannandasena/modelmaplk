@@ -184,6 +184,13 @@ def tile_svg(a, b, i):
     return f'<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tg{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="tl{i}" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="400" fill="url(#tg{i})"/><rect width="300" height="400" fill="url(#tl{i})"/>{shapes[i]}</svg>'
 
 def crown_card(c, i):
+    if c.get('photo'):
+        cred = f'<span class="cred">Photo: {e(c["credit"])}</span>' if c.get('credit') else ''
+        return (f'<a class="crown ph" href="{e(c["source"])}" target="_blank" rel="noopener"><div class="art">'
+                f'<img src="{e(c["photo"])}" alt="{e(c["name"])}, {e(c["title"])}" loading="lazy" decoding="async">'
+                f'<span class="yr">{e(str(c["year"]))}</span>'
+                f'<span class="cap"><span class="t">{e(c["title"])}</span><span class="n">{e(c["name"])}</span></span></div>'
+                f'<span class="r">{e(c.get("note", ""))}</span>{cred}<span class="s"><span data-t="src">Read the news</span> ↗</span></a>')
     a, b = (c.get('colors') or ['#3a3a3a', '#6a6a6a'])[:2]
     svg = f'<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs><rect width="200" height="250" fill="url(#cg{i})"/><path d="M60 92 L74 62 L100 84 L126 62 L140 92 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="74" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="126" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="100" cy="80" r="3" fill="#fff" fill-opacity=".7"/></svg>'
     return (f'<a class="crown" href="{e(c["source"])}" target="_blank" rel="noopener"><div class="art">{svg}<span class="yr">{e(str(c["year"]))}</span>'
@@ -233,9 +240,14 @@ g0 = GUIDES[0] if GUIDES else None
 art = '<div class="hart" aria-hidden="false">'
 if c0:
     a1, b1 = (c0.get('colors') or ['#5b0f22', '#b5304e'])[:2]
-    art += (f'<a class="hc hc1" href="/titleholders/" style="--a:{a1};--b:{b1}"><span class="hl" data-t="latest">Latest titleholder</span>'
-            f'<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
-            f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
+    if c0.get('photo'):
+        art += (f'<a class="hc hc1 hph" href="/titleholders/" style="--a:{a1};--b:{b1}"><img src="{e(c0["photo"])}" alt="{e(c0["name"])}, {e(c0["title"])}" fetchpriority="high">'
+                f'<span class="hl" data-t="latest">Latest titleholder</span>'
+                f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
+    else:
+        art += (f'<a class="hc hc1" href="/titleholders/" style="--a:{a1};--b:{b1}"><span class="hl" data-t="latest">Latest titleholder</span>'
+                f'<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
+                f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
 if l0:
     art += (f'<a class="hc hc2" href="/agencies/"><span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
             f'<span><b>{e(l0["name"])}</b><span><span data-t="{l0["type"]}">{TYPE_EN[l0["type"]]}</span> · {e(l0["city"])}</span></span></a>')
@@ -429,6 +441,10 @@ nf = '''<main><section class="band"><div class="wrap notlisted"><h1 style="font-
 <p>This page doesn't exist. Try the directory or the guides.</p><a class="btn" href="/">Go to the homepage</a></div></section></main>
 '''
 write('404.html', page('/404.html', 'Page not found | Model Map LK', 'This page could not be found.', nf))
+
+# images
+if os.path.isdir(os.path.join(ROOT, 'src/img')):
+    shutil.copytree(os.path.join(ROOT, 'src/img'), os.path.join(OUT, 'img'))
 
 # assets
 write('assets/site.css', rd('src/site.css'))
