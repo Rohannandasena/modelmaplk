@@ -1,0 +1,400 @@
+"""Builds the Model Map LK static site into ./site from ./content, ./data and ./src.
+
+Run:  python3 build.py
+Needs: pip install -r requirements.txt   (the "markdown" package)
+
+The build stops with an error if a safety check fails (see check() below).
+"""
+import json, os, re, sys, html, shutil, datetime
+
+try:
+    import markdown
+except ImportError:
+    sys.exit('Missing package: run  pip install -r requirements.txt')
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, 'site')
+SITE = 'https://modelmap.lk'
+KEY = '475ef4e5-21b8-43ec-869b-23df940b0650'   # Web3Forms public access key (safe to publish)
+e = html.escape
+
+def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
+def jl(p): return json.loads(rd(p))
+
+T = jl('src/i18n.json')
+LIST = jl('data/listings.json')
+CROWNS = jl('data/titleholders.json')
+GROOM = jl('data/grooming.json')
+TYPE_EN = {'agency': 'Agency', 'academy': 'Academy', 'photo': 'Photographer'}
+
+# ---------- guides ----------
+def load_guides():
+    out = []
+    d = os.path.join(ROOT, 'content/guides')
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.md'):
+            continue
+        raw = open(os.path.join(d, f), encoding='utf-8').read()
+        m = re.match(r'^---\n(.*?)\n---\n(.*)$', raw, re.S)
+        if not m:
+            sys.exit(f'content/guides/{f}: missing front matter block')
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+        meta['slug'] = f[:-3]
+        meta['md'] = m.group(2)
+        meta['html'] = markdown.markdown(m.group(2), extensions=['tables', 'sane_lists'])
+        if meta.get('draft', '').lower() == 'true':
+            continue
+        out.append(meta)
+    out.sort(key=lambda g: g.get('published', ''), reverse=True)
+    return out
+
+GUIDES = load_guides()
+
+# ---------- safety checks ----------
+def check():
+    errs = []
+    date_re = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+    for g in GUIDES:
+        for k in ('title', 'subtitle', 'description', 'published', 'updated'):
+            if not g.get(k):
+                errs.append(f'guide {g["slug"]}: missing "{k}"')
+        for k in ('published', 'updated'):
+            if g.get(k) and not date_re.match(g[k]):
+                errs.append(f'guide {g["slug"]}: {k} must be YYYY-MM-DD')
+        if not re.match(r'^[a-z0-9-]+$', g['slug']):
+            errs.append(f'guide {g["slug"]}: file name must be lowercase-with-dashes')
+        if re.search(r'TO VERIFY|TODO|\[citation needed\]|lorem ipsum', g['md'], re.I):
+            errs.append(f'guide {g["slug"]}: contains TO VERIFY / TODO text. Fix it or mark the guide "draft: true"')
+        if len(g.get('description', '')) > 170:
+            errs.append(f'guide {g["slug"]}: description over 170 characters')
+    for i, d in enumerate(LIST):
+        for k in ('name', 'type', 'city', 'description', 'source'):
+            if not d.get(k):
+                errs.append(f'listings.json #{i} ({d.get("name")}): missing "{k}"')
+        if d.get('type') not in TYPE_EN:
+            errs.append(f'listings.json #{i}: type must be agency, academy or photo')
+        if d.get('source') and not d['source'].startswith('https://'):
+            errs.append(f'listings.json #{i}: source must be an https:// link')
+    names = [d['name'].lower() for d in LIST]
+    for n in set(names):
+        if names.count(n) > 1:
+            errs.append(f'listings.json: duplicate listing "{n}"')
+    for i, c in enumerate(CROWNS):
+        for k in ('year', 'title', 'name', 'source'):
+            if not c.get(k):
+                errs.append(f'titleholders.json #{i}: missing "{k}"')
+    if errs:
+        print('BUILD STOPPED. Fix these first:')
+        for x in errs:
+            print(' -', x)
+        sys.exit(1)
+
+check()
+
+# ---------- helpers ----------
+def ini(n):
+    w = n.split()
+    if w and w[0].lower() in ('sample', 'the'):
+        w = w[1:]
+    return ''.join(x[0] for x in w[:2]).upper()
+
+def head(path, title, desc, ld=None):
+    url = SITE + path
+    ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Model Map LK">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{ldj}</head>
+<body>
+'''
+
+NAV = [('/agencies/', 'n1', 'Agencies'), ('/titleholders/', 'n2', 'Titleholders'), ('/grooming/', 'n3', 'Grooming'), ('/guides/', 'n4', 'Guides')]
+
+def header(path):
+    links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) else ""}>{v}</a>' for h, k, v in NAV)
+    return f'''<header class="band" style="padding-block:10px">
+<div class="wrap bar">
+ <a class="logo" href="/">Model Map <i>LK</i></a>
+ <nav>{links}</nav>
+ <div class="langs" role="group" aria-label="Language">
+  <button id="l-en" data-l="en" aria-pressed="true">EN</button>
+  <button id="l-si" data-l="si" aria-pressed="false">සිං</button>
+  <button id="l-ta" data-l="ta" aria-pressed="false">தமி</button>
+ </div>
+ <a class="btn" href="/agencies/#list" data-t="lb">List your agency</a>
+</div>
+</header>
+'''
+
+FOOT = '''<footer class="band">
+<div class="wrap">
+ <span>Model Map LK · Modelling in Sri Lanka</span>
+ <span data-t="f1">A free guide for new models in Sri Lanka. Not a modelling agency.</span>
+</div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+'''
+
+def page(path, title, desc, body, ld=None):
+    return head(path, title, desc, ld) + header(path) + body + FOOT
+
+def write(rel, content):
+    p = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(content)
+
+def tile_svg(a, b, i):
+    shapes = [
+     '<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"><ellipse cx="150" cy="120" rx="34" ry="42"/><path d="M84 260 Q150 170 216 260 L230 400 H70 Z"/></g><g fill="#fff" fill-opacity=".08"><ellipse cx="150" cy="120" rx="34" ry="42"/><path d="M84 260 Q150 170 216 260 L230 400 H70 Z"/></g>',
+     '<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"><path d="M110 60 L190 60 L250 400 H50 Z"/><line x1="150" y1="60" x2="150" y2="400" stroke-dasharray="6 10"/><path d="M60 110 L150 70 L240 110 L150 150 Z"/></g>',
+     '<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"><rect x="70" y="140" width="160" height="110" rx="10"/><circle cx="150" cy="195" r="36"/><circle cx="150" cy="195" r="20"/><rect x="110" y="124" width="44" height="16" rx="3"/></g><circle cx="150" cy="195" r="36" fill="#fff" fill-opacity=".07"/>']
+    return f'<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tg{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="tl{i}" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="400" fill="url(#tg{i})"/><rect width="300" height="400" fill="url(#tl{i})"/>{shapes[i]}</svg>'
+
+def crown_card(c, i):
+    a, b = (c.get('colors') or ['#3a3a3a', '#6a6a6a'])[:2]
+    svg = f'<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs><rect width="200" height="250" fill="url(#cg{i})"/><path d="M60 92 L74 62 L100 84 L126 62 L140 92 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="74" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="126" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="100" cy="80" r="3" fill="#fff" fill-opacity=".7"/></svg>'
+    return (f'<a class="crown" href="{e(c["source"])}" target="_blank" rel="noopener"><div class="art">{svg}<span class="yr">{e(str(c["year"]))}</span>'
+            f'<span class="ini">{e(ini(c["name"]))}</span></div><span class="t">{e(c["title"])}</span><span class="n">{e(c["name"])}</span>'
+            f'<span class="r">{e(c.get("note", ""))}</span><span class="s"><span data-t="src">Read the news</span> ↗</span></a>')
+
+def org_card(d):
+    badges = ''
+    if d.get('checked'): badges += '<span class="badge">✓ <span data-t="ok">Checked</span></span>'
+    if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
+    link = d.get('url') or d.get('source')
+    more = f'<a class="more" href="{e(link)}" target="_blank" rel="noopener" data-t="visit">More info ↗</a>' if link else ''
+    return (f'<div class="org" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
+            f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div><b>{e(d["name"])}</b>'
+            f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
+            f'<span class="desc">{e(d["description"])}</span>{badges}{more}</div>')
+
+def steps_html():
+    items = ''.join(f'<li><div><b data-t="steps.{i}.0">{e(a)}</b><span data-t="steps.{i}.1">{e(b)}</span></div></li>' for i, (a, b) in enumerate(T['en']['steps']))
+    flags = ''.join(f'<li data-t="flags.{i}">{e(f)}</li>' for i, f in enumerate(T['en']['flags']))
+    return f'''<div class="two">
+  <ol class="steps">{items}</ol>
+  <div class="flags"><h3 data-t="rh">Red flags: walk away</h3><ul>{flags}</ul></div>
+ </div>'''
+
+def glist(gs):
+    return '<div class="glist">' + ''.join(f'<a href="/guides/{g["slug"]}/"><b>{e(g["title"])}</b><span>{e(g["subtitle"])}</span></a>' for g in gs) + '</div>'
+
+def crowns_html():
+    return ''.join(crown_card(c, i) for i, c in enumerate(CROWNS))
+
+def h1(key, text):
+    return f'<h1 data-t="{key}" style="font-size:clamp(34px,4.6vw,52px)">{e(text)}</h1>'
+
+# ---------- build ----------
+if os.path.isdir(OUT):
+    shutil.rmtree(OUT)
+os.makedirs(OUT)
+
+# home
+tiles = ''.join(f'<a class="tile" id="tile-{k}" href="/agencies/#{k}">{tile_svg(a, b, i)}<b data-t="{t}">{e(T["en"][t])}</b><small>{sum(1 for d in LIST if d["type"] == k)} <span data-t="tc">listings</span></small></a>'
+                for i, (k, t, a, b) in enumerate([('agency', 't1', '#1a1414', '#4a0f1b'), ('academy', 't2', '#141414', '#3a3a3a'), ('photo', 't3', '#16120c', '#5c3d16')]))
+home = f'''<main>
+<section class="band hero" id="top">
+<div class="wrap">
+ <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
+ <p class="sub" data-t="sub">{e(T["en"]["sub"])}</p>
+ <form class="search" id="sform" role="search" action="/agencies/">
+  <input id="sq" name="q" type="search" aria-label="Search" data-ph="sq" placeholder="{e(T["en"]["sq"])}">
+  <button class="btn" type="submit" data-t="go">Search</button>
+ </form>
+ <div class="tiles">{tiles}</div>
+</div>
+</section>
+<section class="band dark" id="titles">
+<div class="wrap">
+ <div class="head">
+  <div><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>
+  <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+ </div>
+ <div class="rail" id="rail" tabindex="0">{crowns_html()}</div>
+ <a class="morelink" href="/titleholders/" data-t="allt">See all titleholders →</a>
+</div>
+</section>
+<section class="band" id="guide">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="sh">Starting out</h2><p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
+ {steps_html()}
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
+ {glist(GUIDES[:6])}
+ <a class="morelink" href="/guides/" data-t="allg">All guides →</a>
+</div>
+</section>
+<section class="band">
+<div class="wrap notlisted">
+ <h3 data-t="nl">Your agency not listed here?</h3>
+ <p data-t="np">{e(T["en"]["np"])}</p>
+ <a class="btn" href="/agencies/#list" data-t="nb">Get listed free</a>
+</div>
+</section>
+</main>
+'''
+ld_home = {"@context": "https://schema.org", "@type": "WebSite", "name": "Model Map LK", "url": SITE + "/",
+           "description": "A free guide and directory for modelling in Sri Lanka.",
+           "potentialAction": {"@type": "SearchAction", "target": SITE + "/agencies/?q={search_term_string}", "query-input": "required name=search_term_string"}}
+write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & Guides',
+      'Model Map LK is the home of modelling in Sri Lanka. Find modelling agencies, academies and photographers, see Sri Lankan titleholders, and learn how to become a model.', home, ld_home))
+
+# agencies
+cities = sorted({d['city'] for d in LIST})
+city_opts = '<option value="all" data-t="allc">All cities</option>' + ''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in cities)
+chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}" data-t="{k}">{e(T["en"][k])}</button>' for k in ['all', 'agency', 'academy', 'photo'])
+feat = [d for d in LIST if d.get('featured')]
+feat_html = f'<div class="featrow"><p class="lbl" data-t="fl">Featured</p><div class="grid">{"".join(org_card(d) for d in feat)}</div></div>' if feat else ''
+ag = f'''<main>
+<section class="band" id="directory">
+<div class="wrap">
+ <div class="head"><div><h1 style="font-size:clamp(34px,4.6vw,52px)">Modelling agencies, academies &amp; photographers in Sri Lanka</h1><p class="soft" data-t="ds">{e(T["en"]["ds"])}</p></div></div>
+ <div class="chips" id="chips" role="group" aria-label="Type">{chips}</div>
+ <div class="tools">
+  <input class="dq" id="dq" type="search" aria-label="Search directory" data-ph="dq" placeholder="Search by name or city">
+  <select id="city" aria-label="City">{city_opts}</select>
+ </div>
+ {feat_html}
+ <div class="grid" id="dir">{"".join(org_card(d) for d in LIST if not d.get("featured"))}</div>
+ <div class="empty" id="empty" hidden data-t="none">{e(T["en"]["none"])}</div>
+ <p class="legend" data-t="lg">{e(T["en"]["lg"])}</p>
+ <div class="notlisted" id="list">
+  <h2 style="font-size:clamp(24px,3vw,32px)" data-t="nl">Your agency not listed here?</h2>
+  <p data-t="np">{e(T["en"]["np"])}</p>
+  <form class="lform" id="lform" action="https://api.web3forms.com/submit" method="POST">
+   <input type="hidden" name="access_key" value="{KEY}">
+   <input type="hidden" name="subject" value="New listing request: Model Map LK">
+   <input type="hidden" name="from_name" value="Model Map LK website">
+   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+   <label><span data-t="fn">Business name</span><input id="f-name" name="business" required></label>
+   <label><span data-t="ft">Type</span><select id="f-type" name="type"><option>Agency</option><option>Academy</option><option>Photographer</option><option>Studio</option></select></label>
+   <label><span data-t="fc">City</span><input id="f-city" name="city" required></label>
+   <label><span data-t="fp">Phone or WhatsApp</span><input id="f-phone" name="phone" type="tel" required></label>
+   <label><span data-t="fi">Instagram or Facebook</span><input id="f-social" name="social"></label>
+   <label><span data-t="fw">Website (optional)</span><input id="f-web" name="website" type="url" placeholder="https://"></label>
+   <button class="btn" type="submit" data-t="fs">Send listing request</button>
+   <p class="fmsg" id="fmsg" role="status"></p>
+  </form>
+ </div>
+</div>
+</section>
+</main>
+'''
+write('agencies/index.html', page('/agencies/', 'Modelling Agencies & Academies in Sri Lanka | Model Map LK',
+      'A directory of modelling agencies, academies and photographers in Sri Lanka. Find where to train, get signed and build your portfolio, and list your business free.', ag))
+
+# titleholders
+th = f'''<main>
+<section class="band dark">
+<div class="wrap">
+ <div class="head"><div>{h1("th", "Sri Lanka's titleholders")}<p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div></div>
+ <div class="crowns">{crowns_html()}</div>
+</div>
+</section>
+</main>
+'''
+write('titleholders/index.html', page('/titleholders/', 'Sri Lankan Pageant Titleholders: Miss, Mr & Mrs Sri Lanka | Model Map LK',
+      'Recent Sri Lankan pageant titleholders and international results, including Miss Universe Sri Lanka, Mrs. Sri Lanka World and Mr. Sri Lanka, with news sources.', th))
+
+# grooming
+groom = ''.join(f'<div class="g"><h2 style="font:500 24px/1.15 var(--ttl);margin-bottom:12px">{e(g["section"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for g in GROOM)
+gr = f'''<main>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div>{h1("gh", "Skin, hair & grooming")}<p class="soft" data-t="gs">{e(T["en"]["gs"])}</p></div></div>
+ <div class="groom">{groom}</div>
+ <p class="legend" data-t="gd">{e(T["en"]["gd"])}</p>
+</div>
+</section>
+</main>
+'''
+write('grooming/index.html', page('/grooming/', 'Skin, Hair & Grooming Tips for Models in Sri Lanka | Model Map LK',
+      'Simple skin, hair, fitness and style habits for new models in Sri Lanka, for castings and shoots. General tips, not medical advice.', gr))
+
+# guides index
+gi = f'''<main>
+<section class="band">
+<div class="wrap">
+ <div class="head"><div>{h1("sh", "Starting out")}<p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
+ {steps_html()}
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
+ {glist(GUIDES)}
+</div>
+</section>
+</main>
+'''
+write('guides/index.html', page('/guides/', 'How to Become a Model in Sri Lanka: Guides | Model Map LK',
+      'Free guides for new models in Sri Lanka: starting steps, modelling scam warning signs, digitals, portfolios, comp cards and castings.', gi))
+
+# guide pages
+for g in GUIDES:
+    others = [o for o in GUIDES if o is not g][:3]
+    body = f'''<main>
+<section class="band">
+<article class="article">
+ <a class="crumb" href="/guides/" data-t="back">← All guides</a>
+ <h1>{e(g["title"])}</h1>
+ <p class="lede">{e(g["subtitle"])}</p>
+ <div class="body">{g["html"]}</div>
+ <p class="note2"><span data-t="upd">Last updated</span>: {e(g["updated"])} · <span data-t="engonly">This guide is in English for now.</span></p>
+</article>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="rel">More guides</h2></div></div>
+ {glist(others)}
+</div>
+</section>
+</main>
+'''
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": g['title'], "description": g['description'],
+          "inLanguage": "en", "datePublished": g['published'], "dateModified": g['updated'],
+          "mainEntityOfPage": f"{SITE}/guides/{g['slug']}/",
+          "publisher": {"@type": "Organization", "name": "Model Map LK", "url": SITE + "/"}}
+    write(f'guides/{g["slug"]}/index.html', page(f'/guides/{g["slug"]}/', f'{g["title"]} | Model Map LK', g['description'], body, ld))
+
+# 404
+nf = '''<main><section class="band"><div class="wrap notlisted"><h1 style="font-size:clamp(34px,4.6vw,52px)">Page not found</h1>
+<p>This page doesn't exist. Try the directory or the guides.</p><a class="btn" href="/">Go to the homepage</a></div></section></main>
+'''
+write('404.html', page('/404.html', 'Page not found | Model Map LK', 'This page could not be found.', nf))
+
+# assets
+write('assets/site.css', rd('src/site.css'))
+write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ensure_ascii=False)))
+
+# sitemap + robots
+today = datetime.date.today().isoformat()
+urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
+write('sitemap.xml', sm)
+write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+print(f'Built {len(urls) + 1} pages into site/ ({len(GUIDES)} guides, {len(LIST)} listings, {len(CROWNS)} titleholders)')

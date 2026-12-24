@@ -1,0 +1,62 @@
+[
+ {
+  "name": "The Walk Agency",
+  "type": "agency",
+  "city": "Pepiliyane",
+  "description": "Books models, beauty artists, photographers and influencers. Talent can register online.",
+  "url": "https://www.walkagency.lk/",
+  "source": "https://www.walkagency.lk/",
+  "color": "#111",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "The Model Atelier",
+  "type": "agency",
+  "city": "Colombo",
+  "description": "Model and talent agency for fashion, editorial, advertising and commercial work.",
+  "url": "https://www.themodelatelier.com/",
+  "source": "https://www.themodelatelier.com/",
+  "color": "#8e1230",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "the agency sri lanka",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Model management founded by Anjuli Flamer Caldera. Runs The Agency Search for new models.",
+  "url": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
+  "source": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
+  "color": "#2f5f86",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "The Walk Academy",
+  "type": "academy",
+  "city": "Pepiliyane",
+  "description": "Modelling courses run by The Walk Agency.",
+  "url": "https://www.walkagency.lk/",
+  "source": "https://www.walkagency.lk/",
+  "color": "#a8782f",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "Pioneer International Campus",
+  "type": "academy",
+  "city": "Sri Lanka",
+  "description": "Six-month Diploma in Professional Modeling: runway, grooming, styling, fitness and communication.",
+  "url": "https://www.studyway.lk/pioneer-international-campus/diploma-in-professional-modeling",
+  "source": "https://www.studyway.lk/pioneer-international-campus/diploma-in-professional-modeling",
+  "color": "#2e7a55",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ }
+]
