@@ -81,6 +81,21 @@
   "about": "Vishmitha Divyanja won the Mister Fitness Supermodel World 2025 title at the grand finale in Ho Chi Minh City, Vietnam, Ada Derana reported."
  },
  {
+  "year": "2024",
+  "title": "Miss World Sri Lanka",
+  "name": "Anudi Gunasekara",
+  "note": "Represented Sri Lanka at Miss World 2025",
+  "source": "https://news.kln.ac.lk/index.php/updates/news/1959-anudi-gunasekara-crowned-siyatha-miss-world-sri-lanka-2024",
+  "colors": [
+   "#3d1a0c",
+   "#b0552b"
+  ],
+  "slug": "anudi-gunasekara",
+  "about": "Anudi Gunasekara won the Siyatha Miss World Sri Lanka 2024 title and went on to represent Sri Lanka at Miss World 2025, the University of Kelaniya reported.",
+  "photo": "/img/titleholders/anudi-gunasekara.jpg",
+  "credit": ""
+ },
+ {
   "year": "2025",
   "title": "Mrs. World 2025",
   "name": "Sabina Yousaf",
@@ -91,7 +106,9 @@
    "#7d3f96"
   ],
   "slug": "sabina-yousaf",
-  "about": "Sabina Yousaf represented Sri Lanka at the 41st Mrs. World pageant in Las Vegas, where she was named second runner-up and also won the Mrs. Photogenic award, Ada Derana reported."
+  "about": "Sabina Yousaf represented Sri Lanka at the 41st Mrs. World pageant in Las Vegas, where she was named second runner-up and also won the Mrs. Photogenic award, Ada Derana reported.",
+  "photo": "/img/titleholders/sabina-yousaf.jpg",
+  "credit": ""
  },
  {
   "year": "2025",
@@ -104,19 +121,8 @@
    "#9c2a42"
   ],
   "slug": "lihasha-lindsay-white",
-  "about": "Lihasha Lindsay-White was crowned Miss Universe Sri Lanka 2025 and represented Sri Lanka at Miss Universe 2025 in Bangkok, according to the Sunday Observer."
- },
- {
-  "year": "2024",
-  "title": "Miss World Sri Lanka",
-  "name": "Anudi Gunasekara",
-  "note": "Represented Sri Lanka at Miss World 2025",
-  "source": "https://news.kln.ac.lk/index.php/updates/news/1959-anudi-gunasekara-crowned-siyatha-miss-world-sri-lanka-2024",
-  "colors": [
-   "#3d1a0c",
-   "#b0552b"
-  ],
-  "slug": "anudi-gunasekara",
-  "about": "Anudi Gunasekara won the Siyatha Miss World Sri Lanka 2024 title and went on to represent Sri Lanka at Miss World 2025, the University of Kelaniya reported."
+  "about": "Lihasha Lindsay-White was crowned Miss Universe Sri Lanka 2025 and represented Sri Lanka at Miss Universe 2025 in Bangkok, according to the Sunday Observer.",
+  "photo": "/img/titleholders/lihasha-lindsay-white.jpg",
+  "credit": ""
  }
 ]
