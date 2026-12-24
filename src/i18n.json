@@ -111,7 +111,8 @@
   "allt2": "See all titleholders",
   "allg2": "All guides",
   "sugpop": "Popular",
-  "sugnone": "No matches. Press Enter to search the directory."
+  "sugnone": "No matches. Press Enter to search the directory.",
+  "s2": "Scams target people who are excited to start. A real agency won't rush you or ask for large payments up front."
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -225,7 +226,8 @@
   "allt2": "සියලු කිරුළ දිනූවන් බලන්න",
   "allg2": "සියලු මාර්ගෝපදේශ",
   "sugpop": "ජනප්‍රිය",
-  "sugnone": "ගැළපීම් නැත. නාමාවලියේ සෙවීමට Enter ඔබන්න."
+  "sugnone": "ගැළපීම් නැත. නාමාවලියේ සෙවීමට Enter ඔබන්න.",
+  "s2": "ආරම්භ කිරීමට උනන්දු අයව වංචාකරුවන් ඉලක්ක කරයි. සැබෑ ඒජන්සියක් ඔබව ඉක්මන් කරන්නේ හෝ කලින්ම විශාල මුදල් ඉල්ලන්නේ නැත."
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -339,6 +341,7 @@
   "allt2": "அனைத்து பட்டம் வென்றவர்களையும் காண",
   "allg2": "அனைத்து வழிகாட்டிகள்",
   "sugpop": "பிரபலமானவை",
-  "sugnone": "பொருத்தங்கள் இல்லை. பட்டியலில் தேட Enter அழுத்தவும்."
+  "sugnone": "பொருத்தங்கள் இல்லை. பட்டியலில் தேட Enter அழுத்தவும்.",
+  "s2": "தொடங்க ஆர்வமாக இருப்பவர்களை மோசடிக்காரர்கள் குறிவைக்கிறார்கள். உண்மையான ஏஜென்சி உங்களை அவசரப்படுத்தாது, முன்கூட்டியே பெரிய தொகையும் கேட்காது."
  }
 }

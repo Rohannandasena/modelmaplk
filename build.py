@@ -219,11 +219,13 @@ def org_card(d):
             f'<span class="desc">{e(d["description"])}</span>{badges}{more}</div>')
 
 def steps_html():
-    items = ''.join(f'<li><div><b data-t="steps.{i}.0">{e(a)}</b><span data-t="steps.{i}.1">{e(b)}</span></div></li>' for i, (a, b) in enumerate(T['en']['steps']))
-    flags = ''.join(f'<li data-t="flags.{i}">{e(f)}</li>' for i, f in enumerate(T['en']['flags']))
-    return f'''<div class="two">
-  <ol class="steps">{items}</ol>
-  <div class="flags"><h3 data-t="rh">Red flags: walk away</h3><ul>{flags}</ul></div>
+    cards = ''.join(f'<div class="scard"><span class="snum">{i + 1}</span><b data-t="steps.{i}.0">{e(a)}</b><span data-t="steps.{i}.1">{e(c)}</span></div>' for i, (a, c) in enumerate(T['en']['steps']))
+    x = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+    flags = ''.join(f'<li><span class="fx">{x}</span><span data-t="flags.{i}">{e(f)}</span></li>' for i, f in enumerate(T['en']['flags']))
+    return f'''<div class="stepgrid">{cards}</div>
+ <div class="flagcard">
+  <div class="fhead"><span class="fic" aria-hidden="true">!</span><div><h3 data-t="rh">Red flags: walk away</h3><p class="fsub" data-t="s2">{e(T["en"]["s2"])}</p></div></div>
+  <ul class="flaglist">{flags}</ul>
  </div>'''
 
 def glist(gs):
@@ -433,12 +435,21 @@ for i, c in enumerate(CROWNS):
     write(f'titleholders/{c["slug"]}/index.html', page(f'/titleholders/{c["slug"]}/', f'{c["name"]}, {c["title"]} {c["year"]} | Model Map LK', desc, body, ld))
 
 # grooming
-groom = ''.join(f'<div class="g"><h2 style="font:500 24px/1.15 var(--ttl);margin-bottom:12px">{e(g["section"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for g in GROOM)
+GICON = {
+ 'Skin': '<path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ 'Hair': '<rect x="4" y="9" width="16" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 13v5M9 13v6M12 13v5M15 13v6M18 13v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ 'Body & fitness': '<path d="M3 12h2M19 12h2M5 9v6M19 9v6M7 7v10M17 7v10M7 12h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ 'Style': '<path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .8-2 2v.5L3.5 16a1.5 1.5 0 0 0 .9 2.7h15.2a1.5 1.5 0 0 0 .9-2.7L12 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+}
+GCOL = ['#7E1029', '#3a2a12', '#12281d', '#1c1c2e']
+chk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+groom = ''.join(f'<div class="gcard" style="--gc:{GCOL[i % 4]}"><div class="gtop"><span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(g["section"], GICON["Skin"])}</svg></span><h2>{e(g["section"])}</h2></div>'
+                f'<ul>{"".join(f"<li><span class=gck>{chk}</span><span>{e(x)}</span></li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for i, g in enumerate(GROOM))
 gr = f'''<main>
 <section class="band alt">
 <div class="wrap">
  <div class="head"><div>{h1("gh", "Skin, hair & grooming")}<p class="soft" data-t="gs">{e(T["en"]["gs"])}</p></div></div>
- <div class="groom">{groom}</div>
+ <div class="groomgrid">{groom}</div>
  <p class="legend" data-t="gd">{e(T["en"]["gd"])}</p>
 </div>
 </section>

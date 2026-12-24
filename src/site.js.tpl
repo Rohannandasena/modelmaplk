@@ -114,9 +114,9 @@ if(!reduce){
  /* scroll reveal */
  if("IntersectionObserver" in window){
   document.documentElement.classList.add("reveal-on");
-  const SEL=["main .head",".tiles > *","main .crown","main .steps > li","main .flags","main .glist > a","main .org","main .g","main .notlisted","main .lform","main .legend",".article > *",".fgrid > *"];
+  const SEL=["main .head",".tiles > *","main .crown",".stepgrid > *",".flagcard",".flaglist > li",".groomgrid > *","main .glist > a","main .org","main .g","main .notlisted","main .lform","main .legend",".article > *",".fgrid > *"];
   const items=$$(SEL.join(",")).filter(el=>!el.closest(".hero")&&el.getBoundingClientRect().top>innerHeight*.92);
-  items.forEach(el=>{el.dataset.reveal="";const p=el.parentElement;if(p&&p.matches(".tiles,.steps,.glist,.grid,.groom,.crowns,.rail"))el.style.setProperty("--stagger",String([...p.children].indexOf(el)%4))});
+  items.forEach(el=>{el.dataset.reveal="";const p=el.parentElement;if(p&&p.matches(".tiles,.stepgrid,.flaglist,.glist,.grid,.groomgrid,.crowns,.rail"))el.style.setProperty("--stagger",String([...p.children].indexOf(el)%4))});
   const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;e.target.classList.add("in");io.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px",threshold:.12});
   items.forEach(el=>io.observe(el));
   const countUp=el=>{const end=+el.dataset.count;if(!isFinite(end))return;const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
