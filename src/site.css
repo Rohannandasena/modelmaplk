@@ -781,3 +781,12 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500;b
 .acover .gvico{width:clamp(70px,10vw,120px);position:relative;z-index:1}
 .acover .gvbg{position:absolute;right:-6%;bottom:-30%;width:46%;opacity:.12;transform:rotate(-12deg)}
 @media (max-width:760px){.acover .gvtag,.acover .gvtime{display:inline-block}.acover{border-radius:22px}}
+
+/* contact pills */
+.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px}
+.contact .ctl{width:100%;font-size:13px;color:var(--soft);text-align:center}
+.cpill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .25s}
+.cpill svg{width:18px;height:18px}
+.cpill.wa{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
+.cpill:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(23 17 15 / .14)}
+.contact.cform{grid-column:1 / -1;margin-top:8px}

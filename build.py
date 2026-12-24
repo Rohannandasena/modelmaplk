@@ -169,7 +169,18 @@ def header(path):
 <nav class="tabbar" aria-label="Sections">{tabs(path)}</nav>
 '''
 
-FOOT = '''<footer class="foot">
+PHONE_DISPLAY = '+94 78 880 6575'
+PHONE_TEL = '+94788806575'
+WA = 'https://wa.me/94788806575'
+WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.1 1.6 2.5 2.9 4.2 3.7.5.2 1 .4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.1-.5 1.4-1 .2-.4.2-.8.1-1.2l-.4-.3z"/></svg>'
+TEL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+
+def contact_row(extra=''):
+    return (f'<div class="contact {extra}"><span class="ctl" data-t="ctl">Questions? Contact us</span>'
+            f'<a class="cpill wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>'
+            f'<a class="cpill" href="tel:{PHONE_TEL}">{TEL_SVG}<span>{PHONE_DISPLAY}</span></a></div>')
+
+FOOT = f'''<footer class="foot">
 <div class="band"><div class="wrap fgrid">
  <div class="fbrand">
   <a class="logo" href="/">Model Map <i>LK</i></a>
@@ -178,6 +189,9 @@ FOOT = '''<footer class="foot">
  </div>
  <div class="fcol"><b data-t="explore">Explore</b>
   <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a>
+ </div>
+ <div class="fcol"><b data-t="cth">Contact</b>
+  <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
  </div>
  <div class="fcol"><b data-t="n4">Guides</b>
   <a href="/guides/how-to-become-a-model-in-sri-lanka/">How to become a model</a><a href="/guides/modelling-scams-sri-lanka/">Spot a modelling scam</a><a href="/guides/how-to-make-a-comp-card/">Make a comp card</a>
@@ -242,7 +256,7 @@ STEP_LINK = [('/guides/how-to-become-a-model-in-sri-lanka/', 'become'), ('/guide
              ('/agencies/', 'agency'), ('/guides/first-modelling-casting-tips/', 'casting')]
 AGENCY_ART = ('agency', '#3d1424', '#8e1230', '<path d="M12 54V22l20-12 20 12v32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 54V38h16v16M8 54h48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="26" r="4" fill="none" stroke="#fff" stroke-width="2.2"/>')
 
-ORBIT_POS = [(8, 24, 64, 0), (16, 66, 52, 1.2), (5, 72, 44, 2.1), (90, 24, 58, .6), (95, 58, 46, 1.8), (84, 74, 60, 2.6), (26, 30, 42, 3.1), (75, 20, 44, 3.6)]
+ORBIT_POS = [(8, 24, 64, 0), (16, 66, 52, 1.2), (5, 80, 44, 2.1), (90, 24, 58, .6), (95, 58, 46, 1.8), (84, 76, 60, 2.6), (12, 46, 40, 3.1), (90, 90, 40, 3.6)]
 
 def orbit():
     seen, logos = set(), []
@@ -423,6 +437,7 @@ home += f'''<section class="band dark" id="titles">
  <h3 data-t="nl">Your agency not listed here?</h3>
  <p data-t="np">{e(T["en"]["np"])}</p>
  <a class="btn" href="/agencies/#list" data-t="nb">Get listed free</a>
+ {contact_row()}
 </div>
 </section>
 </main>
@@ -484,6 +499,7 @@ ag = f'''<main>
    <button class="btn" type="submit" data-t="fs">Send listing request</button>
    <p class="fmsg" id="fmsg" role="status"></p>
   </form>
+  {contact_row("cform")}
  </div>
 </div>
 </section>
