@@ -115,7 +115,9 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 8
+  "rank": 1,
+  "logo": "/img/logos/szaid-images.png",
+  "logo_bg": "#ffffff"
  },
  {
   "name": "BK Model Academy",
@@ -128,7 +130,7 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 9,
+  "rank": 2,
   "logo": "/img/logos/bk-model-agency.png",
   "logo_bg": "#ffffff"
  },
@@ -143,7 +145,7 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 10,
+  "rank": 3,
   "logo": "/img/logos/adam-and-eve.png",
   "logo_bg": "#fefefe"
  },
@@ -158,7 +160,7 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 11,
+  "rank": 4,
   "logo": "/img/logos/the-walk-agency.png",
   "logo_bg": "#000000"
  }

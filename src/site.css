@@ -650,3 +650,13 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500;b
 .scard.sc2::before,.scard.sc2:hover::before{height:auto;transform:none;background:radial-gradient(380px 220px at 100% 0%,rgb(255 255 255 / .22),transparent 60%)}
 .scard.sc2 .smore,.scard.sc2 .smore span{font-size:14px;color:#fff}
 .scard.sc2 .sdesc{font-size:15px;color:rgb(255 255 255 / .82)}
+
+/* directory: separate sections for agencies / academies / photographers */
+.dgroup{margin-top:clamp(28px,4vw,48px)}
+.dgroup:first-child{margin-top:8px}
+.dgroup[hidden]{display:none}
+.dghead{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.dghead h2{font:500 clamp(24px,2.6vw,32px)/1.1 "Fraunces",Georgia,serif;margin:0}
+:root[lang=si] .dghead h2,:root[lang=ta] .dghead h2{font-family:var(--txt);font-weight:700;font-size:22px}
+.dgcount{display:grid;place-items:center;min-width:30px;height:30px;padding:0 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
+.dgline{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}

@@ -118,7 +118,10 @@
   "minread": "min read",
   "readg": "Read guide",
   "gtag": "Guide",
-  "opendir": "Open directory"
+  "opendir": "Open directory",
+  "gh_ag": "Modelling agencies",
+  "gh_ac": "Modelling academies",
+  "gh_ph": "Photographers"
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -239,7 +242,10 @@
   "minread": "මිනිත්තු කියවීම",
   "readg": "මාර්ගෝපදේශය කියවන්න",
   "gtag": "මාර්ගෝපදේශය",
-  "opendir": "නාමාවලිය බලන්න"
+  "opendir": "නාමාවලිය බලන්න",
+  "gh_ag": "නිරූපණ ආයතන",
+  "gh_ac": "නිරූපණ ඇකඩමි",
+  "gh_ph": "ඡායාරූප ශිල්පීන්"
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -360,6 +366,9 @@
   "minread": "நிமிட வாசிப்பு",
   "readg": "வழிகாட்டியைப் படிக்க",
   "gtag": "வழிகாட்டி",
-  "opendir": "கோப்பகத்தைத் திற"
+  "opendir": "கோப்பகத்தைத் திற",
+  "gh_ag": "மாடலிங் நிறுவனங்கள்",
+  "gh_ac": "மாடலிங் அகாடமிகள்",
+  "gh_ph": "புகைப்படக் கலைஞர்கள்"
  }
 }

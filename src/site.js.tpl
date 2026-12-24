@@ -24,7 +24,7 @@ if(dir){
  const filter=()=>{
   const q=$("#dq").value.trim().toLowerCase(),c=$("#city").value;let n=0;
   $$(".org").forEach(o=>{const ok=(type==="all"||o.dataset.type===type)&&(c==="all"||o.dataset.city===c)&&(!q||(o.dataset.name+" "+o.dataset.city.toLowerCase()).includes(q));o.hidden=!ok;if(ok)n++});
-  $$(".featrow").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));
+  $$(".featrow").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));$$(".dgroup").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));
   $("#empty").hidden=n>0;
   $$("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===type));
  };

@@ -24,7 +24,8 @@ def jl(p): return json.loads(rd(p))
 T = jl('src/i18n.json')
 LIST = jl('data/listings.json')
 # Rohan's ranking first (rank 1, 2, ...), then everything else in file order
-LIST.sort(key=lambda d: d.get('rank') or 9999)
+TYPE_ORDER = {'agency': 0, 'academy': 1, 'photo': 2}
+LIST.sort(key=lambda d: (TYPE_ORDER.get(d['type'], 9), d.get('rank') or 9999))
 CROWNS = jl('data/titleholders.json')
 for _c in CROWNS:
     _c.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _c.get('name', '').lower()).strip('-'))
@@ -399,6 +400,17 @@ write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & 
 cities = sorted({d['city'] for d in LIST})
 city_opts = '<option value="all" data-t="allc">All cities</option>' + ''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in cities)
 chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}" data-t="{k}">{e(T["en"][k])}</button>' for k in ['all', 'agency', 'academy', 'photo'])
+def dir_groups():
+    out = ''
+    for k, t, n in [('agency', 'gh_ag', 'Modelling agencies'), ('academy', 'gh_ac', 'Modelling academies'), ('photo', 'gh_ph', 'Photographers')]:
+        items = [d for d in LIST if d['type'] == k and not d.get('featured')]
+        if not items:
+            continue
+        out += (f'<section class="dgroup" data-type="{k}"><div class="dghead"><h2 data-t="{t}">{n}</h2>'
+                f'<span class="dgcount">{len(items)}</span><span class="dgline"></span></div>'
+                f'<div class="grid">{"".join(org_card(d) for d in items)}</div></section>')
+    return out
+
 feat = [d for d in LIST if d.get('featured')]
 feat_html = f'<div class="featrow"><p class="lbl" data-t="fl">Featured</p><div class="grid">{"".join(org_card(d) for d in feat)}</div></div>' if feat else ''
 ag = f'''<main>
@@ -415,7 +427,7 @@ ag = f'''<main>
   <select id="city" aria-label="City">{city_opts}</select>
  </div>
  {feat_html}
- <div class="grid" id="dir">{"".join(org_card(d) for d in LIST if not d.get("featured"))}</div>
+ <div id="dir">{dir_groups()}</div>
  <div class="empty" id="empty" hidden data-t="none">{e(T["en"]["none"])}</div>
  <p class="legend" data-t="lg">{e(T["en"]["lg"])}</p>
  <div class="notlisted" id="list">
