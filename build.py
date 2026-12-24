@@ -186,16 +186,16 @@ def tile_svg(a, b, i):
 def crown_card(c, i):
     if c.get('photo'):
         cred = f'<span class="cred">Photo: {e(c["credit"])}</span>' if c.get('credit') else ''
-        return (f'<a class="crown ph" href="{e(c["source"])}" target="_blank" rel="noopener"><div class="art">'
+        return (f'<a class="crown ph" href="/titleholders/{c["slug"]}/"><div class="art">'
                 f'<img src="{e(c["photo"])}" alt="{e(c["name"])}, {e(c["title"])}" loading="lazy" decoding="async">'
                 f'<span class="yr">{e(str(c["year"]))}</span>'
                 f'<span class="cap"><span class="t">{e(c["title"])}</span><span class="n">{e(c["name"])}</span></span></div>'
-                f'<span class="r">{e(c.get("note", ""))}</span>{cred}<span class="s"><span data-t="src">Read the news</span> ↗</span></a>')
+                f'<span class="r">{e(c.get("note", ""))}</span>{cred}<span class="s"><span data-t="more2">Read more</span> →</span></a>')
     a, b = (c.get('colors') or ['#3a3a3a', '#6a6a6a'])[:2]
     svg = f'<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cg{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs><rect width="200" height="250" fill="url(#cg{i})"/><path d="M60 92 L74 62 L100 84 L126 62 L140 92 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="74" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="126" cy="60" r="3" fill="#fff" fill-opacity=".7"/><circle cx="100" cy="80" r="3" fill="#fff" fill-opacity=".7"/></svg>'
-    return (f'<a class="crown" href="{e(c["source"])}" target="_blank" rel="noopener"><div class="art">{svg}<span class="yr">{e(str(c["year"]))}</span>'
+    return (f'<a class="crown" href="/titleholders/{c["slug"]}/"><div class="art">{svg}<span class="yr">{e(str(c["year"]))}</span>'
             f'<span class="ini">{e(ini(c["name"]))}</span></div><span class="t">{e(c["title"])}</span><span class="n">{e(c["name"])}</span>'
-            f'<span class="r">{e(c.get("note", ""))}</span><span class="s"><span data-t="src">Read the news</span> ↗</span></a>')
+            f'<span class="r">{e(c.get("note", ""))}</span><span class="s"><span data-t="more2">Read more</span> →</span></a>')
 
 def org_card(d):
     badges = ''
@@ -241,7 +241,7 @@ art = '<div class="hart" aria-hidden="false">'
 if c0:
     a1, b1 = (c0.get('colors') or ['#5b0f22', '#b5304e'])[:2]
     if c0.get('photo'):
-        art += (f'<a class="hc hc1 hph" href="/titleholders/" style="--a:{a1};--b:{b1}"><img src="{e(c0["photo"])}" alt="{e(c0["name"])}, {e(c0["title"])}" fetchpriority="high">'
+        art += (f'<a class="hc hc1 hph" href="/titleholders/{c0["slug"]}/" style="--a:{a1};--b:{b1}"><img src="{e(c0["photo"])}" alt="{e(c0["name"])}, {e(c0["title"])}" fetchpriority="high">'
                 f'<span class="hl" data-t="latest">Latest titleholder</span>'
                 f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
     else:
@@ -284,9 +284,12 @@ home += f'''<section class="band dark" id="titles">
 <div class="wrap">
  <div class="head">
   <div><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>
-  <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
  </div>
- <div class="rail" id="rail" tabindex="0">{crowns_html()}</div>
+ <div class="railwrap">
+  <button class="rarrow prev" id="prev" aria-label="Previous">←</button>
+  <div class="rail" id="rail" tabindex="0">{crowns_html()}</div>
+  <button class="rarrow next" id="next" aria-label="Next">→</button>
+ </div>
  <a class="morelink" href="/titleholders/" data-t="allt">See all titleholders →</a>
 </div>
 </section>
@@ -375,6 +378,49 @@ th = f'''<main>
 write('titleholders/index.html', page('/titleholders/', 'Sri Lankan Pageant Titleholders: Miss, Mr & Mrs Sri Lanka | Model Map LK',
       'Recent Sri Lankan pageant titleholders and international results, including Miss Universe Sri Lanka, Mrs. Sri Lanka World and Mr. Sri Lanka, with news sources.', th))
 
+
+# titleholder profile pages
+def crown_art(c, i, cls='pfart'):
+    if c.get('photo'):
+        return f'<div class="{cls} ph"><img src="{e(c["photo"])}" alt="{e(c["name"])}, {e(c["title"])}"></div>'
+    a, b = (c.get('colors') or ['#3a3a3a', '#6a6a6a'])[:2]
+    return (f'<div class="{cls}" style="background:linear-gradient(150deg,{a},{b})"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
+            f'<span class="ini">{e(ini(c["name"]))}</span></div>')
+
+for i, c in enumerate(CROWNS):
+    srcs = [c['source']] + c.get('more_sources', [])
+    from urllib.parse import urlparse
+    src_html = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(urlparse(u).netloc.replace("www.", ""))} ↗</a></li>' for u in srcs)
+    cred = f'<p class="cred">Photo: {e(c["credit"])}</p>' if c.get('credit') else ''
+    others = [o for o in CROWNS if o is not c][:4]
+    body = f'''<main>
+<section class="band dark pf">
+<div class="wrap pfgrid">
+ <div>{crown_art(c, i)}{cred}</div>
+ <div class="pftext">
+  <a class="crumb" href="/titleholders/" data-t="allth">← All titleholders</a>
+  <p class="pftitle">{e(c["title"])} · {e(str(c["year"]))}</p>
+  <h1>{e(c["name"])}</h1>
+  <p class="pflede">{e(c.get("note", ""))}</p>
+  <p class="pfabout">{e(c.get("about", ""))}</p>
+  <div class="pfsrc"><b data-t="srcl">News sources</b><ul>{src_html}</ul></div>
+ </div>
+</div>
+</section>
+<section class="band dark">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="moreth">More titleholders</h2></div></div>
+ <div class="crowns">{"".join(crown_card(o, 100 + j) for j, o in enumerate(others))}</div>
+</div>
+</section>
+</main>
+'''
+    desc = (c.get('about') or c.get('note', ''))[:155]
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "name": f'{c["name"]}, {c["title"]} {c["year"]}',
+          "mainEntity": {"@type": "Person", "name": c['name'], "award": f'{c["title"]} {c["year"]}', "nationality": "Sri Lankan"},
+          "url": f"{SITE}/titleholders/{c['slug']}/"}
+    write(f'titleholders/{c["slug"]}/index.html', page(f'/titleholders/{c["slug"]}/', f'{c["name"]}, {c["title"]} {c["year"]} | Model Map LK', desc, body, ld))
+
 # grooming
 groom = ''.join(f'<div class="g"><h2 style="font:500 24px/1.15 var(--ttl);margin-bottom:12px">{e(g["section"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["tips"])}</ul><span class="soon" data-t="soon">Product picks coming soon</span></div>' for g in GROOM)
 gr = f'''<main>
@@ -452,7 +498,7 @@ write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ens
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES]
+urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

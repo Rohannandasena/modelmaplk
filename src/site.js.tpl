@@ -36,7 +36,9 @@ if(dir){
 /* titleholder rail */
 const rail=$("#rail");
 if(rail){
- const step=()=>(rail.firstElementChild?.offsetWidth||280)+14;
+ const step=()=>((rail.firstElementChild?.offsetWidth||280)+14)*2;
+ const edge=()=>{$("#prev").disabled=rail.scrollLeft<8;$("#next").disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8};
+ rail.addEventListener("scroll",edge,{passive:true});addEventListener("resize",edge);setTimeout(edge,300);
  $("#prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
  $("#next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
  rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();rail.scrollBy({left:step(),behavior:"smooth"})}if(e.key==="ArrowLeft"){e.preventDefault();rail.scrollBy({left:-step(),behavior:"smooth"})}});

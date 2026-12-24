@@ -10,7 +10,12 @@
    "#b5304e"
   ],
   "photo": "/img/titleholders/nimhara-sasindi.jpg",
-  "credit": ""
+  "credit": "",
+  "slug": "nimhara-sasindi",
+  "about": "Nimhara Sasindi holds the Miss Universe Sri Lanka 2026 title. As Sri Lanka's representative, she competed at the Miss Universe 2026 pageant in Puerto Rico, Ada Derana reported in November 2026. The Miss Universe Sri Lanka franchise is led by National Director Nirmal Bandara.",
+  "more_sources": [
+   "https://en.wikipedia.org/wiki/Miss_Universe_Sri_Lanka"
+  ]
  },
  {
   "year": "2026",
@@ -23,7 +28,9 @@
    "#a8782f"
   ],
   "photo": "/img/titleholders/nishadi-ekanayake.jpg",
-  "credit": ""
+  "credit": "",
+  "slug": "nishadi-ekanayake",
+  "about": "Nishadi Ekanayake was crowned Mrs. Sri Lanka World 2026 at the pageant's grand finale, Ada Derana reported in October 2026. Mrs. Sri Lanka World is led by National Director Chandimal Jayasinghe."
  },
  {
   "year": "2024",
@@ -36,7 +43,12 @@
    "#5a5a5a"
   ],
   "photo": "/img/titleholders/megha-sooriyaarachchi.jpg",
-  "credit": "worldbeauties.org"
+  "credit": "worldbeauties.org",
+  "slug": "megha-sooriyaarachchi",
+  "about": "Megha Sooriyaarachchi was crowned Siyatha Mr. World Sri Lanka 2024 and went on to represent Sri Lanka at Mr. World 2024, where Ada Derana reported he picked up several wins during the competition.",
+  "more_sources": [
+   "https://news.kln.ac.lk/index.php/updates/news/1960-megha-sooriyaarachchi-crowned-siyatha-mr-world-sri-lanka-2024"
+  ]
  },
  {
   "year": "2026",
@@ -49,7 +61,9 @@
    "#2f5f86"
   ],
   "photo": "/img/titleholders/akesh-munasinghe.jpg",
-  "credit": ""
+  "credit": "",
+  "slug": "akesh-munasinghe",
+  "about": "Akesh Munasinghe is the current Mr. Sri Lanka. In 2026 he represented the country at Mister Cosmopolitan in Vietnam, according to The Morning. He began his modelling career after completing a professional modelling course at Model with Ruki, a Sri Lankan model academy and agency listed in our directory."
  },
  {
   "year": "2025",
@@ -62,7 +76,9 @@
    "#2e7a55"
   ],
   "photo": "/img/titleholders/vishmitha-divyanja.jpg",
-  "credit": ""
+  "credit": "",
+  "slug": "vishmitha-divyanja",
+  "about": "Vishmitha Divyanja won the Mister Fitness Supermodel World 2025 title at the grand finale in Ho Chi Minh City, Vietnam, Ada Derana reported."
  },
  {
   "year": "2025",
@@ -73,7 +89,9 @@
   "colors": [
    "#2b1236",
    "#7d3f96"
-  ]
+  ],
+  "slug": "sabina-yousaf",
+  "about": "Sabina Yousaf represented Sri Lanka at the 41st Mrs. World pageant in Las Vegas, where she was named second runner-up and also won the Mrs. Photogenic award, Ada Derana reported."
  },
  {
   "year": "2025",
@@ -84,7 +102,9 @@
   "colors": [
    "#4a0f1b",
    "#9c2a42"
-  ]
+  ],
+  "slug": "lihasha-lindsay-white",
+  "about": "Lihasha Lindsay-White was crowned Miss Universe Sri Lanka 2025 and represented Sri Lanka at Miss Universe 2025 in Bangkok, according to the Sunday Observer."
  },
  {
   "year": "2024",
@@ -95,6 +115,8 @@
   "colors": [
    "#3d1a0c",
    "#b0552b"
-  ]
+  ],
+  "slug": "anudi-gunasekara",
+  "about": "Anudi Gunasekara won the Siyatha Miss World Sri Lanka 2024 title and went on to represent Sri Lanka at Miss World 2025, the University of Kelaniya reported."
  }
 ]
