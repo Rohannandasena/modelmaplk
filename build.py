@@ -209,8 +209,12 @@ def org_card(d):
     if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
     link = d.get('url') or (d.get('source') if d.get('source', '').startswith('https://') else '')
     more = f'<a class="more" href="{e(link)}" target="_blank" rel="noopener" data-t="visit">More info ↗</a>' if link else ''
+    if d.get('logo'):
+        logo = f'<div class="logoc lg"><img src="{e(d["logo"])}" alt="{e(d["name"])} logo" loading="lazy"></div>'
+    else:
+        logo = f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div>'
     return (f'<div class="org" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
-            f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div><b>{e(d["name"])}</b>'
+            + logo + f'<b>{e(d["name"])}</b>'
             f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
             f'<span class="desc">{e(d["description"])}</span>{badges}{more}</div>')
 
@@ -255,7 +259,8 @@ if c0:
                 f'<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
                 f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
 if l0:
-    art += (f'<a class="hc hc2" href="/agencies/"><span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
+    lc = f'<span class="logoc lg"><img src="{e(l0["logo"])}" alt=""></span>' if l0.get('logo') else f'<span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
+    art += (f'<a class="hc hc2" href="/agencies/">{lc}'
             f'<span><b>{e(l0["name"])}</b><span><span data-t="{l0["type"]}">{TYPE_EN[l0["type"]]}</span> · {e(l0["city"])}</span></span></a>')
 if g0:
     art += (f'<a class="hc hc3" href="/guides/{g0["slug"]}/"><span class="hl" data-t="newg">New guide</span><b>{e(g0["title"])}</b>'

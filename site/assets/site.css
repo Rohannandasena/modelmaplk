@@ -470,3 +470,8 @@ h1,h2{font-weight:500;letter-spacing:-.01em}
 .search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent),0 12px 30px rgb(23 17 15 / .12)}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .hero .stats{position:relative;z-index:1}
+
+/* agency logos */
+.logoc.lg{background:#fff;overflow:hidden;border:1px solid var(--line)}
+.logoc.lg img{width:78%;height:78%;object-fit:contain}
+.hc2 .logoc.lg img{width:80%;height:80%}
