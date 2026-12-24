@@ -9,7 +9,8 @@
   "color": "#111",
   "checked": true,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "rank": 6
  },
  {
   "name": "The Model Atelier",
@@ -21,7 +22,8 @@
   "color": "#8e1230",
   "checked": true,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "rank": 5
  },
  {
   "name": "the agency sri lanka",
@@ -33,7 +35,8 @@
   "color": "#2f5f86",
   "checked": true,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "rank": 3
  },
  {
   "name": "The Walk Academy",
@@ -69,7 +72,8 @@
   "color": "#1f2a24",
   "checked": true,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "rank": 4
  },
  {
   "name": "Model with Ruki",
@@ -81,6 +85,33 @@
   "color": "#5a2a4a",
   "checked": true,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "rank": 7
+ },
+ {
+  "name": "BK Model Agency",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Modelling agency.",
+  "url": "",
+  "source": "personal",
+  "color": "#2b2118",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 1
+ },
+ {
+  "name": "Adam and Eve Modelling Agency",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Modelling agency.",
+  "url": "",
+  "source": "personal",
+  "color": "#3d1424",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24",
+  "rank": 2
  }
 ]

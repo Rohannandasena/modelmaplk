@@ -46,6 +46,7 @@ Add `draft: true` to keep a guide off the site (for example while facts are unco
 
 ## 6. Listings (`data/listings.json`)
 Each entry: `name`, `type` (agency | academy | photo), `city`, `description` (one neutral line, no praise), `url` (their site or main social page), `source` (the page proving it exists and is active), `color` (any dark hex), `checked: false`, `featured: false`, `added` (YYYY-MM-DD).
+`rank` and `source: "personal"` are set only by Rohan (his own ranking and first-hand checks): never add, change or remove them. New listings go after the ranked ones.
 Only add businesses with recent public activity (posts or news within about 12 months). Put anything uncertain in `notes/to-verify.md` instead.
 
 ## 6b. Titleholders (`data/titleholders.json`)

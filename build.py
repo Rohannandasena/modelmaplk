@@ -23,6 +23,8 @@ def jl(p): return json.loads(rd(p))
 
 T = jl('src/i18n.json')
 LIST = jl('data/listings.json')
+# Rohan's ranking first (rank 1, 2, ...), then everything else in file order
+LIST.sort(key=lambda d: d.get('rank') or 9999)
 CROWNS = jl('data/titleholders.json')
 for _c in CROWNS:
     _c.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _c.get('name', '').lower()).strip('-'))
@@ -79,7 +81,9 @@ def check():
                 errs.append(f'listings.json #{i} ({d.get("name")}): missing "{k}"')
         if d.get('type') not in TYPE_EN:
             errs.append(f'listings.json #{i}: type must be agency, academy or photo')
-        if d.get('source') and not d['source'].startswith('https://'):
+        if d.get('source') == 'personal' and not d.get('checked'):
+            errs.append(f'listings.json #{i}: source "personal" is only for listings Rohan has checked himself')
+        if d.get('source') and d['source'] != 'personal' and not d['source'].startswith('https://'):
             errs.append(f'listings.json #{i}: source must be an https:// link')
     names = [d['name'].lower() for d in LIST]
     for n in set(names):
@@ -203,7 +207,7 @@ def org_card(d):
     badges = ''
     if d.get('checked'): badges += '<span class="badge">✓ <span data-t="ok">Checked</span></span>'
     if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
-    link = d.get('url') or d.get('source')
+    link = d.get('url') or (d.get('source') if d.get('source', '').startswith('https://') else '')
     more = f'<a class="more" href="{e(link)}" target="_blank" rel="noopener" data-t="visit">More info ↗</a>' if link else ''
     return (f'<div class="org" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
             f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div><b>{e(d["name"])}</b>'
