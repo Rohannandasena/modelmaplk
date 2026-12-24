@@ -38,7 +38,14 @@ const rail=$("#rail");
 if(rail){
  const step=()=>((rail.firstElementChild?.offsetWidth||280)+14)*2;
  const edge=()=>{$("#prev").disabled=rail.scrollLeft<8;$("#next").disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8};
- rail.addEventListener("scroll",edge,{passive:true});addEventListener("resize",edge);setTimeout(edge,300);
+ rail.addEventListener("scroll",edge,{passive:true});
+ /* hovering an arrow keeps the row gliding in that direction */
+ let dir=0,raf=0;
+ const glide=()=>{if(!dir){raf=0;return}rail.scrollLeft+=dir*7;edge();raf=requestAnimationFrame(glide)};
+ [["#prev",-1],["#next",1]].forEach(([sel,d])=>{const b=$(sel);
+  b.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;dir=d;rail.style.scrollBehavior="auto";rail.style.scrollSnapType="none";if(!raf)raf=requestAnimationFrame(glide)});
+  b.addEventListener("pointerleave",()=>{dir=0;rail.style.scrollBehavior="";rail.style.scrollSnapType=""});
+ });addEventListener("resize",edge);setTimeout(edge,300);
  $("#prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
  $("#next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
  rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();rail.scrollBy({left:step(),behavior:"smooth"})}if(e.key==="ArrowLeft"){e.preventDefault();rail.scrollBy({left:-step(),behavior:"smooth"})}});
