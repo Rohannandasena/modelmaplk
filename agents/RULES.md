@@ -66,3 +66,6 @@ Guides are English on the site. If asked to translate, write Sinhala or Tamil ve
 ## 6d. SEO files
 - After adding a guide, titleholder or listing, run `python3 tools/make_og.py` (needs Pillow) to make its share image. If Pillow isn't installed, skip it; the page falls back to the home share image.
 - Sinhala/Tamil pages under /si/ and /ta/ are built automatically from `src/i18n.json`. New text on those pages needs a key in all three languages.
+
+## 6e. Academy enquiries (Rohan's lead business)
+- Academy pages show a course enquiry form and WhatsApp button that go to Model Map LK, not the academy's own phone or email. Never add an academy's direct phone, email or WhatsApp to the page, and never remove the enquiry form.

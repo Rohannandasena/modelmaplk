@@ -948,3 +948,15 @@ img,svg,video{max-width:100%}
  .wordmark{font-size:15vw;padding:0}
  h1,h2,h3,b{overflow-wrap:anywhere}
 }
+
+/* course enquiry card */
+.enq .enqp{font-size:15px;color:var(--soft);margin:0 0 10px}
+.enq .enqp b{color:var(--ink)}
+.eform{display:grid;gap:10px}
+.eform label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--ink)}
+.eform input,.eform textarea{font:inherit;font-weight:400;font-size:15px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.eform textarea{resize:vertical}
+.eform input:focus,.eform textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:1px}
+.eform .btn{width:100%;justify-content:center}
+.enqnote{font-size:12px;color:var(--soft);margin:2px 0}
+.eform .fmsg{font-size:14px;color:var(--acc);margin:0;min-height:1em}

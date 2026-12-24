@@ -742,6 +742,29 @@ CHECKS = ['Visit their office or studio, or meet in a public place, before you s
           'Bring a parent or guardian if you are under 18.',
           'Never send revealing photos. Digitals are simple, clothed and natural.']
 
+def enquiry_card(d):
+    msg = quote(f'Hi Model Map LK, I would like to join a course at {d["name"]}.')
+    return f'''<aside class="ccard enq" id="enquire"><p class="eyebrow"><span class="ebl"></span><span data-t="enqh">Enquire about courses</span></p>
+ <p class="enqp"><span data-t="enqp">Send your details and Model Map LK will connect you with</span> <b>{e(d["name"])}</b>. <span data-t="enqfree">Free for students.</span></p>
+ <form class="eform w3f" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{KEY}">
+  <input type="hidden" name="subject" value="Course enquiry: {e(d["name"])}">
+  <input type="hidden" name="from_name" value="Model Map LK enquiries">
+  <input type="hidden" name="academy" value="{e(d["name"])}">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+  <label><span data-t="en1">Your name</span><input name="name" required autocomplete="name"></label>
+  <label><span data-t="en2">Phone or WhatsApp</span><input name="phone" type="tel" required autocomplete="tel"></label>
+  <label><span data-t="en3">Age</span><input name="age" type="number" min="5" max="80" required inputmode="numeric"></label>
+  <label class="guard" hidden><span data-t="en4">Parent or guardian name and phone</span><input name="guardian"></label>
+  <label><span data-t="en5">City</span><input name="city"></label>
+  <label><span data-t="en6">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
+  <p class="enqnote" data-t="enqnote">We only share your details with this academy, to arrange your course.</p>
+  <button class="btn" type="submit" data-t="en7">Send enquiry</button>
+  <p class="fmsg" role="status"></p>
+ </form>
+ <a class="cpill wa wide" href="{WA}?text={msg}" target="_blank" rel="noopener">{WA_SVG}<span data-t="enqwa">Or WhatsApp us</span></a>
+</aside>'''
+
 def listing_page(d):
     rank = d.get('rank')
     same = [o for o in LIST if o['type'] == d['type'] and o is not d][:4]
@@ -755,6 +778,8 @@ def listing_page(d):
         acts += f'<a class="btn pill cta" href="{e(c["website"])}" target="_blank" rel="noopener"><span data-t="visitsite">Visit website</span><span class="arr" aria-hidden="true">↗</span></a>'
     if c.get('instagram'):
         acts += f'<a class="cpill" href="{e(c["instagram"])}" target="_blank" rel="noopener">{ic("instagram")}<span>Instagram</span></a>'
+    if d['type'] == 'academy':
+        acts = '<a class="btn pill cta" href="#enquire"><span data-t="enqbtn">Enquire about this course</span><span class="arr" aria-hidden="true">→</span></a>'
     if not acts:
         acts = f'<a class="cpill wa" href="{WA}?text={quote("Hi Model Map LK, I would like to contact " + d["name"] + ".")}" target="_blank" rel="noopener">{WA_SVG}<span data-t="askmm">Ask Model Map LK</span></a>'
     about = ''.join(f'<p>{e(p)}</p>' for p in d.get('about') or [d['description']])
@@ -794,7 +819,7 @@ def listing_page(d):
   {news}
   <p class="note2">Written by Model Map LK from public sources and our own experience. Details can change, so always confirm with the business directly.</p>
  </article>
- {contact_card(d)}
+ {enquiry_card(d) if d['type'] == 'academy' else contact_card(d)}
 </div>
 </section>
 <section class="band alt">
@@ -809,7 +834,7 @@ def listing_page(d):
           "description": d['description'], "url": SITE + f'/agencies/{d["slug"]}/'}
     if c.get('website'): ld['sameAs'] = [u for u in [c.get('website'), c.get('instagram'), c.get('facebook')] if u]
     if c.get('address'): ld['address'] = {"@type": "PostalAddress", "streetAddress": c['address'], "addressCountry": "LK"}
-    if c.get('phone'): ld['telephone'] = c['phone']
+    if c.get('phone') and d['type'] != 'academy': ld['telephone'] = c['phone']
     title = f'{d["name"]}: {TYPE_EN[d["type"]]} in {d["city"]} | Model Map LK'
     desc = (d.get('about') or [d['description']])[0]
     desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '...'

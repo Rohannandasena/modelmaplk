@@ -139,7 +139,21 @@
   "backdir": "Back to the directory",
   "aboutx": "About",
   "beforej": "Before you join",
-  "morelike": "More like this"
+  "morelike": "More like this",
+  "enqh": "Enquire about courses",
+  "enqp": "Send your details and Model Map LK will connect you with",
+  "enqfree": "Free for students.",
+  "en1": "Your name",
+  "en2": "Phone or WhatsApp",
+  "en3": "Age",
+  "en4": "Parent or guardian name and phone",
+  "en5": "City",
+  "en6": "Message (optional)",
+  "enqnote": "We only share your details with this academy, to arrange your course.",
+  "en7": "Send enquiry",
+  "enqwa": "Or WhatsApp us",
+  "enqbtn": "Enquire about this course",
+  "eok": "Thank you! We will contact you soon."
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -281,7 +295,21 @@
   "backdir": "නාමාවලියට ආපසු",
   "aboutx": "විස්තර",
   "beforej": "එක්වීමට පෙර",
-  "morelike": "මෙවැනි තවත්"
+  "morelike": "මෙවැනි තවත්",
+  "enqh": "පාඨමාලා ගැන විමසන්න",
+  "enqp": "ඔබේ විස්තර එවන්න, Model Map LK ඔබව සම්බන්ධ කරනු ඇත",
+  "enqfree": "සිසුන්ට නොමිලේ.",
+  "en1": "ඔබේ නම",
+  "en2": "දුරකථන හෝ WhatsApp",
+  "en3": "වයස",
+  "en4": "දෙමාපිය හෝ භාරකරුගේ නම සහ දුරකථනය",
+  "en5": "නගරය",
+  "en6": "පණිවිඩය (අවශ්‍ය නම්)",
+  "enqnote": "ඔබේ විස්තර පාඨමාලාව සකස් කිරීමට මෙම ඇකඩමිය සමඟ පමණක් බෙදා ගනිමු.",
+  "en7": "විමසීම යවන්න",
+  "enqwa": "නැතහොත් WhatsApp කරන්න",
+  "enqbtn": "මෙම පාඨමාලාව ගැන විමසන්න",
+  "eok": "ස්තූතියි! අපි ඉක්මනින් ඔබව සම්බන්ධ කර ගන්නෙමු."
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -423,6 +451,20 @@
   "backdir": "கோப்பகத்திற்குத் திரும்ப",
   "aboutx": "பற்றி",
   "beforej": "சேருவதற்கு முன்",
-  "morelike": "இது போன்றவை"
+  "morelike": "இது போன்றவை",
+  "enqh": "பாடநெறிகள் பற்றி விசாரிக்க",
+  "enqp": "உங்கள் விவரங்களை அனுப்புங்கள், Model Map LK உங்களை இணைக்கும்",
+  "enqfree": "மாணவர்களுக்கு இலவசம்.",
+  "en1": "உங்கள் பெயர்",
+  "en2": "தொலைபேசி அல்லது WhatsApp",
+  "en3": "வயது",
+  "en4": "பெற்றோர் அல்லது பாதுகாவலர் பெயர் மற்றும் தொலைபேசி",
+  "en5": "நகரம்",
+  "en6": "செய்தி (விருப்பம்)",
+  "enqnote": "உங்கள் பாடநெறியை ஏற்பாடு செய்ய இந்த அகாடமியுடன் மட்டுமே உங்கள் விவரங்களைப் பகிர்வோம்.",
+  "en7": "விசாரணையை அனுப்பு",
+  "enqwa": "அல்லது WhatsApp செய்யுங்கள்",
+  "enqbtn": "இந்த பாடநெறி பற்றி விசாரிக்க",
+  "eok": "நன்றி! விரைவில் உங்களைத் தொடர்பு கொள்வோம்."
  }
 }

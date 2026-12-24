@@ -17,6 +17,23 @@ function apply(){
 }
 $$(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("mm-lang",L)}catch(_){}if(b.dataset.href&&b.dataset.href!==location.pathname){location.href=b.dataset.href+location.search+location.hash;return}apply()}));
 
+/* course enquiry forms */
+$$("form.w3f").forEach(f=>{
+ const age=f.querySelector('[name=age]'),g=f.querySelector('.guard');
+ if(age&&g)age.addEventListener("input",()=>{const u=age.value&&+age.value<18;g.hidden=!u;g.querySelector("input").required=!!u});
+ f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const m=f.querySelector(".fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;m.textContent="";
+  try{
+   const d=Object.fromEntries(new FormData(f));d.page=location.href;
+   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+   const j=await r.json();if(!j.success)throw 0;
+   f.reset();if(g)g.hidden=true;m.textContent=T[L].eok;
+  }catch(_){m.textContent=T[L].fer}
+  b.disabled=false;
+ });
+});
+
 /* directory filters */
 const dir=$("#dir");
 if(dir){
