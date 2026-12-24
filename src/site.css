@@ -835,10 +835,9 @@ h1,h2,.head h2{letter-spacing:-.025em}
 .panel:hover .pname,.panel:hover .ptitle,.panels:not(:hover) .panel:first-child .pname,.panels:not(:hover) .panel:first-child .ptitle{opacity:1;transform:none}
 .panel:hover .ptitle,.panels:not(:hover) .panel:first-child .ptitle{opacity:.8}
 
-/* marquee: outlined editorial caps */
-.marquee .mtrack span{text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3vw,40px);color:transparent;-webkit-text-stroke:1px var(--ink)}
-.marquee .mtrack span:nth-of-type(3n+1){color:var(--ink);-webkit-text-stroke:0;font-style:italic;text-transform:none}
-
+/* marquee: original style, slight tilt */
+main{overflow-x:clip}
+.marquee{rotate:-2deg;width:106%;margin:clamp(18px,2.4vw,30px) 0 clamp(18px,2.4vw,30px) -3%;position:relative;z-index:2;box-shadow:0 10px 30px -14px rgb(23 17 15 / .25)}
 /* giant footer wordmark */
 .wordmark{overflow:hidden;white-space:nowrap;text-align:center;padding:0 2vw;margin-top:-10px;font:500 clamp(56px,13.2vw,210px)/.9 "Fraunces",Georgia,serif;letter-spacing:-.05em;color:var(--ink);opacity:.92}
 .wordmark i{font-style:italic;color:var(--acc)}
