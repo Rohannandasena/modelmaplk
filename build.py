@@ -210,7 +210,7 @@ def org_card(d):
     link = d.get('url') or (d.get('source') if d.get('source', '').startswith('https://') else '')
     more = f'<a class="more" href="{e(link)}" target="_blank" rel="noopener" data-t="visit">More info ↗</a>' if link else ''
     if d.get('logo'):
-        logo = f'<div class="logoc lg"><img src="{e(d["logo"])}" alt="{e(d["name"])} logo" loading="lazy"></div>'
+        logo = f'<div class="logoc lg" style="background:{e(d.get("logo_bg") or "#fff")}"><img src="{e(d["logo"])}" alt="{e(d["name"])} logo" loading="lazy"></div>'
     else:
         logo = f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div>'
     return (f'<div class="org" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
@@ -259,7 +259,7 @@ if c0:
                 f'<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
                 f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
 if l0:
-    lc = f'<span class="logoc lg"><img src="{e(l0["logo"])}" alt=""></span>' if l0.get('logo') else f'<span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
+    lc = f'<span class="logoc lg" style="background:{e(l0.get("logo_bg") or "#fff")}"><img src="{e(l0["logo"])}" alt=""></span>' if l0.get('logo') else f'<span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
     art += (f'<a class="hc hc2" href="/agencies/">{lc}'
             f'<span><b>{e(l0["name"])}</b><span><span data-t="{l0["type"]}">{TYPE_EN[l0["type"]]}</span> · {e(l0["city"])}</span></span></a>')
 if g0:

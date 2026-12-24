@@ -10,7 +10,9 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 6
+  "rank": 6,
+  "logo": "/img/logos/the-walk-agency.png",
+  "logo_bg": "#000000"
  },
  {
   "name": "The Model Atelier",
@@ -23,7 +25,9 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 5
+  "rank": 5,
+  "logo": "/img/logos/the-model-atelier.png",
+  "logo_bg": "#000000"
  },
  {
   "name": "the agency sri lanka",
@@ -36,7 +40,9 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 3
+  "rank": 3,
+  "logo": "/img/logos/the-agency-sri-lanka.png",
+  "logo_bg": "#ffffff"
  },
  {
   "name": "The Walk Academy",
@@ -48,7 +54,9 @@
   "color": "#a8782f",
   "checked": false,
   "featured": false,
-  "added": "2026-12-24"
+  "added": "2026-12-24",
+  "logo": "/img/logos/the-walk-agency.png",
+  "logo_bg": "#000000"
  },
  {
   "name": "Pioneer International Campus",
@@ -73,7 +81,9 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 4
+  "rank": 4,
+  "logo": "/img/logos/panthera.png",
+  "logo_bg": "#000000"
  },
  {
   "name": "Model with Ruki",
@@ -86,20 +96,24 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 7
+  "rank": 7,
+  "logo": "/img/logos/model-with-ruki.png",
+  "logo_bg": "#000000"
  },
  {
   "name": "BK Model Agency",
   "type": "agency",
   "city": "Sri Lanka",
-  "description": "Modelling agency.",
+  "description": "Model agency and academy led by Brian Kerkoven.",
   "url": "",
   "source": "personal",
   "color": "#2b2118",
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 1
+  "rank": 1,
+  "logo": "/img/logos/bk-model-agency.png",
+  "logo_bg": "#ffffff"
  },
  {
   "name": "Adam and Eve Modelling Agency",
@@ -112,6 +126,8 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 2
+  "rank": 2,
+  "logo": "/img/logos/adam-and-eve.png",
+  "logo_bg": "#fefefe"
  }
 ]

@@ -475,3 +475,7 @@ h1,h2{font-weight:500;letter-spacing:-.01em}
 .logoc.lg{background:#fff;overflow:hidden;border:1px solid var(--line)}
 .logoc.lg img{width:78%;height:78%;object-fit:contain}
 .hc2 .logoc.lg img{width:80%;height:80%}
+.logoc.lg{border:1px solid var(--line)}
+.logoc.lg img{width:86%;height:86%;object-fit:contain;border-radius:50%}
+.org .logoc{width:112px;height:112px}
+.logoc.lg img{width:100%;height:100%;object-fit:cover;border-radius:50%}
