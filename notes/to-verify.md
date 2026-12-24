@@ -9,9 +9,13 @@ Rohan: write the answer under an item and tick it; agents will apply it.
 - [ ] AYA Talents: Facebook page only. Active? City?
 - [ ] the agency sri lanka: only a 2015 interview as source. Still active? Current website/Instagram?
 
+## Confirmed by Rohan from personal experience (2026-12-24)
+- [x] The Walk Agency, The Model Atelier, the agency sri lanka, Panthera Management Agency, Model with Ruki (marked Checked)
+
+## Still to get from Rohan
+- [ ] BK model agency: exact name, founder spelling (Brian Kerkoven?), city, Instagram/website
+- [ ] City and official Instagram/website for Panthera Management Agency and Model with Ruki (currently linked to news articles)
+
 ## For Rohan to mark Checked (after contacting them)
-- [ ] The Walk Agency
-- [ ] The Model Atelier
-- [ ] the agency sri lanka
 - [ ] The Walk Academy
 - [ ] Pioneer International Campus

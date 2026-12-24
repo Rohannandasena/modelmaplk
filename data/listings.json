@@ -7,7 +7,7 @@
   "url": "https://www.walkagency.lk/",
   "source": "https://www.walkagency.lk/",
   "color": "#111",
-  "checked": false,
+  "checked": true,
   "featured": false,
   "added": "2026-12-24"
  },
@@ -19,7 +19,7 @@
   "url": "https://www.themodelatelier.com/",
   "source": "https://www.themodelatelier.com/",
   "color": "#8e1230",
-  "checked": false,
+  "checked": true,
   "featured": false,
   "added": "2026-12-24"
  },
@@ -31,7 +31,7 @@
   "url": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
   "source": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
   "color": "#2f5f86",
-  "checked": false,
+  "checked": true,
   "featured": false,
   "added": "2026-12-24"
  },
@@ -56,6 +56,30 @@
   "source": "https://www.studyway.lk/pioneer-international-campus/diploma-in-professional-modeling",
   "color": "#2e7a55",
   "checked": false,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "Panthera Management Agency",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Talent management agency representing Sri Lankan models.",
+  "url": "https://www.dailymirror.lk/life/Panduka-Ekanayake/243-328069",
+  "source": "https://www.dailymirror.lk/life/Panduka-Ekanayake/243-328069",
+  "color": "#1f2a24",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-24"
+ },
+ {
+  "name": "Model with Ruki",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Model academy and agency that runs professional modelling courses.",
+  "url": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7",
+  "source": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7",
+  "color": "#5a2a4a",
+  "checked": true,
   "featured": false,
   "added": "2026-12-24"
  }
