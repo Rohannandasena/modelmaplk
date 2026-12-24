@@ -129,7 +129,17 @@
   "eb1": "The directory",
   "eb2": "The faces",
   "eb3": "Start here",
-  "eb4": "The journal"
+  "eb4": "The journal",
+  "viewp": "View profile",
+  "askmm": "Ask Model Map LK",
+  "ownbiz": "Is this your business? Update this listing",
+  "visitsite": "Visit website",
+  "trainedhere": "Trained here",
+  "inthenews": "Sources & press",
+  "backdir": "Back to the directory",
+  "aboutx": "About",
+  "beforej": "Before you join",
+  "morelike": "More like this"
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -261,7 +271,17 @@
   "eb1": "නාමාවලිය",
   "eb2": "මුහුණු",
   "eb3": "මෙතැනින් අරඹන්න",
-  "eb4": "ලිපි"
+  "eb4": "ලිපි",
+  "viewp": "විස්තර බලන්න",
+  "askmm": "Model Map LK ගෙන් අසන්න",
+  "ownbiz": "මෙය ඔබේ ව්‍යාපාරයද? ලැයිස්තුව යාවත්කාලීන කරන්න",
+  "visitsite": "වෙබ් අඩවියට යන්න",
+  "trainedhere": "මෙහි පුහුණු වූයේ",
+  "inthenews": "මූලාශ්‍ර සහ පුවත්",
+  "backdir": "නාමාවලියට ආපසු",
+  "aboutx": "විස්තර",
+  "beforej": "එක්වීමට පෙර",
+  "morelike": "මෙවැනි තවත්"
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -393,6 +413,16 @@
   "eb1": "கோப்பகம்",
   "eb2": "முகங்கள்",
   "eb3": "இங்கே தொடங்குங்கள்",
-  "eb4": "இதழ்"
+  "eb4": "இதழ்",
+  "viewp": "விவரம் பார்க்க",
+  "askmm": "Model Map LK இடம் கேளுங்கள்",
+  "ownbiz": "இது உங்கள் வணிகமா? பட்டியலைப் புதுப்பிக்கவும்",
+  "visitsite": "இணையதளத்திற்குச் செல்ல",
+  "trainedhere": "இங்கே பயிற்சி பெற்றவர்",
+  "inthenews": "ஆதாரங்கள் மற்றும் செய்திகள்",
+  "backdir": "கோப்பகத்திற்குத் திரும்ப",
+  "aboutx": "பற்றி",
+  "beforej": "சேருவதற்கு முன்",
+  "morelike": "இது போன்றவை"
  }
 }

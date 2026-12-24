@@ -12,7 +12,26 @@
   "added": "2026-12-24",
   "rank": 6,
   "logo": "/img/logos/the-walk-agency.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "about": [
+   "The Walk Agency is a Sri Lankan modelling agency and booking platform based in Pepiliyane. Clients can book models, beauty artists, photographers and influencers in one place.",
+   "Talent can register online and build a public profile. The agency says it represents more than 200 models and has completed more than 500 bookings. It also runs The Walk Academy for new models."
+  ],
+  "contact": {
+   "website": "https://www.walkagency.lk/",
+   "instagram": "https://www.instagram.com/the_walk_model_academy/",
+   "facebook": "https://www.facebook.com/TheWalkModelAcademy/",
+   "phone": "076 924 2088",
+   "email": "thewalkmodelagency@gmail.com",
+   "address": "Colombo Road, Pepiliyane",
+   "hours": "Monday to Friday, 9:00 AM to 6:00 PM"
+  },
+  "news": [
+   {
+    "title": "The Walk Agency website",
+    "url": "https://www.walkagency.lk/"
+   }
+  ]
  },
  {
   "name": "The Model Atelier",
@@ -27,7 +46,21 @@
   "added": "2026-12-24",
   "rank": 5,
   "logo": "/img/logos/the-model-atelier.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "about": [
+   "The Model Atelier is a Colombo-based model and talent agency representing women and men from across Sri Lanka.",
+   "It books talent for fashion, editorial, advertising and commercial work, and also offers production support for shoots. New faces can apply through the agency's website."
+  ],
+  "contact": {
+   "website": "https://www.themodelatelier.com/",
+   "instagram": "https://www.instagram.com/themodelatelier/"
+  },
+  "news": [
+   {
+    "title": "The Model Atelier website",
+    "url": "https://www.themodelatelier.com/"
+   }
+  ]
  },
  {
   "name": "the agency sri lanka",
@@ -42,7 +75,26 @@
   "added": "2026-12-24",
   "rank": 3,
   "logo": "/img/logos/the-agency-sri-lanka.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "about": [
+   "the agency sri lanka is a model management agency founded by Anjuli Flamer Caldera. It set out to discover, develop and showcase Sri Lankan talent, at home and internationally.",
+   "It is known for The Agency Search, an island-wide hunt for new models where applicants go through industry challenges. Winners of the first season, Jayathi De Silva and Ireshan Perera, were signed, shot for portfolios and sent to walk abroad.",
+   "Beyond models, the agency has worked with stylists, hair and make-up artists and photographers, and has partnered with agencies overseas to place Sri Lankan faces internationally."
+  ],
+  "news": [
+   {
+    "title": "The Agency Sri Lanka, Life.lk",
+    "url": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344"
+   },
+   {
+    "title": "The Agency Search Season 1 finale, Daily FT",
+    "url": "https://www.ft.lk/article/566757/the-agency-search-Season-1-Finale-announces-Jayathi-De-Silva--Ireshan-Perera-as-Next-Gen-models"
+   },
+   {
+    "title": "Local modelling agency launches in Sri Lanka, Daily FT",
+    "url": "https://www.ft.lk/Fashion/local-modelling-agency-launches-in-sri-lanka/10404-511815"
+   }
+  ]
  },
  {
   "name": "Panthera Management Agency",
@@ -57,7 +109,18 @@
   "added": "2026-12-24",
   "rank": 4,
   "logo": "/img/logos/panthera.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "about": [
+   "Panthera Management is a Sri Lankan talent management agency that treats its models as brands, shaping how each one is presented to clients.",
+   "Its aim is to be a bridge between South Asian talent and global work. Panthera model Elina Gunawardena was approached by Ford Models Paris and went on to walk Paris Fashion Week, including opening the Isabel Marant show.",
+   "Creative director Panduka Ekanayake joined the agency as a Director, with plans to bring Indian and European faces to Sri Lanka and send Sri Lankan talent abroad."
+  ],
+  "news": [
+   {
+    "title": "Panduka Ekanayake, Daily Mirror",
+    "url": "https://www.dailymirror.lk/life/Panduka-Ekanayake/243-328069"
+   }
+  ]
  },
  {
   "name": "Model with Ruki",
@@ -72,7 +135,18 @@
   "added": "2026-12-24",
   "rank": 7,
   "logo": "/img/logos/model-with-ruki.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "about": [
+   "Model with Ruki is a Sri Lankan model academy and model agency that runs professional modelling courses.",
+   "Mr. Sri Lanka 2026, Akesh Munasinghe, trained here before his pageant career, completing the course about a year and a half before he took the title."
+  ],
+  "news": [
+   {
+    "title": "Akesh Munasinghe interview, The Morning",
+    "url": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7"
+   }
+  ],
+  "related_titleholder": "akesh-munasinghe"
  },
  {
   "name": "BK Model Agency",
@@ -87,7 +161,22 @@
   "added": "2026-12-24",
   "rank": 1,
   "logo": "/img/logos/bk-model-agency.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "about": [
+   "BK Model Agency is led by Brian Kerkoven, one of Sri Lanka's best-known model trainers and runway choreographers. He has spent years finding new faces, training them for the ramp and choreographing fashion shows and pageants.",
+   "Press coverage describes him handpicking models he believes can succeed and training them himself. He also designs pageant and evening wear under his own labels, BRIAN KERKOVEN Women and BRIAN KERKOVEN Men, and has shown collections in India, Spain, the UK and the USA.",
+   "Model Map LK lists BK Model Agency from our own experience in the industry. Ask the agency directly about current castings and how they sign new models."
+  ],
+  "news": [
+   {
+    "title": "The Model Maker, Daily FT",
+    "url": "https://ft.lk/ft-lite/brian-kerkoven-the-model-maker/6-236724"
+   },
+   {
+    "title": "Brian Kerkoven's 'must look different' approach, Sunday Observer",
+    "url": "https://www.sundayobserver.lk/2025/02/23/news-features/45630/brian-kerkovens-must-look-different-approach"
+   }
+  ]
  },
  {
   "name": "Adam and Eve Modelling Agency",
@@ -102,7 +191,11 @@
   "added": "2026-12-24",
   "rank": 2,
   "logo": "/img/logos/adam-and-eve.png",
-  "logo_bg": "#fefefe"
+  "logo_bg": "#fefefe",
+  "about": [
+   "Adam and Eve Modelling Agency is a Sri Lankan modelling agency, listed on Model Map LK from our own experience in the industry.",
+   "We're still adding details such as their address and booking contacts. Until then, message us and we'll help you reach them, and always confirm details with the agency yourself before you sign or pay."
+  ]
  },
  {
   "name": "Szaid Images by Rozanne Diasz",
@@ -117,7 +210,18 @@
   "added": "2026-12-24",
   "rank": 1,
   "logo": "/img/logos/szaid-images.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "about": [
+   "Szaid Images is the modelling academy of Rozanne Diasz, a Sri Lankan runway model often called a queen of the ramp, who has walked shows at home and abroad.",
+   "She began training with just two models more than 16 years ago. Her teaching goes beyond the catwalk to building confidence and personality, and she focuses on what the local fashion industry actually needs.",
+   "Students learn the whole production, not just the walk. In her yearly student show, groups create their own concepts, music, choreography and styling."
+  ],
+  "news": [
+   {
+    "title": "Rozanne Diasz, Daily Mirror",
+    "url": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799"
+   }
+  ]
  },
  {
   "name": "BK Model Academy",
@@ -132,7 +236,22 @@
   "added": "2026-12-24",
   "rank": 2,
   "logo": "/img/logos/bk-model-agency.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "about": [
+   "BK Model Academy is the training side of Brian Kerkoven's work. He is known in Sri Lanka as a model trainer and choreographer, preparing models for runway shows and pageants.",
+   "Expect a focus on the runway walk, posing, presentation and stage confidence, the skills he is known for teaching. Ask the academy about current course dates, length and fees before you sign up.",
+   "Model Map LK lists BK Model Academy from our own experience in the industry."
+  ],
+  "news": [
+   {
+    "title": "The Model Maker, Daily FT",
+    "url": "https://ft.lk/ft-lite/brian-kerkoven-the-model-maker/6-236724"
+   },
+   {
+    "title": "Brian Kerkoven's 'must look different' approach, Sunday Observer",
+    "url": "https://www.sundayobserver.lk/2025/02/23/news-features/45630/brian-kerkovens-must-look-different-approach"
+   }
+  ]
  },
  {
   "name": "Adam and Eve Academy",
@@ -147,7 +266,11 @@
   "added": "2026-12-24",
   "rank": 3,
   "logo": "/img/logos/adam-and-eve.png",
-  "logo_bg": "#fefefe"
+  "logo_bg": "#fefefe",
+  "about": [
+   "Adam and Eve Academy is the training arm of Adam and Eve Modelling Agency, listed on Model Map LK from our own experience in the industry.",
+   "Ask the academy about course content, length and fees, and whether graduates are considered for the agency. We're adding full contact details soon."
+  ]
  },
  {
   "name": "The Walk Academy",
@@ -162,6 +285,25 @@
   "added": "2026-12-24",
   "rank": 4,
   "logo": "/img/logos/the-walk-agency.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "about": [
+   "The Walk Academy is the training arm of The Walk Agency in Pepiliyane. It runs professional modelling courses taught by people who work in the industry.",
+   "Graduates can launch a profile on The Walk's booking platform, which gives a clear path from training to paid work. Ask the academy for current course dates, length and fees."
+  ],
+  "contact": {
+   "website": "https://www.walkagency.lk/",
+   "instagram": "https://www.instagram.com/the_walk_model_academy/",
+   "facebook": "https://www.facebook.com/TheWalkModelAcademy/",
+   "phone": "076 924 2088",
+   "email": "thewalkmodelagency@gmail.com",
+   "address": "Colombo Road, Pepiliyane",
+   "hours": "Monday to Friday, 9:00 AM to 6:00 PM"
+  },
+  "news": [
+   {
+    "title": "The Walk Agency website",
+    "url": "https://www.walkagency.lk/"
+   }
+  ]
  }
 ]

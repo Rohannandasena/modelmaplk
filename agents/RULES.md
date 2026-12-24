@@ -57,3 +57,8 @@ Guides are English on the site. If asked to translate, write Sinhala or Tamil ve
 
 ## 8. Build and publish
 `python3 build.py` must pass (it checks for TO VERIFY/TODO text, missing fields and bad dates). If it fails and you can't fix it, revert your change, don't push broken work, and explain in the log.
+
+## 6c. Listing profile pages (/agencies/<slug>/)
+- Each listing in `data/listings.json` can have `about` (list of paragraphs, our own words), `contact` (website, instagram, facebook, phone, email, address, hours), `news` (list of {title, url}) and `related_titleholder` (a titleholder slug).
+- Every fact in `about` and every contact detail must come from the business's own official page or a named news source listed in `news`. Never guess a phone number, email or address.
+- Never remove or change Rohan's contact number (+94 78 880 6575) or the "Ask Model Map LK" button.

@@ -26,6 +26,8 @@ LIST = jl('data/listings.json')
 # Rohan's ranking first (rank 1, 2, ...), then everything else in file order
 TYPE_ORDER = {'agency': 0, 'academy': 1, 'photo': 2}
 LIST.sort(key=lambda d: (TYPE_ORDER.get(d['type'], 9), d.get('rank') or 9999))
+for _d in LIST:
+    _d.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _d['name'].lower()).strip('-'))
 CROWNS = jl('data/titleholders.json')
 for _c in CROWNS:
     _c.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _c.get('name', '').lower()).strip('-'))
@@ -237,20 +239,19 @@ def crown_card(c, i):
             f'<span class="ini">{e(ini(c["name"]))}</span></div><span class="t">{e(c["title"])}</span><span class="n">{e(c["name"])}</span>'
             f'<span class="r">{e(c.get("note", ""))}</span><span class="s"><span data-t="more2">Read more</span> →</span></a>')
 
+def org_logo(d, cls=''):
+    if d.get('logo'):
+        return f'<div class="logoc lg {cls}" style="background:{e(d.get("logo_bg") or "#fff")}"><img src="{e(d["logo"])}" alt="{e(d["name"])} logo" loading="lazy"></div>'
+    return f'<div class="logoc {cls}" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div>'
+
 def org_card(d):
     badges = ''
     if d.get('checked'): badges += '<span class="badge">✓ <span data-t="ok">Checked</span></span>'
     if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
-    link = d.get('url') or (d.get('source') if d.get('source', '').startswith('https://') else '')
-    more = f'<a class="more" href="{e(link)}" target="_blank" rel="noopener" data-t="visit">More info ↗</a>' if link else ''
-    if d.get('logo'):
-        logo = f'<div class="logoc lg" style="background:{e(d.get("logo_bg") or "#fff")}"><img src="{e(d["logo"])}" alt="{e(d["name"])} logo" loading="lazy"></div>'
-    else:
-        logo = f'<div class="logoc" style="background:{e(d.get("color") or "#333")}">{e(ini(d["name"]))}</div>'
-    return (f'<div class="org" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
-            + logo + f'<b>{e(d["name"])}</b>'
+    return (f'<a class="org" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
+            + org_logo(d) + f'<b>{e(d["name"])}</b>'
             f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
-            f'<span class="desc">{e(d["description"])}</span>{badges}{more}</div>')
+            f'<span class="desc">{e(d["description"])}</span>{badges}<span class="more"><span data-t="viewp">View profile</span> →</span></a>')
 
 STEP_LINK = [('/guides/how-to-become-a-model-in-sri-lanka/', 'become'), ('/guides/model-digitals-polaroids/', 'digital'),
              ('/guides/first-modelling-portfolio-tfp/', 'portfolio'), ('/guides/how-to-make-a-comp-card/', 'comp-card'),
@@ -653,12 +654,136 @@ write('404.html', page('/404.html', 'Page not found | Model Map LK', 'This page 
 if os.path.isdir(os.path.join(ROOT, 'src/img')):
     shutil.copytree(os.path.join(ROOT, 'src/img'), os.path.join(OUT, 'img'))
 
+# listing profile pages
+from urllib.parse import quote
+IC = {
+ 'website': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+ 'instagram': '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',
+ 'facebook': '<path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.5c0-.3.2-.5.5-.5z"/>',
+ 'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ 'email': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+ 'address': '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ 'hours': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+}
+def ic(k):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg>'
+
+def contact_card(d):
+    c = d.get('contact') or {}
+    rows = ''
+    if c.get('phone'):
+        tel = '+94' + re.sub(r'\D', '', c['phone']).lstrip('0')
+        rows += f'<a class="crow" href="tel:{tel}">{ic("phone")}<span><small>Phone</small>{e(c["phone"])}</span></a>'
+    if c.get('email'):
+        rows += f'<a class="crow" href="mailto:{e(c["email"])}">{ic("email")}<span><small>Email</small>{e(c["email"])}</span></a>'
+    if c.get('website'):
+        host = re.sub(r'^https?://(www\.)?', '', c['website']).rstrip('/')
+        rows += f'<a class="crow" href="{e(c["website"])}" target="_blank" rel="noopener">{ic("website")}<span><small>Website</small>{e(host)}</span></a>'
+    if c.get('instagram'):
+        h = '@' + c['instagram'].rstrip('/').split('/')[-1]
+        rows += f'<a class="crow" href="{e(c["instagram"])}" target="_blank" rel="noopener">{ic("instagram")}<span><small>Instagram</small>{e(h)}</span></a>'
+    if c.get('facebook'):
+        rows += f'<a class="crow" href="{e(c["facebook"])}" target="_blank" rel="noopener">{ic("facebook")}<span><small>Facebook</small>{e(d["name"])}</span></a>'
+    if c.get('address'):
+        rows += f'<a class="crow" href="https://www.google.com/maps/search/?api=1&query={quote(d["name"] + ", " + c["address"] + ", Sri Lanka")}" target="_blank" rel="noopener">{ic("address")}<span><small>Address</small>{e(c["address"])}</span></a>'
+    if c.get('hours'):
+        rows += f'<div class="crow">{ic("hours")}<span><small>Hours</small>{e(c["hours"])}</span></div>'
+    if not rows:
+        rows = f'<p class="cnone">We\'re adding {e(d["name"])}\'s contact details. Message us and we\'ll help you reach them.</p>'
+    ask = quote(f'Hi Model Map LK, I would like to contact {d["name"]}.')
+    upd = quote(f'Hi Model Map LK, I would like to update the listing for {d["name"]}.')
+    return (f'<aside class="ccard"><p class="eyebrow"><span class="ebl"></span><span data-t="cth">Contact</span></p>{rows}'
+            f'<a class="cpill wa wide" href="{WA}?text={ask}" target="_blank" rel="noopener">{WA_SVG}<span data-t="askmm">Ask Model Map LK</span></a>'
+            f'<a class="cupd" href="{WA}?text={upd}" target="_blank" rel="noopener" data-t="ownbiz">Is this your business? Update this listing</a></aside>')
+
+CHECKS = ['Visit their office or studio, or meet in a public place, before you sign anything.',
+          'Ask exactly what any fee covers, and get it in writing. Real agencies earn from bookings, not big sign-up fees.',
+          'Ask which clients and models they have worked with, and check their social pages.',
+          'Bring a parent or guardian if you are under 18.',
+          'Never send revealing photos. Digitals are simple, clothed and natural.']
+
+def listing_page(d):
+    rank = d.get('rank')
+    same = [o for o in LIST if o['type'] == d['type'] and o is not d][:4]
+    kind = {'agency': 'agencies', 'academy': 'academies', 'photo': 'photographers'}[d['type']]
+    badges = ('<span class="badge">✓ <span data-t="ok">Checked</span></span>' if d.get('checked') else '')
+    if rank:
+        badges += f'<span class="badge rk">No. {rank} <span>in our {kind} list</span></span>'
+    c = d.get('contact') or {}
+    acts = ''
+    if c.get('website'):
+        acts += f'<a class="btn pill cta" href="{e(c["website"])}" target="_blank" rel="noopener"><span data-t="visitsite">Visit website</span><span class="arr" aria-hidden="true">↗</span></a>'
+    if c.get('instagram'):
+        acts += f'<a class="cpill" href="{e(c["instagram"])}" target="_blank" rel="noopener">{ic("instagram")}<span>Instagram</span></a>'
+    if not acts:
+        acts = f'<a class="cpill wa" href="{WA}?text={quote("Hi Model Map LK, I would like to contact " + d["name"] + ".")}" target="_blank" rel="noopener">{WA_SVG}<span data-t="askmm">Ask Model Map LK</span></a>'
+    about = ''.join(f'<p>{e(p)}</p>' for p in d.get('about') or [d['description']])
+    rel = ''
+    if d.get('related_titleholder'):
+        tc = next((x for x in CROWNS if x['slug'] == d['related_titleholder']), None)
+        if tc:
+            rel = (f'<a class="relth" href="/titleholders/{tc["slug"]}/">' + (f'<img src="{e(tc["photo"])}" alt="" loading="lazy">' if tc.get('photo') else '')
+                   + f'<span><small data-t="trainedhere">Trained here</small><b>{e(tc["name"])}</b><span>{e(tc["title"])} {tc["year"]}</span></span><span class="tarr" aria-hidden="true">→</span></a>')
+    news = ''
+    if d.get('news'):
+        news = '<h2 data-t="inthenews">Sources &amp; press</h2><ul class="news">' + ''.join(
+            f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener"><span>{e(n["title"])}</span><span aria-hidden="true">↗</span></a></li>' for n in d['news']) + '</ul>'
+    checks = ''.join(f'<li><span class="gck">{chk}</span><span>{e(x)}</span></li>' for x in CHECKS)
+    body = f'''<main>
+<section class="band phero lphero" style="--bgimg:url(/img/bg/ambient.jpg)">
+<div class="wrap">
+ <a class="crumb" href="/agencies/#{d["type"]}">← <span data-t="backdir">Back to the directory</span></a>
+ <div class="lpgrid">
+  {org_logo(d, "xl")}
+  <div>
+   <p class="eyebrow"><span class="ebl"></span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span><span>· {e(d["city"])}</span></p>
+   <h1>{e(d["name"])}</h1>
+   <p class="lede">{e(d["description"])}</p>
+   <div class="lpbadges">{badges}</div>
+   <div class="lpacts">{acts}</div>
+  </div>
+ </div>
+</div>
+</section>
+<section class="band" style="padding-top:clamp(28px,4vw,48px)">
+<div class="wrap lpbody">
+ <article class="lparticle">
+  <h2 data-t="aboutx">About</h2>{about}{rel}
+  <h2 data-t="beforej">Before you join</h2>
+  <ul class="lpchecks">{checks}</ul>
+  {news}
+  <p class="note2">Written by Model Map LK from public sources and our own experience. Details can change, so always confirm with the business directly.</p>
+ </article>
+ {contact_card(d)}
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div><p class="eyebrow"><span class="ebl"></span><span data-t="morelike">More like this</span></p><h2>More {kind}</h2></div></div>
+ <div class="grid">{"".join(org_card(o) for o in same)}</div>
+</div>
+</section>
+</main>
+'''
+    ld = {"@context": "https://schema.org", "@type": "LocalBusiness" if c.get('address') else "Organization", "name": d['name'],
+          "description": d['description'], "url": SITE + f'/agencies/{d["slug"]}/'}
+    if c.get('website'): ld['sameAs'] = [u for u in [c.get('website'), c.get('instagram'), c.get('facebook')] if u]
+    if c.get('address'): ld['address'] = {"@type": "PostalAddress", "streetAddress": c['address'], "addressCountry": "LK"}
+    if c.get('phone'): ld['telephone'] = c['phone']
+    title = f'{d["name"]}: {TYPE_EN[d["type"]]} in {d["city"]} | Model Map LK'
+    desc = (d.get('about') or [d['description']])[0]
+    desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '...'
+    write(f'agencies/{d["slug"]}/index.html', page('/agencies/', title, desc, body, ld))
+
+for d in LIST:
+    listing_page(d)
+
 # assets
 write('assets/site.css', rd('src/site.css'))
 SEARCH = ([{'l': 'Modelling agencies', 'k': 'Page', 'u': '/agencies/#agency'}, {'l': 'Academies & training', 'k': 'Page', 'u': '/agencies/#academy'},
            {'l': 'Photographers & studios', 'k': 'Page', 'u': '/agencies/#photo'}, {'l': "Sri Lanka's titleholders", 'k': 'Page', 'u': '/titleholders/'},
            {'l': 'Skin, hair & grooming', 'k': 'Page', 'u': '/grooming/'}, {'l': 'All guides', 'k': 'Page', 'u': '/guides/'}]
-          + [{'l': d['name'], 'k': TYPE_EN[d['type']], 'x': d['city'], 'u': '/agencies/?q=' + d['name']} for d in LIST]
+          + [{'l': d['name'], 'k': TYPE_EN[d['type']], 'x': d['city'], 'u': f"/agencies/{d['slug']}/"} for d in LIST]
           + [{'l': c['name'], 'k': 'Titleholder', 'x': f"{c['title']} {c['year']}", 'u': f"/titleholders/{c['slug']}/"} for c in CROWNS]
           + [{'l': g['title'], 'k': 'Guide', 'u': f"/guides/{g['slug']}/"} for g in GUIDES]
           + [{'l': city, 'k': 'City', 'u': '/agencies/?q=' + city} for city in sorted({d['city'] for d in LIST}) if city != 'Sri Lanka'])
@@ -666,7 +791,7 @@ write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ens
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS]
+urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
