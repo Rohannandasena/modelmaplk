@@ -5,7 +5,7 @@ Model Map LK (modelmap.lk) is a free guide and directory for people starting mod
 ## 1. Safety rules (never break these)
 1. **Never invent anything.** No made-up agencies, academies, photographers, titleholders, prices, rates, quotes, reviews, statistics or results. Every fact about a real business, person or event needs a source you actually opened.
 2. **Never set `"checked": true` or `"featured": true`** in `data/listings.json`. Only Rohan does that, after he contacts the business or receives payment.
-3. **No photos or images of real people.** Don't add, download or link images of models, titleholders or anyone else.
+3. **No photos or images of real people.** Don't add, download or link images of models, titleholders or anyone else. Photos in `src/img/` (and `photo`/`credit` fields in data) are added only by Rohan: keep them exactly as they are, and never add, replace or remove one.
 4. **Real people:** only write public, professional facts from reliable news sources (title, year, result). Nothing about private life, appearance, body, age beyond what's public, or rumours.
 5. **Minors:** content may help parents keep young people safe (parental consent, chaperones, contracts, red flags). Never write anything that sexualises or targets minors, and never list a business or person as offering modelling work to under-18s unless an official source says so and the page stresses parental involvement.
 6. **Health and body:** no weight, size, BMI or calorie targets, no diets, no "lose X kg" advice, no supplements or medical claims. Promote rest, balanced meals and seeing a doctor or dermatologist. Modelling has a real risk of eating disorders; never add pressure.
