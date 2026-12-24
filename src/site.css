@@ -993,3 +993,12 @@ img,svg,video{max-width:100%}
 .eagain{background:none;border:0;cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.guard.open,.edone.show,.esend.busy .arr{animation:none}}
 @media (max-width:900px){.lpbody .ccard.enq{order:-1}}
+
+/* no rule under section headings */
+.head,.dirtop .head{border-bottom:0!important;padding-bottom:0}
+.head::after{display:none}
+/* titleholder captions on the light background */
+.band:not(.dark) .crown > .r{color:var(--ink)}
+.band:not(.dark) .crown > .s,.band:not(.dark) .crown > .t,.band:not(.dark) .crown .credit{color:var(--soft)}
+.band:not(.dark) .crown:hover > .s{color:var(--acc)}
+.band:not(.dark) .rarrow{background:var(--ink);color:var(--bg)}

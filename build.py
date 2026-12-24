@@ -453,7 +453,7 @@ home = f'''<main>
 <div class="wrap"><div class="tiles">{tiles}</div></div>
 </section>
 '''
-home += f'''<section class="band dark" id="titles">
+home += f'''<section class="band" id="titles">
 <div class="wrap">
  <div class="head">
   <div><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>
@@ -557,7 +557,7 @@ write('agencies/index.html', page('/agencies/', 'Modelling Agencies & Academies 
 
 # titleholders
 th = f'''<main>
-<section class="band dark phero ph-dark" style="--bgimg:url(/img/bg/titles.jpg)">
+<section class="band phero" style="--bgimg:url(/img/bg/titles.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("th", "Sri Lanka's titleholders")}<p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div></div>
  <div class="crowns">{crowns_html()}</div>
