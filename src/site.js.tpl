@@ -3,7 +3,9 @@ const T=__T__;
 const S=__S__;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L="en";
-try{const s=localStorage.getItem("mm-lang");if(T[s])L=s}catch(_){}
+const HL=document.documentElement.lang;
+if(HL!=="en"&&T[HL])L=HL;else{try{const s=localStorage.getItem("mm-lang");if(T[s])L=s}catch(_){}
+ if(L!=="en"){const t=document.querySelector('.langs button[data-l="'+L+'"][data-href]');if(t){location.replace(t.dataset.href+location.search+location.hash)}}}
 const get=(o,k)=>k.split(".").reduce((a,p)=>a==null?a:a[p],o);
 
 function apply(){
@@ -13,7 +15,7 @@ function apply(){
  $$("[data-ph]").forEach(el=>{const v=get(t,el.dataset.ph);if(typeof v==="string")el.placeholder=v});
  $$(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 }
-$$(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("mm-lang",L)}catch(_){}apply()}));
+$$(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("mm-lang",L)}catch(_){}if(b.dataset.href&&b.dataset.href!==location.pathname){location.href=b.dataset.href+location.search+location.hash;return}apply()}));
 
 /* directory filters */
 const dir=$("#dir");

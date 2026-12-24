@@ -111,7 +111,26 @@ def ini(n):
         w = w[1:]
     return ''.join(x[0] for x in w[:2]).upper()
 
+def og_image(path):
+    key = path.strip('/').replace('/', '-') or 'home'
+    if os.path.exists(os.path.join('src', 'img', 'og', key + '.jpg')):
+        return f'{SITE}/img/og/{key}.jpg'
+    return f'{SITE}/img/og/home.jpg'
+
+CRUMB = {'agencies': 'Directory', 'titleholders': 'Titleholders', 'guides': 'Guides', 'grooming': 'Grooming'}
+def breadcrumbs(path, title):
+    parts = [p for p in path.strip('/').split('/') if p]
+    if len(parts) != 2 or parts[0] not in CRUMB: return None
+    name = re.split(r':| \| |, ', title)[0]
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": CRUMB[parts[0]], "item": f"{SITE}/{parts[0]}/"},
+        {"@type": "ListItem", "position": 3, "name": name, "item": SITE + path}]}
+
 def head(path, title, desc, ld=None):
+    bc = breadcrumbs(path, title)
+    if bc:
+        ld = {"@context": "https://schema.org", "@graph": ([{k: v for k, v in ld.items() if k != "@context"}] if ld else []) + [bc]}
     url = SITE + path
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     return f'''<!doctype html>
@@ -127,8 +146,13 @@ def head(path, title, desc, ld=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{og_image(path)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image(path)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 {ldj}</head>
@@ -213,7 +237,9 @@ FOOT = f'''<footer class="foot">
 def page(path, title, desc, body, ld=None):
     return head(path, title, desc, ld) + header(path) + body + FOOT
 
+PAGES = {}
 def write(rel, content):
+    if rel.endswith('.html'): PAGES[rel] = content
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(content)
@@ -490,7 +516,7 @@ feat_html = f'<div class="featrow"><p class="lbl" data-t="fl">Featured</p><div c
 ag = f'''<main>
 <section class="band dirtop">
 <div class="wrap">
- <div class="head"><div><h1 style="font-size:clamp(34px,4.6vw,52px)">Modelling agencies, academies &amp; photographers in Sri Lanka</h1><p class="soft" data-t="ds">{e(T["en"]["ds"])}</p></div></div>
+ <div class="head"><div><h1 data-t="dh" style="font-size:clamp(34px,4.6vw,52px)">Modelling agencies, academies &amp; photographers in Sri Lanka</h1><p class="soft" data-t="ds">{e(T["en"]["ds"])}</p></div></div>
 </div>
 </section>
 <section class="band" id="directory" style="padding-top:0">
@@ -787,7 +813,7 @@ def listing_page(d):
     title = f'{d["name"]}: {TYPE_EN[d["type"]]} in {d["city"]} | Model Map LK'
     desc = (d.get('about') or [d['description']])[0]
     desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '...'
-    write(f'agencies/{d["slug"]}/index.html', page('/agencies/', title, desc, body, ld))
+    write(f'agencies/{d["slug"]}/index.html', page(f'/agencies/{d["slug"]}/', title, desc, body, ld))
 
 for d in LIST:
     listing_page(d)
@@ -803,9 +829,72 @@ SEARCH = ([{'l': 'Modelling agencies', 'k': 'Page', 'u': '/agencies/#agency'}, {
           + [{'l': city, 'k': 'City', 'u': '/agencies/?q=' + city} for city in sorted({d['city'] for d in LIST}) if city != 'Sri Lanka'])
 write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ensure_ascii=False)).replace('__S__', json.dumps(SEARCH, ensure_ascii=False)))
 
+# ---------- Sinhala / Tamil pages (real URLs Google can index) ----------
+LOCAL = {  # English path -> (file, {lang: (title, description key)})
+ '/': ('index.html', {'si': ('Model Map LK: ශ්‍රී ලංකාවේ නිරූපණ ආයතන, ඇකඩමි සහ මාර්ගෝපදේශ', 'sub'),
+                      'ta': ('Model Map LK: இலங்கையில் மாடலிங் நிறுவனங்கள், அகாடமிகள் மற்றும் வழிகாட்டிகள்', 'sub')}),
+ '/agencies/': ('agencies/index.html', {'si': ('ශ්‍රී ලංකාවේ නිරූපණ ආයතන සහ ඇකඩමි | Model Map LK', 'ds'),
+                                        'ta': ('இலங்கையில் மாடலிங் நிறுவனங்கள் மற்றும் அகாடமிகள் | Model Map LK', 'ds')}),
+ '/titleholders/': ('titleholders/index.html', {'si': ('ශ්‍රී ලංකාවේ රූ රැජිනියන් සහ කිරුළ දිනූවන් | Model Map LK', 'ts'),
+                                                'ta': ('இலங்கையின் அழகிப் போட்டி பட்டம் வென்றவர்கள் | Model Map LK', 'ts')}),
+ '/guides/': ('guides/index.html', {'si': ('ශ්‍රී ලංකාවේ මොඩල් කෙනෙකු වන්නේ කෙසේද: මාර්ගෝපදේශ | Model Map LK', 'ss'),
+                                    'ta': ('இலங்கையில் மாடலாக மாறுவது எப்படி: வழிகாட்டிகள் | Model Map LK', 'ss')}),
+}
+LANGS = ['en', 'si', 'ta']
+def lurl(path, l): return path if l == 'en' else f'/{l}{path}'
+def tget(l, k):
+    v = T[l]
+    for p in k.split('.'):
+        if isinstance(v, list): v = v[int(p)] if p.isdigit() and int(p) < len(v) else None
+        elif isinstance(v, dict): v = v.get(p)
+        else: v = None
+        if v is None: return None
+    return v if isinstance(v, str) else None
+
+def alternates(path):
+    s = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{lurl(path, l)}">\n' for l in LANGS)
+    return s + f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
+
+def langlinks(html, path):
+    for l in LANGS:
+        html = html.replace(f'data-l="{l}"', f'data-l="{l}" data-href="{lurl(path, l)}"', 1)
+    return html
+
+def localize(html, path, l, title, dkey):
+    def rep_t(m):
+        v = tget(l, m.group(3))
+        return m.group(1) + (e(v) if v is not None else m.group(4)) + m.group(5)
+    html = re.sub(r'(<(\w+)\b[^>]*?\bdata-t="([^"]+)"[^>]*>)([^<]*)(</\2>)', rep_t, html)
+    def rep_ph(m):
+        v = tget(l, m.group(2))
+        return m.group(0) if v is None else re.sub(r'placeholder="[^"]*"', f'placeholder="{e(v)}"', m.group(0))
+    html = re.sub(r'<input\b[^>]*?\bdata-ph="([^"]*)"[^>]*>', lambda m: rep_ph(type("M", (), {"group": lambda s, i=0: m.group(0) if i == 0 else m.group(1)})()), html)
+    html = html.replace('<html lang="en">', f'<html lang="{l}">', 1)
+    desc = tget(l, dkey) or ''
+    html = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', html, count=1)
+    html = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(desc), html, count=1)
+    html = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(title), html, count=1)
+    html = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(desc), html, count=1)
+    html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}{lurl(path, l)}">', html, count=1)
+    html = html.replace(f'content="{SITE}{path}">', f'content="{SITE}{lurl(path, l)}">', 1)  # og:url
+    def rep_href(m):
+        p = m.group(1)
+        if p in LOCAL: return f'href="{lurl(p, l)}{m.group(2) or ""}"'
+        return m.group(0)
+    html = re.sub(r'(?<![\w-])href="(/(?:agencies/|titleholders/|guides/)?)([#?][^"]*)?"', rep_href, html)
+    html = html.replace('action="/agencies/"', f'action="{lurl("/agencies/", l)}"')
+    return html
+
+for path, (rel, langs) in LOCAL.items():
+    base = PAGES[rel].replace('<link rel="canonical"', alternates(path) + '<link rel="canonical"', 1)
+    base = langlinks(base, path)
+    write(rel, base)
+    for l, (title, dkey) in langs.items():
+        write(f'{l}/{rel}', localize(base, path, l, title, dkey))
+
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST]
+urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

@@ -62,3 +62,7 @@ Guides are English on the site. If asked to translate, write Sinhala or Tamil ve
 - Each listing in `data/listings.json` can have `about` (list of paragraphs, our own words), `contact` (website, instagram, facebook, phone, email, address, hours), `news` (list of {title, url}) and `related_titleholder` (a titleholder slug).
 - Every fact in `about` and every contact detail must come from the business's own official page or a named news source listed in `news`. Never guess a phone number, email or address.
 - Never remove or change Rohan's contact number (+94 78 880 6575) or the "Ask Model Map LK" button.
+
+## 6d. SEO files
+- After adding a guide, titleholder or listing, run `python3 tools/make_og.py` (needs Pillow) to make its share image. If Pillow isn't installed, skip it; the page falls back to the home share image.
+- Sinhala/Tamil pages under /si/ and /ta/ are built automatically from `src/i18n.json`. New text on those pages needs a key in all three languages.
