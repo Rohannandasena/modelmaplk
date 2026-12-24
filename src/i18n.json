@@ -107,7 +107,11 @@
   "more2": "Read more",
   "allth": "← All titleholders",
   "srcl": "News sources",
-  "moreth": "More titleholders"
+  "moreth": "More titleholders",
+  "allt2": "See all titleholders",
+  "allg2": "All guides",
+  "sugpop": "Popular",
+  "sugnone": "No matches. Press Enter to search the directory."
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -217,7 +221,11 @@
   "more2": "තවත් කියවන්න",
   "allth": "← සියලු කිරුළ දිනූවන්",
   "srcl": "පුවත් මූලාශ්‍ර",
-  "moreth": "තවත් කිරුළ දිනූවන්"
+  "moreth": "තවත් කිරුළ දිනූවන්",
+  "allt2": "සියලු කිරුළ දිනූවන් බලන්න",
+  "allg2": "සියලු මාර්ගෝපදේශ",
+  "sugpop": "ජනප්‍රිය",
+  "sugnone": "ගැළපීම් නැත. නාමාවලියේ සෙවීමට Enter ඔබන්න."
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -327,6 +335,10 @@
   "more2": "மேலும் படிக்க",
   "allth": "← அனைத்து பட்டம் வென்றவர்கள்",
   "srcl": "செய்தி மூலங்கள்",
-  "moreth": "மேலும் பட்டம் வென்றவர்கள்"
+  "moreth": "மேலும் பட்டம் வென்றவர்கள்",
+  "allt2": "அனைத்து பட்டம் வென்றவர்களையும் காண",
+  "allg2": "அனைத்து வழிகாட்டிகள்",
+  "sugpop": "பிரபலமானவை",
+  "sugnone": "பொருத்தங்கள் இல்லை. பட்டியலில் தேட Enter அழுத்தவும்."
  }
 }

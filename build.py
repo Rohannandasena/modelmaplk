@@ -122,7 +122,7 @@ def head(path, title, desc, ld=None):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 {ldj}</head>
 <body>
@@ -292,7 +292,7 @@ home += f'''<section class="band dark" id="titles">
   <div class="rail" id="rail" tabindex="0">{crowns_html()}</div>
   <button class="rarrow next" id="next" aria-label="Next">→</button>
  </div>
- <a class="morelink" href="/titleholders/" data-t="allt">See all titleholders →</a>
+ <a class="btn pill cta seeall" href="/titleholders/"><span data-t="allt2">See all titleholders</span><span class="arr" aria-hidden="true">→</span></a>
 </div>
 </section>
 <section class="band" id="guide">
@@ -305,7 +305,7 @@ home += f'''<section class="band dark" id="titles">
 <div class="wrap">
  <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
  {glist(GUIDES[:6])}
- <a class="morelink" href="/guides/" data-t="allg">All guides →</a>
+ <a class="btn pill cta seeall2" href="/guides/"><span data-t="allg2">All guides</span><span class="arr" aria-hidden="true">→</span></a>
 </div>
 </section>
 <section class="band">
@@ -496,7 +496,14 @@ if os.path.isdir(os.path.join(ROOT, 'src/img')):
 
 # assets
 write('assets/site.css', rd('src/site.css'))
-write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ensure_ascii=False)))
+SEARCH = ([{'l': 'Modelling agencies', 'k': 'Page', 'u': '/agencies/#agency'}, {'l': 'Academies & training', 'k': 'Page', 'u': '/agencies/#academy'},
+           {'l': 'Photographers & studios', 'k': 'Page', 'u': '/agencies/#photo'}, {'l': "Sri Lanka's titleholders", 'k': 'Page', 'u': '/titleholders/'},
+           {'l': 'Skin, hair & grooming', 'k': 'Page', 'u': '/grooming/'}, {'l': 'All guides', 'k': 'Page', 'u': '/guides/'}]
+          + [{'l': d['name'], 'k': TYPE_EN[d['type']], 'x': d['city'], 'u': '/agencies/?q=' + d['name']} for d in LIST]
+          + [{'l': c['name'], 'k': 'Titleholder', 'x': f"{c['title']} {c['year']}", 'u': f"/titleholders/{c['slug']}/"} for c in CROWNS]
+          + [{'l': g['title'], 'k': 'Guide', 'u': f"/guides/{g['slug']}/"} for g in GUIDES]
+          + [{'l': city, 'k': 'City', 'u': '/agencies/?q=' + city} for city in sorted({d['city'] for d in LIST}) if city != 'Sri Lanka'])
+write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ensure_ascii=False)).replace('__S__', json.dumps(SEARCH, ensure_ascii=False)))
 
 # sitemap + robots
 today = datetime.date.today().isoformat()

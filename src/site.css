@@ -1,5 +1,5 @@
 
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f0ed);--soft:light-dark(#6b6b6b,#a8a39d);--line:light-dark(#e7e5e2,#2a2827);--card:light-dark(#f6f5f3,#181716);--acc:light-dark(#8e1230,#e0607a);--ttl:"Bodoni Moda",Georgia,serif;--txt:"DM Sans",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f0ed);--soft:light-dark(#6b6b6b,#a8a39d);--line:light-dark(#e7e5e2,#2a2827);--card:light-dark(#f6f5f3,#181716);--acc:light-dark(#8e1230,#e0607a);--ttl:"Fraunces",Georgia,serif;--txt:"DM Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[lang=si]{--txt:"Noto Sans Sinhala","DM Sans",sans-serif}
 :root[lang=ta]{--txt:"Noto Sans Tamil","DM Sans",sans-serif}
@@ -26,7 +26,7 @@ button,input,select{font:inherit;font-size:16px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.logo{font:700 26px/1 "Bodoni Moda",Georgia,serif;text-decoration:none;letter-spacing:-.5px}
+.logo{font:700 26px/1 "Fraunces",Georgia,serif;text-decoration:none;letter-spacing:-.5px}
 .logo i{font-style:normal;color:var(--acc)}
 nav{display:flex;gap:2px;flex-wrap:wrap;margin-right:auto}
 nav a{text-decoration:none;font-size:14px;padding:12px 10px;color:var(--soft)}
@@ -63,10 +63,10 @@ nav a:hover{color:var(--ink)}
 .crown{flex:0 0 min(78%,280px);scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .crown .art{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center}
 .crown .art svg{position:absolute;inset:0;width:100%;height:100%}
-.crown .ini{position:relative;font:500 64px/1 "Bodoni Moda",Georgia,serif;color:rgba(255,255,255,.92)}
+.crown .ini{position:relative;font:500 64px/1 "Fraunces",Georgia,serif;color:rgba(255,255,255,.92)}
 .crown .yr{position:absolute;top:12px;left:14px;font-size:13px;color:rgba(255,255,255,.8)}
 .crown .t{font-size:13px;color:#a8a39d;margin-top:12px}
-.crown .n{font:500 22px/1.2 "Bodoni Moda",Georgia,serif;margin-top:2px}
+.crown .n{font:500 22px/1.2 "Fraunces",Georgia,serif;margin-top:2px}
 .crown .r{font-size:14px;color:#d9d4ce;margin-top:4px}
 .crown .s{font-size:13px;color:#a8a39d;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
 .arrows{display:flex;gap:8px}
@@ -80,7 +80,7 @@ nav a:hover{color:var(--ink)}
 .lbl{font-size:13px;color:var(--soft);margin:0 0 12px;display:flex;gap:6px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:28px 18px}
 .org{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.logoc{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:500 30px/1 "Bodoni Moda",Georgia,serif;color:#fff;margin-bottom:8px}
+.logoc{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:500 30px/1 "Fraunces",Georgia,serif;color:#fff;margin-bottom:8px}
 .org b{font-weight:700;font-size:15px}
 .org span{font-size:13px;color:var(--soft)}
 .badge{font-size:11px;padding:2px 8px;border:1px solid var(--line);margin-top:4px}
@@ -107,7 +107,7 @@ nav a:hover{color:var(--ink)}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}
-ol.steps li::before{content:counter(s);font:500 40px/1 "Bodoni Moda",Georgia,serif;color:var(--acc)}
+ol.steps li::before{content:counter(s);font:500 40px/1 "Fraunces",Georgia,serif;color:var(--acc)}
 ol.steps b{display:block;font-size:17px}
 ol.steps span{color:var(--soft);font-size:15px}
 .flags{background:var(--ink);color:var(--bg);padding:28px}
@@ -268,7 +268,7 @@ details summary{transition:color .2s}
 
 /* stats */
 .stats{display:flex;gap:clamp(18px,4vw,44px);margin-top:34px;flex-wrap:wrap}
-.stat b{display:block;font:500 clamp(30px,3.4vw,42px)/1 "Bodoni Moda",Georgia,serif}
+.stat b{display:block;font:500 clamp(30px,3.4vw,42px)/1 "Fraunces",Georgia,serif}
 .stat span{font-size:13px;color:var(--soft)}
 
 /* hero composition */
@@ -279,7 +279,7 @@ details summary{transition:color .2s}
  background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 40px 80px rgb(23 17 15 / .30);animation:float1 7s ease-in-out infinite;overflow:hidden}
 .hc1::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 260px at 80% 0%,rgb(255 255 255 / .28),transparent 60%);pointer-events:none}
 .hc1 svg{position:absolute;top:28%;left:50%;width:44%;transform:translateX(-50%)}
-.hc1 b{font:500 clamp(22px,2.2vw,28px)/1.1 "Bodoni Moda",Georgia,serif}
+.hc1 b{font:500 clamp(22px,2.2vw,28px)/1.1 "Fraunces",Georgia,serif}
 .hc1 span:last-child{font-size:13px;opacity:.85}
 .hl{position:absolute;top:16px;left:18px;font-size:12px;letter-spacing:.02em;opacity:.85}
 .hc2{right:0;top:44%;display:flex;gap:12px;align-items:center;padding:12px 18px 12px 12px;max-width:72%;
@@ -302,7 +302,7 @@ details summary{transition:color .2s}
 /* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:16px;background:var(--card)}
 .mtrack{display:flex;gap:28px;width:max-content;animation:marq 40s linear infinite;align-items:center}
-.mtrack span{font:500 clamp(20px,2.2vw,28px)/1 "Bodoni Moda",Georgia,serif;white-space:nowrap}
+.mtrack span{font:500 clamp(20px,2.2vw,28px)/1 "Fraunces",Georgia,serif;white-space:nowrap}
 .mtrack i{font-style:normal;color:var(--acc);font-size:14px}
 .marquee:hover .mtrack{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -330,7 +330,7 @@ details summary{transition:color .2s}
 .foot{border-top:1px solid var(--line);background:var(--card);margin-top:0}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr}}
-.fbig{font:500 clamp(26px,3vw,38px)/1.15 "Bodoni Moda",Georgia,serif;margin:18px 0 22px;max-width:18ch;color:var(--ink)}
+.fbig{font:500 clamp(26px,3vw,38px)/1.15 "Fraunces",Georgia,serif;margin:18px 0 22px;max-width:18ch;color:var(--ink)}
 :root[lang=si] .fbig,:root[lang=ta] .fbig{font-family:var(--txt);font-weight:700;font-size:24px;line-height:1.4}
 .fcol{display:flex;flex-direction:column;gap:10px;font-size:15px}
 .fcol b{color:var(--ink);margin-bottom:4px}
@@ -392,7 +392,7 @@ ol.steps span{font-size:16px}
 .crown.ph .yr{z-index:2;padding:4px 10px;border-radius:999px;background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);top:14px;left:14px}
 .crown.ph .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:4px;text-align:left}
 .crown.ph .cap .t{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E9D6A8}
-.crown.ph .cap .n{margin:0;font:500 clamp(24px,2.2vw,30px)/1.05 "Bodoni Moda",Georgia,serif;color:#fff;text-shadow:0 2px 18px rgb(0 0 0 / .45)}
+.crown.ph .cap .n{margin:0;font:500 clamp(24px,2.2vw,30px)/1.05 "Fraunces",Georgia,serif;color:#fff;text-shadow:0 2px 18px rgb(0 0 0 / .45)}
 .crown.ph .cap .n::after{content:"";display:block;width:36px;height:1px;background:#E9D6A8;margin-top:10px;transition:width .5s var(--ease)}
 .crown.ph:hover .cap .n::after{width:72px}
 .crown.ph .r{margin-top:12px}
@@ -425,7 +425,7 @@ ol.steps span{font-size:16px}
 .pfart{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;display:grid;place-items:center;box-shadow:0 40px 90px rgb(0 0 0 / .5);max-width:480px}
 .pfart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .pfart svg{position:absolute;top:24%;width:40%}
-.pfart .ini{font:500 88px/1 "Bodoni Moda",Georgia,serif;color:rgb(255 255 255 / .92)}
+.pfart .ini{font:500 88px/1 "Fraunces",Georgia,serif;color:rgb(255 255 255 / .92)}
 .pftext .crumb{color:#BDB3AC}
 .pftitle{margin:18px 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#E9D6A8}
 .pftext h1{font-size:clamp(40px,5.6vw,72px);color:#fff;letter-spacing:-1px}
@@ -436,3 +436,37 @@ ol.steps span{font-size:16px}
 .pfsrc ul{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:16px;flex-wrap:wrap}
 .pfsrc a{color:#E9D6A8;font-size:15px}
 .pf .cred{font-size:12px;color:#9E948D;margin-top:10px}
+
+/* Fraunces tuning */
+h1,h2{font-weight:500;letter-spacing:-.01em}
+.hero h1{font-weight:500;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.stat b,.mtrack span,.crown .n,.crown.ph .cap .n,.fbig,.hc1 b,.pfart .ini,.crown .ini{font-weight:500}
+
+/* see-all buttons */
+.seeall,.seeall2{margin-top:28px}
+.dark .seeall{background:#F2ECE6;border-color:#F2ECE6;color:#120E0D}
+.dark .seeall:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.dark .seeall:hover .arr{background:#fff;color:var(--acc)}
+.btn.cta .arr{font-size:16px}
+
+/* search suggestions */
+.search{position:relative}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:8px;border-radius:22px;
+ background:color-mix(in srgb,var(--bg) 94%,#fff 6%);border:1px solid var(--line);box-shadow:0 24px 60px rgb(23 17 15 / .18);
+ max-height:380px;overflow-y:auto;animation:sug-in .18s var(--ease)}
+@keyframes sug-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.sugg .sh{padding:8px 14px 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.sugg a{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--ink)}
+.sugg li.on a,.sugg a:hover{background:var(--card)}
+.sugg .sl{font-size:16px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg .sk{font-size:13px;color:var(--soft);white-space:nowrap;flex:none}
+.sugg mark{background:none;color:var(--acc);font-weight:700}
+@media(max-width:600px){.sugg .sk{display:none}}
+@media (prefers-reduced-motion:reduce){.sugg{animation:none}}
+
+/* search: dropdown above everything, round focus ring */
+.search{z-index:30}
+.search input:focus-visible{outline:none}
+.search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent),0 12px 30px rgb(23 17 15 / .12)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.hero .stats{position:relative;z-index:1}
