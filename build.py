@@ -228,8 +228,37 @@ def steps_html():
   <ul class="flaglist">{flags}</ul>
  </div>'''
 
-def glist(gs):
-    return '<div class="glist">' + ''.join(f'<a href="/guides/{g["slug"]}/"><b>{e(g["title"])}</b><span>{e(g["subtitle"])}</span></a>' for g in gs) + '</div>'
+GART = [
+ ('scam', '#5b0f22', '#b5304e', '<path d="M32 8l20 7v14c0 12-8.5 21-20 25-11.5-4-20-13-20-25V15z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 22v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="43" r="2" fill="#fff"/>'),
+ ('digital', '#14233a', '#3d6a9e', '<rect x="20" y="8" width="24" height="46" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="32" cy="27" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M26 44h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'),
+ ('portfolio', '#3a2a12', '#a8782f', '<rect x="14" y="16" width="28" height="34" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="22" y="10" width="28" height="34" rx="3" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="2.4"/><path d="M26 36l7-8 6 6 4-4 7 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>'),
+ ('comp-card', '#12281d', '#2e7a55', '<rect x="10" y="14" width="44" height="36" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="28" r="5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 42c2-5 14-5 16 0M38 24h10M38 31h10M38 38h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'),
+ ('casting', '#2b1236', '#7d3f96', '<path d="M24 6h16l10 44H14z" fill="rgb(255 255 255 / .12)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 6v44" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4"/><ellipse cx="32" cy="52" rx="20" ry="4" fill="none" stroke="#fff" stroke-width="2.2"/>'),
+ ('become', '#1c1c1c', '#6a5a4a', '<path d="M32 56s16-15 16-28a16 16 0 0 0-32 0c0 13 16 28 16 28z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="32" cy="28" r="6" fill="none" stroke="#fff" stroke-width="2.4"/>'),
+]
+GDEF = ('', '#3d1424', '#8e1230', '<path d="M32 10l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>')
+
+def gart(g, i):
+    for key, a, b2, svg in GART:
+        if key in g['slug']:
+            return a, b2, svg
+    pal = [('#3d1424', '#8e1230'), ('#14233a', '#3d6a9e'), ('#12281d', '#2e7a55'), ('#3a2a12', '#a8782f')][i % 4]
+    return pal[0], pal[1], GDEF[3]
+
+def readmins(g):
+    return max(2, round(len(re.findall(r'\w+', g['md'])) / 200 + 0.4))
+
+def glist(gs, feature=True):
+    out = []
+    for i, g in enumerate(gs):
+        a, b2, svg = gart(g, i)
+        big = ' gvbig' if feature and i == 0 and len(gs) > 2 else ''
+        out.append(f'<a class="gv{big}" href="/guides/{g["slug"]}/"><div class="gvart" style="--a:{a};--b:{b2}">'
+                   f'<svg class="gvico" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg><svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
+                   f'<span class="gvtag" data-t="gtag">Guide</span><span class="gvtime">{readmins(g)} <span data-t="minread">min read</span></span></div>'
+                   f'<div class="gvbody"><b>{e(g["title"])}</b><span class="gvsub">{e(g["subtitle"])}</span>'
+                   f'<span class="gvmore"><span data-t="readg">Read guide</span><span class="gvarr" aria-hidden="true">→</span></span></div></a>')
+    return '<div class="gvgrid">' + ''.join(out) + '</div>'
 
 def crowns_html():
     return ''.join(crown_card(c, i) for i, c in enumerate(CROWNS))
@@ -512,7 +541,7 @@ for g in GUIDES:
 <section class="band alt">
 <div class="wrap">
  <div class="head"><div><h2 data-t="rel">More guides</h2></div></div>
- {glist(others)}
+ {glist(others, feature=False)}
 </div>
 </section>
 </main>

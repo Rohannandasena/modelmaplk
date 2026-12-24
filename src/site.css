@@ -590,3 +590,37 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:500;b
 .tprev.empty span{border:0;padding:0}
 .tprev .soonpill{display:inline-block;align-self:flex-start;padding:7px 16px;border-radius:999px;font-size:13px;border:1px dashed rgb(255 255 255 / .55);background:rgb(0 0 0 / .2);color:#fff}
 .tprev.empty .soonpill{padding:7px 16px;border:1px dashed rgb(255 255 255 / .55)}
+
+/* magazine guide cards */
+.gvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.gvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.gvgrid{grid-template-columns:1fr}}
+.gv{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--bg) 70%,#fff 30%);border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+:root[data-theme=dark] .gv{background:var(--card)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gv{background:var(--card)}}
+.gv:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgb(23 17 15 / .16)}
+.gvart{position:relative;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(145deg,var(--a),var(--b));display:grid;place-items:center}
+.gvart::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 85% 0%,rgb(255 255 255 / .28),transparent 60%),radial-gradient(300px 200px at 0% 100%,rgb(0 0 0 / .25),transparent 70%)}
+.gvico{position:relative;z-index:1;width:34%;max-width:120px;filter:drop-shadow(0 10px 24px rgb(0 0 0 / .3));transition:transform .6s var(--ease)}
+.gvbg{position:absolute;right:-12%;bottom:-22%;width:70%;opacity:.12;transform:rotate(-12deg);transition:transform .8s var(--ease)}
+.gv:hover .gvico{transform:translateY(-6px) scale(1.05)}
+.gv:hover .gvbg{transform:rotate(-4deg) scale(1.08)}
+.gvtag,.gvtime{position:absolute;z-index:2;top:16px;font-size:12px;padding:5px 12px;border-radius:999px;color:#fff;background:rgb(255 255 255 / .14);border:1px solid rgb(255 255 255 / .28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gvtag{left:16px}.gvtime{right:16px}
+.gvbody{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px;flex:1}
+.gvbody b{font:500 22px/1.2 "Fraunces",Georgia,serif;color:var(--ink)}
+:root[lang=si] .gvbody b,:root[lang=ta] .gvbody b{font-family:var(--txt);font-weight:700;font-size:19px}
+.gvsub{font-size:15px;color:var(--soft)}
+.gvmore{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--ink)}
+.gvarr{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);transition:transform .35s var(--ease),background-color .25s}
+.gv:hover .gvarr{background:var(--acc);color:#fff;transform:translateX(4px)}
+.gv:hover .gvmore{color:var(--acc)}
+/* featured first guide */
+.gvbig{grid-column:span 2;grid-row:span 2}
+.gvbig .gvart{aspect-ratio:auto;flex:1;min-height:300px}
+.gvbig .gvbody b{font-size:clamp(26px,2.8vw,36px)}
+.gvbig .gvsub{font-size:17px}
+@media(max-width:620px){.gvbig{grid-column:auto;grid-row:auto}.gvbig .gvart{min-height:220px}}
+@media (prefers-reduced-motion:reduce){.gv,.gvico,.gvbg,.gvarr{transition:none}.gv:hover{transform:none}}
+.gvbig .gvbody{flex:0 0 auto}
+.gvbig .gvico{width:22%}
