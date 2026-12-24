@@ -197,6 +197,7 @@ FOOT = f'''<footer class="foot">
   <a href="/guides/how-to-become-a-model-in-sri-lanka/">How to become a model</a><a href="/guides/modelling-scams-sri-lanka/">Spot a modelling scam</a><a href="/guides/how-to-make-a-comp-card/">Make a comp card</a>
  </div>
 </div></div>
+<div class="wordmark" aria-hidden="true">Model Map <i>LK</i></div>
 <div class="band fbase"><div class="wrap">
  <span>© 2026 Model Map LK · <span data-t="rights">All rights reserved.</span></span>
  <span data-t="f1">A free guide for new models in Sri Lanka. Not a modelling agency.</span>
@@ -382,13 +383,20 @@ if g0:
             f'<span class="tarr" aria-hidden="true">↗</span></a>')
 art += '<span class="orb o1"></span><span class="orb o2"></span></div>'
 words = ['Runway', 'Commercial', 'Editorial', 'Pageants', 'Fitness', 'Colombo', 'Kandy', 'Galle', 'Jaffna', 'Negombo', 'Grooming', 'Portfolios']
+faces = [c for c in CROWNS if c.get('photo')][:4]
+art = '<div class="hart panels">' + ''.join(
+    f'<a class="panel" href="/titleholders/{e(c["slug"])}/" style="--i:{j}"><img src="{e(c["photo"])}" alt="{e(c["name"])}" loading="eager">'
+    f'<span class="pcap"><span class="pno">{j + 1:02d}</span><span class="pname">{e(c["name"])}</span><span class="ptitle">{e(c["title"])} · {e(str(c["year"]))}</span></span></a>'
+    for j, c in enumerate(faces)) + '</div>'
 marq = ''.join(f'<span>{w}</span><i>✦</i>' for w in words)
 stats = [(len(LIST), 'st1'), (len(CROWNS), 'st2'), (len(GUIDES), 'st3'), (3, 'st4')]
 stats_html = ''.join(f'<div class="stat"><b data-count="{n}">{n}</b><span data-t="{k}">{e(T["en"][k])}</span></div>' for n, k in stats)
 home = f'''<main>
-<section class="band hero phero ph-soft" id="top" style="--bgimg:url(/img/bg/hero.jpg)">
+<section class="band hero cover phero ph-soft" id="top" style="--bgimg:url(/img/bg/hero.jpg)">
+<div class="wrap cmeta"><span data-t="cm1">Sri Lanka's modelling index</span><span>Vol. 01 · 2026</span><span>Colombo · Kandy · Galle · Jaffna</span></div>
 <div class="wrap hgrid">
  <div class="htext">
+  <p class="eyebrow"><span class="ebl"></span><span data-t="cm2">The index for new faces</span></p>
   <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
   <p class="sub" data-t="sub">{e(T["en"]["sub"])}</p>
   <form class="search" id="sform" role="search" action="/agencies/">
@@ -403,13 +411,13 @@ home = f'''<main>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mtrack">{marq}{marq}</div></div>
 <section class="band">
-<div class="wrap"><div class="tiles">{tiles}</div></div>
+<div class="wrap"><p class="eyebrow"><span class="ebn">01</span><span class="ebl"></span><span data-t="eb1">The directory</span></p><div class="tiles">{tiles}</div></div>
 </section>
 '''
 home += f'''<section class="band dark" id="titles">
 <div class="wrap">
  <div class="head">
-  <div><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>
+  <div><p class="eyebrow"><span class="ebn">02</span><span class="ebl"></span><span data-t="eb2">The faces</span></p><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>
  </div>
  <div class="railwrap">
   <button class="rarrow prev" id="prev" aria-label="Previous">←</button>
@@ -421,13 +429,13 @@ home += f'''<section class="band dark" id="titles">
 </section>
 <section class="band" id="guide">
 <div class="wrap">
- <div class="head"><div><h2 data-t="sh">Starting out</h2><p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
+ <div class="head"><div><p class="eyebrow"><span class="ebn">03</span><span class="ebl"></span><span data-t="eb3">Start here</span></p><h2 data-t="sh">Starting out</h2><p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
  {steps_html()}
 </div>
 </section>
 <section class="band alt">
 <div class="wrap">
- <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
+ <div class="head"><div><p class="eyebrow"><span class="ebn">04</span><span class="ebl"></span><span data-t="eb4">The journal</span></p><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
  {glist(GUIDES[:6])}
  <a class="btn pill cta seeall2" href="/guides/"><span data-t="allg2">All guides</span><span class="arr" aria-hidden="true">→</span></a>
 </div>
