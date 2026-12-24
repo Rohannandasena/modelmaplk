@@ -10,4 +10,5 @@ Rohan: write instructions here in plain words, newest at the top. Tick or delete
 - Keep everything simple, honest and premium. No hype.
 
 ## Answers / decisions
+- 2026-12-24: Removed Pioneer International Campus from the directory. Don't add it back.
 - (none yet)

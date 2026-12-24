@@ -59,18 +59,6 @@
   "logo_bg": "#000000"
  },
  {
-  "name": "Pioneer International Campus",
-  "type": "academy",
-  "city": "Sri Lanka",
-  "description": "Six-month Diploma in Professional Modeling: runway, grooming, styling, fitness and communication.",
-  "url": "https://www.studyway.lk/pioneer-international-campus/diploma-in-professional-modeling",
-  "source": "https://www.studyway.lk/pioneer-international-campus/diploma-in-professional-modeling",
-  "color": "#2e7a55",
-  "checked": false,
-  "featured": false,
-  "added": "2026-12-24"
- },
- {
   "name": "Panthera Management Agency",
   "type": "agency",
   "city": "Sri Lanka",
