@@ -936,3 +936,15 @@ a.crow:hover{color:var(--acc)}
 .sc2.hasimg .sdesc{margin:6px 24px 0}
 .sc2.hasimg .smore{margin:12px 24px 22px}
 @media (max-width:760px){.sc2.hasimg .simg{height:170px}}
+
+/* phone fit: stop Android font boosting and any sideways spill */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+img,svg,video{max-width:100%}
+.hero,.band,.marquee,footer{max-width:100vw}
+@media (max-width:760px){
+ .marquee{rotate:-2deg;width:104%;margin-left:-2%}
+ .wordmark{font-size:15vw;padding:0}
+ h1,h2,h3,b{overflow-wrap:anywhere}
+}
