@@ -53,12 +53,21 @@
   ],
   "contact": {
    "website": "https://www.themodelatelier.com/",
-   "instagram": "https://www.instagram.com/themodelatelier/"
+   "instagram": "https://www.instagram.com/themodelatelier/",
+   "facebook": "https://web.facebook.com/Themodelatelier",
+   "phone": "+94 77 441 6244",
+   "email": "info@themodelatelier.com",
+   "address": "Colombo",
+   "hours": "Monday to Friday, 9 AM to 5 PM; Saturday, 10 AM to 2 PM"
   },
   "news": [
    {
     "title": "The Model Atelier website",
     "url": "https://www.themodelatelier.com/"
+   },
+   {
+    "title": "The Model Atelier contact page",
+    "url": "https://www.themodelatelier.com/contact"
    }
   ]
  },

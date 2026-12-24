@@ -279,7 +279,7 @@ def steps_html():
         ca, cb, svg = arts[key]
         lk = 'opendir' if key == 'agency' else 'readg'
         lt = 'Open directory' if key == 'agency' else 'Read guide'
-        cards += (f'<a class="scard sc2" href="{href}" style="--a:{ca};--b:{cb}">'
+        cards += (f'<a class="scard sc2 hasimg" href="{href}" style="--a:{ca};--b:{cb}"><img class="simg" src="/img/covers/{STEP_COVER[i]}.jpg" alt="" loading="lazy">'
                   f'<svg class="sbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
                   f'<span class="stop"><span class="snum">{i + 1:02d}</span><span class="sico"><svg viewBox="0 0 64 64" aria-hidden="true">{svg}</svg></span></span>'
                   f'<b data-t="steps.{i}.0">{e(a)}</b><span class="sdesc" data-t="steps.{i}.1">{e(c)}</span>'
@@ -303,6 +303,15 @@ GART = [
 ]
 GDEF = ('', '#3d1424', '#8e1230', '<path d="M32 10l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>')
 
+COVER = {'scam': 'scam', 'digital': 'digitals', 'portfolio': 'portfolio', 'comp-card': 'comp-card', 'casting': 'casting', 'become': 'become'}
+STEP_COVER = ['types', 'digitals', 'portfolio', 'comp-card', 'agencies', 'casting']
+
+def gcover(g):
+    for k, v in COVER.items():
+        if k in g['slug']:
+            return f'/img/covers/{v}.jpg'
+    return ''
+
 def gart(g, i):
     for key, a, b2, svg in GART:
         if key in g['slug']:
@@ -315,7 +324,9 @@ def readmins(g):
 
 def acover(g):
     a, b2, svg = gart(g, GUIDES.index(g))
-    return (f'<div class="acover" style="--a:{a};--b:{b2}"><svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
+    cv = gcover(g)
+    img = f'<img class="gvimg" src="{cv}" alt="">' if cv else ''
+    return (f'<div class="acover{" hasimg" if cv else ""}" style="--a:{a};--b:{b2}">{img}<svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
             f'<svg class="gvico" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
             f'<span class="gvtag" data-t="gtag">Guide</span><span class="gvtime">{readmins(g)} <span data-t="minread">min read</span></span></div>')
 
@@ -324,7 +335,9 @@ def glist(gs, feature=True):
     for i, g in enumerate(gs):
         a, b2, svg = gart(g, i)
         big = ' gvbig' if feature and i == 0 and len(gs) > 2 else ''
-        out.append(f'<a class="gv{big}" href="/guides/{g["slug"]}/"><div class="gvart" style="--a:{a};--b:{b2}">'
+        cv = gcover(g)
+        img = f'<img class="gvimg" src="{cv}" alt="" loading="lazy">' if cv else ''
+        out.append(f'<a class="gv{big}" href="/guides/{g["slug"]}/"><div class="gvart{" hasimg" if cv else ""}" style="--a:{a};--b:{b2}">{img}'
                    f'<svg class="gvico" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg><svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
                    f'<span class="gvtag" data-t="gtag">Guide</span><span class="gvtime">{readmins(g)} <span data-t="minread">min read</span></span></div>'
                    f'<div class="gvbody"><b>{e(g["title"])}</b><span class="gvsub">{e(g["subtitle"])}</span>'
@@ -672,7 +685,8 @@ def contact_card(d):
     c = d.get('contact') or {}
     rows = ''
     if c.get('phone'):
-        tel = '+94' + re.sub(r'\D', '', c['phone']).lstrip('0')
+        dg = re.sub(r'\D', '', c['phone'])
+        tel = '+' + dg if dg.startswith('94') else '+94' + dg.lstrip('0')
         rows += f'<a class="crow" href="tel:{tel}">{ic("phone")}<span><small>Phone</small>{e(c["phone"])}</span></a>'
     if c.get('email'):
         rows += f'<a class="crow" href="mailto:{e(c["email"])}">{ic("email")}<span><small>Email</small>{e(c["email"])}</span></a>'

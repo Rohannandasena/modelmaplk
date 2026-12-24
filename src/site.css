@@ -910,3 +910,29 @@ a.crow:hover{color:var(--acc)}
  .logoc.xl{width:120px;height:120px}
  .lparticle{font-size:16px}
 }
+
+/* photo covers on guide and step cards */
+.gvart .gvimg,.acover .gvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.gvart.hasimg .gvico,.gvart.hasimg .gvbg,.acover.hasimg .gvico,.acover.hasimg .gvbg{display:none}
+.gvart.hasimg::after,.acover.hasimg::after{background:linear-gradient(180deg,rgb(0 0 0 / .28),transparent 35%,transparent 70%,color-mix(in srgb,var(--a) 55%,transparent))}
+.gv:hover .gvimg{transform:scale(1.06)}
+.acover.hasimg{height:clamp(220px,34vw,420px)}
+.sc2.hasimg{min-height:290px}
+.sc2 .simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.scard.sc2.hasimg::before{z-index:0;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 35%,transparent) 0%,color-mix(in srgb,var(--a) 55%,transparent) 40%,color-mix(in srgb,var(--a) 94%,#000) 100%)}
+.sc2.hasimg .sbg{display:none}
+.sc2.hasimg > *:not(.simg){position:relative;z-index:1}
+.sc2.hasimg:hover .simg{transform:scale(1.06)}
+@media (max-width:760px){.gv .gvart.hasimg{width:120px}}
+@media (prefers-reduced-motion:reduce){.gvimg,.simg{transition:none}}
+/* step cards: photo on top, text on solid colour below */
+.scard.sc2.hasimg{padding:0;gap:0;min-height:0}
+.scard.sc2.hasimg::before{display:none}
+.sc2.hasimg .simg{position:relative;inset:auto;display:block;width:100%;height:190px;object-fit:cover;object-position:50% 30%;
+ -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.sc2.hasimg .stop{position:absolute;top:14px;left:18px;right:18px;z-index:2}
+.sc2.hasimg .snum{text-shadow:0 2px 16px rgb(0 0 0 / .5);-webkit-text-stroke:1.4px #fff}
+.sc2.hasimg b{margin:2px 24px 0}
+.sc2.hasimg .sdesc{margin:6px 24px 0}
+.sc2.hasimg .smore{margin:12px 24px 22px}
+@media (max-width:760px){.sc2.hasimg .simg{height:170px}}
