@@ -139,16 +139,29 @@ def header(path):
   <button id="l-si" data-l="si" aria-pressed="false">සිං</button>
   <button id="l-ta" data-l="ta" aria-pressed="false">தமி</button>
  </div>
- <a class="btn" href="/agencies/#list" data-t="lb">List your agency</a>
+ <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </header>
 '''
 
-FOOT = '''<footer class="band">
-<div class="wrap">
- <span>Model Map LK · Modelling in Sri Lanka</span>
+FOOT = '''<footer class="foot">
+<div class="band"><div class="wrap fgrid">
+ <div class="fbrand">
+  <a class="logo" href="/">Model Map <i>LK</i></a>
+  <p class="fbig" data-t="fbig">Your first step into modelling, mapped.</p>
+  <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
+ </div>
+ <div class="fcol"><b data-t="explore">Explore</b>
+  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a>
+ </div>
+ <div class="fcol"><b data-t="n4">Guides</b>
+  <a href="/guides/how-to-become-a-model-in-sri-lanka/">How to become a model</a><a href="/guides/modelling-scams-sri-lanka/">Spot a modelling scam</a><a href="/guides/how-to-make-a-comp-card/">Make a comp card</a>
+ </div>
+</div></div>
+<div class="band fbase"><div class="wrap">
+ <span>© 2026 Model Map LK · <span data-t="rights">All rights reserved.</span></span>
  <span data-t="f1">A free guide for new models in Sri Lanka. Not a modelling agency.</span>
-</div>
+</div></div>
 </footer>
 <script src="/assets/site.js"></script>
 </body>
@@ -211,21 +224,51 @@ if os.path.isdir(OUT):
 os.makedirs(OUT)
 
 # home
-tiles = ''.join(f'<a class="tile" id="tile-{k}" href="/agencies/#{k}">{tile_svg(a, b, i)}<b data-t="{t}">{e(T["en"][t])}</b><small>{sum(1 for d in LIST if d["type"] == k)} <span data-t="tc">listings</span></small></a>'
-                for i, (k, t, a, b) in enumerate([('agency', 't1', '#1a1414', '#4a0f1b'), ('academy', 't2', '#141414', '#3a3a3a'), ('photo', 't3', '#16120c', '#5c3d16')]))
+TILE_INFO = [('agency', 't1', '#1a1414', '#4a0f1b'), ('academy', 't2', '#141414', '#3a3a3a'), ('photo', 't3', '#16120c', '#5c3d16')]
+tiles = ''.join(f'<a class="tile" id="tile-{k}" href="/agencies/#{k}">{tile_svg(a, b, i)}<span class="ttag" data-t="dir">Directory</span><span class="tarr" aria-hidden="true">↗</span><b data-t="{t}">{e(T["en"][t])}</b><small>{sum(1 for d in LIST if d["type"] == k)} <span data-t="tc">listings</span></small></a>'
+                for i, (k, t, a, b) in enumerate(TILE_INFO))
+c0 = CROWNS[0] if CROWNS else None
+l0 = LIST[0] if LIST else None
+g0 = GUIDES[0] if GUIDES else None
+art = '<div class="hart" aria-hidden="false">'
+if c0:
+    a1, b1 = (c0.get('colors') or ['#5b0f22', '#b5304e'])[:2]
+    art += (f'<a class="hc hc1" href="/titleholders/" style="--a:{a1};--b:{b1}"><span class="hl" data-t="latest">Latest titleholder</span>'
+            f'<svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
+            f'<b>{e(c0["name"])}</b><span>{e(c0["title"])} · {e(str(c0["year"]))}</span></a>')
+if l0:
+    art += (f'<a class="hc hc2" href="/agencies/"><span class="logoc" style="background:{e(l0.get("color") or "#333")}">{e(ini(l0["name"]))}</span>'
+            f'<span><b>{e(l0["name"])}</b><span><span data-t="{l0["type"]}">{TYPE_EN[l0["type"]]}</span> · {e(l0["city"])}</span></span></a>')
+if g0:
+    art += (f'<a class="hc hc3" href="/guides/{g0["slug"]}/"><span class="hl" data-t="newg">New guide</span><b>{e(g0["title"])}</b>'
+            f'<span class="tarr" aria-hidden="true">↗</span></a>')
+art += '<span class="orb o1"></span><span class="orb o2"></span></div>'
+words = ['Runway', 'Commercial', 'Editorial', 'Pageants', 'Fitness', 'Colombo', 'Kandy', 'Galle', 'Jaffna', 'Negombo', 'Grooming', 'Portfolios']
+marq = ''.join(f'<span>{w}</span><i>✦</i>' for w in words)
+stats = [(len(LIST), 'st1'), (len(CROWNS), 'st2'), (len(GUIDES), 'st3'), (3, 'st4')]
+stats_html = ''.join(f'<div class="stat"><b data-count="{n}">{n}</b><span data-t="{k}">{e(T["en"][k])}</span></div>' for n, k in stats)
 home = f'''<main>
 <section class="band hero" id="top">
-<div class="wrap">
- <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
- <p class="sub" data-t="sub">{e(T["en"]["sub"])}</p>
- <form class="search" id="sform" role="search" action="/agencies/">
-  <input id="sq" name="q" type="search" aria-label="Search" data-ph="sq" placeholder="{e(T["en"]["sq"])}">
-  <button class="btn" type="submit" data-t="go">Search</button>
- </form>
- <div class="tiles">{tiles}</div>
+<div class="wrap hgrid">
+ <div class="htext">
+  <h1 data-t="h1">{e(T["en"]["h1"])}</h1>
+  <p class="sub" data-t="sub">{e(T["en"]["sub"])}</p>
+  <form class="search" id="sform" role="search" action="/agencies/">
+   <svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+   <input id="sq" name="q" type="search" aria-label="Search" data-ph="sq" placeholder="{e(T["en"]["sq"])}">
+   <button class="btn pill" type="submit" data-t="go">Search</button>
+  </form>
+  <div class="stats">{stats_html}</div>
+ </div>
+ {art}
 </div>
 </section>
-<section class="band dark" id="titles">
+<div class="marquee" aria-hidden="true"><div class="mtrack">{marq}{marq}</div></div>
+<section class="band">
+<div class="wrap"><div class="tiles">{tiles}</div></div>
+</section>
+'''
+home += f'''<section class="band dark" id="titles">
 <div class="wrap">
  <div class="head">
   <div><h2 data-t="th">Sri Lanka's titleholders</h2><p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div>

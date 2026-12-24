@@ -68,15 +68,17 @@ if(!reduce){
  /* hero: words rise one by one, then the rest */
  const h=$(".hero h1");
  if(h){const words=h.textContent.trim().split(/\s+/);h.innerHTML=words.map((w,i)=>`<span class="w" style="--d:${i}">${w.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span>`).join(" ")}
- $$(".hero .sub,.hero .search,.hero .tiles").forEach((el,i)=>{el.classList.add("rise");el.style.setProperty("--d",i+3)});
+ $$(".hero .sub,.hero .search,.hero .stats,.hero .hart").forEach((el,i)=>{el.classList.add("rise");el.style.setProperty("--d",i+3)});
  /* scroll reveal */
  if("IntersectionObserver" in window){
   document.documentElement.classList.add("reveal-on");
-  const SEL=["main .head",".tiles > *","main .crown","main .steps > li","main .flags","main .glist > a","main .org","main .g","main .notlisted","main .lform","main .legend",".article > *","footer .wrap"];
+  const SEL=["main .head",".tiles > *","main .crown","main .steps > li","main .flags","main .glist > a","main .org","main .g","main .notlisted","main .lform","main .legend",".article > *",".fgrid > *"];
   const items=$$(SEL.join(",")).filter(el=>!el.closest(".hero")&&el.getBoundingClientRect().top>innerHeight*.92);
   items.forEach(el=>{el.dataset.reveal="";const p=el.parentElement;if(p&&p.matches(".tiles,.steps,.glist,.grid,.groom,.crowns,.rail"))el.style.setProperty("--stagger",String([...p.children].indexOf(el)%4))});
   const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;e.target.classList.add("in");io.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px",threshold:.12});
   items.forEach(el=>io.observe(el));
+  const countUp=el=>{const end=+el.dataset.count;if(!isFinite(end))return;const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  $$("[data-count]").forEach(el=>{el.textContent="0";setTimeout(()=>countUp(el),700)});
   setTimeout(()=>items.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add("in")}),2500);
  }
 }
