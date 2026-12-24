@@ -48,6 +48,9 @@ Add `draft: true` to keep a guide off the site (for example while facts are unco
 Each entry: `name`, `type` (agency | academy | photo), `city`, `description` (one neutral line, no praise), `url` (their site or main social page), `source` (the page proving it exists and is active), `color` (any dark hex), `checked: false`, `featured: false`, `added` (YYYY-MM-DD).
 Only add businesses with recent public activity (posts or news within about 12 months). Put anything uncertain in `notes/to-verify.md` instead.
 
+## 6b. Titleholders (`data/titleholders.json`)
+Each entry: `year`, `title`, `name`, `note` (one line), `about` (2–4 sentences in your own words, naming the news outlet), `source` (main news link), optional `more_sources`, `colors` (two dark hex colours). Each gets its own page at `/titleholders/<slug>/`. Never add `photo` or `credit`.
+
 ## 7. Translations
 Guides are English on the site. If asked to translate, write Sinhala or Tamil versions into `notes/translations/<slug>.<si|ta>.md` for a native speaker to review. Never publish translations directly.
 

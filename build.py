@@ -24,6 +24,8 @@ def jl(p): return json.loads(rd(p))
 T = jl('src/i18n.json')
 LIST = jl('data/listings.json')
 CROWNS = jl('data/titleholders.json')
+for _c in CROWNS:
+    _c.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _c.get('name', '').lower()).strip('-'))
 GROOM = jl('data/grooming.json')
 TYPE_EN = {'agency': 'Agency', 'academy': 'Academy', 'photo': 'Photographer'}
 
@@ -84,7 +86,7 @@ def check():
         if names.count(n) > 1:
             errs.append(f'listings.json: duplicate listing "{n}"')
     for i, c in enumerate(CROWNS):
-        for k in ('year', 'title', 'name', 'source'):
+        for k in ('year', 'title', 'name', 'source', 'about'):
             if not c.get(k):
                 errs.append(f'titleholders.json #{i}: missing "{k}"')
     if errs:
