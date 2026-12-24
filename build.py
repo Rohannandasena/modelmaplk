@@ -244,7 +244,22 @@ os.makedirs(OUT)
 
 # home
 TILE_INFO = [('agency', 't1', '#1a1414', '#4a0f1b'), ('academy', 't2', '#141414', '#3a3a3a'), ('photo', 't3', '#16120c', '#5c3d16')]
-tiles = ''.join(f'<a class="tile" id="tile-{k}" href="/agencies/#{k}">{tile_svg(a, b, i)}<span class="ttag" data-t="dir">Directory</span><span class="tarr" aria-hidden="true">↗</span><b data-t="{t}">{e(T["en"][t])}</b><small>{sum(1 for d in LIST if d["type"] == k)} <span data-t="tc">listings</span></small></a>'
+def tile_preview(k):
+    items = [d for d in LIST if d['type'] == k]
+    if not items:
+        return '<span class="tprev empty"><span class="soonpill" data-t="soon2">Coming soon</span></span>'
+    logos = ''
+    for d in items[:5]:
+        if d.get('logo'):
+            logos += f'<span class="tl" style="background:{e(d.get("logo_bg") or "#fff")}"><img src="{e(d["logo"])}" alt=""></span>'
+        else:
+            logos += f'<span class="tl" style="background:{e(d.get("color") or "#333")}"><i>{e(ini(d["name"]))}</i></span>'
+    names = ', '.join(d['name'] for d in items[:3])
+    more = f' <em>+{len(items) - 3}</em>' if len(items) > 3 else ''
+    return f'<span class="tprev"><span class="tlogos">{logos}</span><span class="tnames">{e(names)}{more}</span></span>'
+
+cnt = lambda k: sum(1 for d in LIST if d['type'] == k)
+tiles = ''.join(f'<a class="tile{" has-prev" if any(d["type"] == k for d in LIST) else ""}" id="tile-{k}" href="/agencies/#{k}" style="background:linear-gradient(160deg,{a},{b})">{tile_svg(a, b, i)}<span class="ttag" data-t="dir">Directory</span><span class="tarr" aria-hidden="true">↗</span>{tile_preview(k)}<b data-t="{t}">{e(T["en"][t])}</b><small>{cnt(k)} <span data-t="{"tc1" if cnt(k) == 1 else "tc"}">{"listing" if cnt(k) == 1 else "listings"}</span></small></a>'
                 for i, (k, t, a, b) in enumerate(TILE_INFO))
 c0 = CROWNS[0] if CROWNS else None
 l0 = LIST[0] if LIST else None
@@ -341,9 +356,13 @@ chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == 
 feat = [d for d in LIST if d.get('featured')]
 feat_html = f'<div class="featrow"><p class="lbl" data-t="fl">Featured</p><div class="grid">{"".join(org_card(d) for d in feat)}</div></div>' if feat else ''
 ag = f'''<main>
-<section class="band" id="directory">
+<section class="band dirtop">
 <div class="wrap">
  <div class="head"><div><h1 style="font-size:clamp(34px,4.6vw,52px)">Modelling agencies, academies &amp; photographers in Sri Lanka</h1><p class="soft" data-t="ds">{e(T["en"]["ds"])}</p></div></div>
+</div>
+</section>
+<section class="band" id="directory" style="padding-top:0">
+<div class="wrap">
  <div class="chips" id="chips" role="group" aria-label="Type">{chips}</div>
  <div class="tools">
   <input class="dq" id="dq" type="search" aria-label="Search directory" data-ph="dq" placeholder="Search by name or city">
