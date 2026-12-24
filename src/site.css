@@ -157,3 +157,82 @@ a.tile{color:#fff}
 .crumb{font-size:14px;color:var(--soft);text-decoration:none}
 .note2{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:32px}
 nav a[aria-current=page]{color:var(--ink);font-weight:700}
+
+/* =========================================================
+   Premium palette + motion (inspired by Kotiya Trails)
+   ========================================================= */
+:root{
+ --bg:light-dark(#F7F3EE,#0E0C0B);
+ --ink:light-dark(#17110F,#F2ECE6);
+ --soft:light-dark(#6E6460,#A99F98);
+ --line:light-dark(#E3D9CE,#2B2624);
+ --card:light-dark(#EFE7DD,#171312);
+ --acc:light-dark(#7E1029,#E0607A);
+ --gold:#B08D57;
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth}
+.dark{background:#120E0D}
+::selection{background:var(--acc);color:#fff}
+
+/* hero: soft light from the top right */
+.hero{background:
+ radial-gradient(900px 420px at 88% -8%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),
+ radial-gradient(700px 360px at -10% 110%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%)}
+.hero h1 .w{display:inline-block;animation:mm-word .9s var(--ease) both;animation-delay:calc(var(--d)*90ms)}
+.hero .rise{animation:mm-rise .9s var(--ease) both;animation-delay:calc(var(--d)*110ms + 250ms)}
+@keyframes mm-word{from{opacity:0;transform:translateY(40%);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mm-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* glass header */
+header{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);transition:box-shadow .3s var(--ease),border-color .3s}
+header.scrolled{box-shadow:0 10px 30px rgb(23 17 15 / .08)}
+nav a{position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a[aria-current=page]::after{transform:scaleX(1)}
+
+/* buttons: lift on hover, press on click */
+.btn{transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(23 17 15 / .18);background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97);box-shadow:none;transition-duration:.08s}
+.langs button,.chips button,.arrows button{transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.chips button:hover{border-color:var(--ink)}
+.chips button:active,.langs button:active,.arrows button:active{transform:scale(.95)}
+.arrows button:hover{background:#f2f0ed;color:#120E0D}
+.search{transition:box-shadow .3s var(--ease);background:var(--bg)}
+.search:focus-within{box-shadow:0 12px 30px rgb(23 17 15 / .12)}
+
+/* cards lift */
+.tile{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tile:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgb(23 17 15 / .25)}
+.tile svg{transition:transform .8s var(--ease)}
+.tile:hover svg{transform:scale(1.05)}
+.crown .art{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.crown:hover .art{transform:translateY(-6px);box-shadow:0 24px 50px rgb(0 0 0 / .45)}
+.crown .art svg{transition:transform .8s var(--ease)}
+.crown:hover .art svg{transform:scale(1.06)}
+.org{padding:18px 10px;border-radius:4px;transition:transform .3s var(--ease),background-color .3s,box-shadow .3s var(--ease)}
+.org:hover{transform:translateY(-4px);background:var(--card);box-shadow:0 14px 30px rgb(23 17 15 / .08)}
+.logoc{transition:transform .4s var(--ease)}
+.org:hover .logoc{transform:scale(1.06)}
+.glist a{transition:padding-left .3s var(--ease),color .2s}
+.glist a:hover{padding-left:10px}
+.glist a:hover b{color:var(--acc)}
+.morelink{transition:letter-spacing .3s var(--ease),color .2s}
+.morelink:hover{color:var(--acc)}
+.dark .morelink:hover{color:#E0A0AE}
+details summary{transition:color .2s}
+
+/* scroll reveal: fade up out of a soft blur; rows follow one another */
+.reveal-on [data-reveal]{opacity:0;transform:translateY(28px);filter:blur(10px);
+ transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);
+ transition-delay:calc(var(--stagger,0)*90ms)}
+.reveal-on [data-reveal].in{opacity:1;transform:none;filter:none}
+
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero h1 .w,.hero .rise{animation:none}
+ .btn,.tile,.tile svg,.crown .art,.crown .art svg,.org,.logoc,.glist a,nav a::after{transition:none}
+ .btn:hover,.tile:hover,.crown:hover .art,.org:hover,.tile:hover svg,.crown:hover .art svg{transform:none}
+}
