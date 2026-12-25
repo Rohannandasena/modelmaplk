@@ -741,7 +741,7 @@ opp = f'''<main>
 <div class="wrap">
  <div class="ophead">
   <div>{h1("oh", "Modelling & pageant opportunities in Sri Lanka")}<p class="soft" data-t="os">{e(T["en"]["os"])}</p></div>
-  <div class="opstat"><span class="opn">{n_open}</span><span class="opl"><i></i><span data-t="opnow">Open now</span></span><a href="#post" data-t="oppost">Post a call →</a></div>
+  <div class="opstat"><span class="opl"><i></i>{n_open} {"call" if n_open == 1 else "calls"} open now</span><a class="cpill" href="#post" data-t="oppost">Post a call →</a></div>
  </div>
  <div class="opgrid">{open_html}</div>
 </div>

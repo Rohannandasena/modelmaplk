@@ -1096,3 +1096,9 @@ img,svg,video{max-width:100%}
 @media(max-width:900px){.ocgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ocgrid{grid-template-columns:1fr}.opstat{justify-items:start;text-align:left}.orow{grid-template-columns:1fr;gap:2px}.opdate{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.opl i,.oplive i{animation:none}.opc,.orc,.opv img,.orv img{transition:none}}
+.opstat{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.opl{padding:10px 16px;border-radius:999px;background:color-mix(in srgb,#2fbf71 14%,transparent);border:1px solid color-mix(in srgb,#2fbf71 40%,transparent);color:var(--ink);letter-spacing:.06em;font-size:13px}
+.opstat .cpill{margin:0}
+.opv{height:230px}
+.opv img{opacity:1;mix-blend-mode:normal;object-position:50% 25%}
+.opv::after{background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,transparent 35%,transparent 55%,color-mix(in srgb,var(--a) 85%,transparent) 100%)}
