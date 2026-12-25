@@ -314,5 +314,101 @@
     "url": "https://www.walkagency.lk/"
    }
   ]
+ },
+ {
+  "name": "Abhisha Tennekoon Photography",
+  "type": "photo",
+  "city": "Sri Lanka",
+  "description": "Cinematic photographer and visual storyteller for portraits, fashion, wildlife, auto and marine shoots.",
+  "url": "https://www.instagram.com/abhisha_tennekoon_photography/",
+  "source": "https://www.instagram.com/abhisha_tennekoon_photography/",
+  "color": "#1b2a22",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-26",
+  "rank": 1,
+  "logo": "/img/logos/abhisha-tennekoon.png",
+  "logo_bg": "#000000",
+  "spotlight": true,
+  "tags": [
+   "Portraits",
+   "Fashion",
+   "Wildlife",
+   "Auto",
+   "Marine"
+  ],
+  "about": [
+   "Abhisha Tennekoon is a cinematic photographer and visual storyteller in Sri Lanka. His work covers portraits and fashion shoots, wildlife, cars and underwater marine photography.",
+   "For models, his portrait work leans cinematic: strong light, black-and-white looks and heritage locations. Message him on Instagram to ask about portfolio shoots and availability."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/abhisha_tennekoon_photography/"
+  }
+ },
+ {
+  "name": "Chathuranga Priyashan",
+  "type": "photo",
+  "city": "Sri Lanka",
+  "description": "Visual artist and photographer for model portraits, lifestyle and fashion shoots.",
+  "url": "https://www.instagram.com/chathuranga.priyashan/",
+  "source": "https://www.instagram.com/chathuranga.priyashan/",
+  "color": "#2a1f14",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-26",
+  "rank": 2,
+  "logo": "/img/logos/chathuranga-priyashan.png",
+  "logo_bg": "#000000",
+  "about": [
+   "Chathuranga Priyashan is a Sri Lankan visual artist and photographer. His Instagram shows model portraits, lifestyle and fashion shoots in natural and indoor light, plus short video work.",
+   "Message him on Instagram to ask about shoots."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/chathuranga.priyashan/"
+  }
+ },
+ {
+  "name": "Sharaf Photography",
+  "type": "photo",
+  "city": "Sri Lanka",
+  "description": "Photographer, video editor and cinematographer for model shoots, events and portraits.",
+  "url": "https://www.instagram.com/sharafphotgraphy/",
+  "source": "https://www.instagram.com/sharafphotgraphy/",
+  "color": "#1a1414",
+  "checked": true,
+  "featured": false,
+  "added": "2026-12-26",
+  "rank": 3,
+  "logo": "/img/logos/sharaf-photography.png",
+  "logo_bg": "#000000",
+  "about": [
+   "Sharaf Photography, run by M. Sharaf, offers photography, video editing and cinematography. Its work includes model and fashion portraits, events, birthdays and Zsaid Images shoots.",
+   "Message them on Instagram to ask about bookings."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/sharafphotgraphy/"
+  }
+ },
+ {
+  "name": "DAZZA Photography",
+  "type": "photo",
+  "city": "Sri Lanka",
+  "description": "Model shoots, birthdays, engagements and weddings, graduations, vehicle shoots and events.",
+  "url": "https://www.instagram.com/dazza__photography/",
+  "source": "https://www.instagram.com/dazza__photography/",
+  "color": "#12281d",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-26",
+  "rank": 4,
+  "logo": "/img/logos/dazza-photography.png",
+  "logo_bg": "#0b3a26",
+  "about": [
+   "DAZZA Photography offers model shoots alongside birthday, engagement and wedding, graduation, vehicle, wildlife and event photography. Recent work includes styled indoor model shoots.",
+   "Message them on Instagram for bookings."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/dazza__photography/"
+  }
  }
 ]

@@ -546,15 +546,25 @@ cities = sorted({d['city'] for d in LIST})
 city_opts = '<option value="all" data-t="allc">All cities</option>' + ''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in cities)
 _cnt = lambda k: len(LIST) if k == 'all' else sum(1 for d in LIST if d['type'] == k)
 chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"><span data-t="{k}">{e(T["en"][k])}</span><i class="cc">{_cnt(k)}</i></button>' for k in ['all', 'agency', 'academy', 'photo'])
+def spot_card(d):
+    tags = ''.join(f'<span>{e(t)}</span>' for t in d.get('tags', []))
+    return (f'<a class="org spot" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}" data-desc="{e(d["description"].lower())}" data-checked="1" data-contact="1" data-rank="{d.get("rank") or 999}">'
+            f'{org_logo(d, "xl")}<div class="spb"><span class="sptag">✦ <span data-t="spot">Spotlight</span></span><b>{e(d["name"])}</b>'
+            f'<span class="spd">{e(d["description"])}</span><span class="sptags">{tags}</span>'
+            f'<span class="spf"><span class="badge">✓ <span data-t="ok">Checked</span></span><span class="more"><span data-t="viewp">View profile</span> →</span></span></div></a>')
+
 def dir_groups():
     out = ''
     for k, t, n in [('agency', 'gh_ag', 'Modelling agencies'), ('academy', 'gh_ac', 'Modelling academies'), ('photo', 'gh_ph', 'Photographers')]:
         items = [d for d in LIST if d['type'] == k and not d.get('featured')]
         if not items:
             continue
+        spot = [d for d in items if d.get('spotlight')]
+        rest = [d for d in items if not d.get('spotlight')]
         out += (f'<section class="dgroup" data-type="{k}"><div class="dghead"><h2 data-t="{t}">{n}</h2>'
                 f'<span class="dgcount">{len(items)}</span><span class="dgline"></span></div>'
-                f'<div class="grid">{"".join(org_card(d) for d in items)}</div></section>')
+                + ''.join(spot_card(d) for d in spot)
+                + f'<div class="grid">{"".join(org_card(d) for d in rest)}</div></section>')
     return out
 
 feat = [d for d in LIST if d.get('featured')]
