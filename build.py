@@ -572,13 +572,6 @@ ag = f'''<main>
   <input class="dq" id="dq" type="search" aria-label="Search directory" data-ph="dq" placeholder="Search by name or city">
   <select id="city" aria-label="City">{city_opts}</select>
  </div>
- <div class="ftools">
-  <label class="tg"><input type="checkbox" id="fchk"><span data-t="fchk">Checked only</span></label>
-  <label class="tg"><input type="checkbox" id="fcon"><span data-t="fcon">Has contact details</span></label>
-  <label class="srt"><span data-t="fsort">Sort</span><select id="fsort"><option value="rank" data-t="srank">Our ranking</option><option value="az" data-t="saz">A to Z</option></select></label>
-  <span class="fres" aria-live="polite"><b id="fn">{len(LIST)}</b> <span data-t="fres">results</span></span>
-  <button type="button" class="fclr" id="fclr" hidden data-t="fclr">Clear filters</button>
- </div>
  {feat_html}
  <div id="dir">{dir_groups()}</div>
  <div class="empty" id="empty" hidden data-t="none">{e(T["en"]["none"])}</div>
