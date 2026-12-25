@@ -186,7 +186,10 @@
   "srank": "Our ranking",
   "saz": "A to Z",
   "fres": "results",
-  "fclr": "Clear filters"
+  "fclr": "Clear filters",
+  "locx": "Location",
+  "getdir": "Get directions",
+  "mapnote": "Map location is approximate. Confirm the exact address with the business before you visit."
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -375,7 +378,10 @@
   "srank": "අපගේ ශ්‍රේණිගත කිරීම",
   "saz": "අ සිට ඇ",
   "fres": "ප්‍රතිඵල",
-  "fclr": "පෙරහන් ඉවත් කරන්න"
+  "fclr": "පෙරහන් ඉවත් කරන්න",
+  "locx": "ස්ථානය",
+  "getdir": "මාර්ගය ලබා ගන්න",
+  "mapnote": "සිතියමේ ස්ථානය ආසන්න වශයෙනි. පැමිණීමට පෙර නිවැරදි ලිපිනය ව්‍යාපාරයෙන් තහවුරු කරගන්න."
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -564,6 +570,9 @@
   "srank": "எங்கள் தரவரிசை",
   "saz": "அ முதல் ஃ",
   "fres": "முடிவுகள்",
-  "fclr": "வடிகட்டிகளை அழி"
+  "fclr": "வடிகட்டிகளை அழி",
+  "locx": "இருப்பிடம்",
+  "getdir": "வழி காட்டு",
+  "mapnote": "வரைபட இருப்பிடம் தோராயமானது. செல்வதற்கு முன் சரியான முகவரியை வணிகத்திடம் உறுதிப்படுத்துங்கள்."
  }
 }

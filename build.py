@@ -935,6 +935,19 @@ def enquiry_card(d):
  <a class="cpill wa wide" href="{WA}?text={msg}" target="_blank" rel="noopener">{WA_SVG}<span data-t="enqwa">Or WhatsApp us</span></a>
 </aside>'''
 
+def map_block(d):
+    c = d.get('contact') or {}
+    if d['city'] == 'Sri Lanka' and not c.get('address'):
+        return (f'<h2 data-t="locx">Location</h2><div class="mapnone"><span aria-hidden="true">{ic("address")}</span>'
+                f'<p>We haven\'t confirmed {e(d["name"])}\'s address yet. Ask the business, or message us and we\'ll help.</p></div>')
+    place = d['name'] + ', ' + (c.get('address') or d['city']) + ', Sri Lanka'
+    q = quote(place)
+    return (f'<h2 data-t="locx">Location</h2><div class="mapc"><iframe title="Map showing {e(d["name"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
+            f'src="https://maps.google.com/maps?q={q}&z=14&output=embed"></iframe>'
+            f'<div class="mapbar"><span>{ic("address")}<b>{e(c.get("address") or d["city"])}</b></span>'
+            f'<a class="btn pill cta" href="https://www.google.com/maps/dir/?api=1&destination={q}" target="_blank" rel="noopener"><span data-t="getdir">Get directions</span><span class="arr" aria-hidden="true">↗</span></a></div></div>'
+            f'<p class="mapnote" data-t="mapnote">Map location is approximate. Confirm the exact address with the business before you visit.</p>')
+
 def listing_page(d):
     rank = d.get('rank')
     same = [o for o in LIST if o['type'] == d['type'] and o is not d][:4]
@@ -984,6 +997,7 @@ def listing_page(d):
 <div class="wrap lpbody">
  <article class="lparticle">
   <h2 data-t="aboutx">About</h2>{about}{rel}
+  {map_block(d)}
   <h2 data-t="beforej">Before you join</h2>
   <ul class="lpchecks">{checks}</ul>
   {news}
