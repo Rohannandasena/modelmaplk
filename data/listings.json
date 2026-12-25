@@ -2,7 +2,7 @@
  {
   "name": "The Walk Agency",
   "type": "agency",
-  "city": "Pepiliyane",
+  "city": "Pepiliyana",
   "description": "Books models, beauty artists, photographers and influencers. Talent can register online.",
   "url": "https://www.walkagency.lk/",
   "source": "https://www.walkagency.lk/",
@@ -23,7 +23,7 @@
    "facebook": "https://www.facebook.com/TheWalkModelAcademy/",
    "phone": "076 924 2088",
    "email": "thewalkmodelagency@gmail.com",
-   "address": "Colombo Road, Pepiliyane",
+   "address": "Colombo Road, Pepiliyana Rd, 10290",
    "hours": "Monday to Friday, 9:00 AM to 6:00 PM"
   },
   "news": [
@@ -57,7 +57,6 @@
    "facebook": "https://web.facebook.com/Themodelatelier",
    "phone": "+94 77 441 6244",
    "email": "info@themodelatelier.com",
-   "address": "Colombo",
    "hours": "Monday to Friday, 9 AM to 5 PM; Saturday, 10 AM to 2 PM"
   },
   "news": [
@@ -74,7 +73,7 @@
  {
   "name": "the agency sri lanka",
   "type": "agency",
-  "city": "Sri Lanka",
+  "city": "Colombo 7",
   "description": "Model management founded by Anjuli Flamer Caldera. Runs The Agency Search for new models.",
   "url": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
   "source": "https://www.life.lk/article/interviews/the-agency-sri-lanka/52/14344",
@@ -103,7 +102,10 @@
     "title": "Local modelling agency launches in Sri Lanka, Daily FT",
     "url": "https://www.ft.lk/Fashion/local-modelling-agency-launches-in-sri-lanka/10404-511815"
    }
-  ]
+  ],
+  "contact": {
+   "address": "2A Arunachalam Ave, Colombo 00700"
+  }
  },
  {
   "name": "Panthera Management Agency",
@@ -129,12 +131,13 @@
     "title": "Panduka Ekanayake, Daily Mirror",
     "url": "https://www.dailymirror.lk/life/Panduka-Ekanayake/243-328069"
    }
-  ]
+  ],
+  "contact": {}
  },
  {
   "name": "Model with Ruki",
   "type": "agency",
-  "city": "Sri Lanka",
+  "city": "Nugegoda",
   "description": "Model academy and agency that runs professional modelling courses.",
   "url": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7",
   "source": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7",
@@ -155,12 +158,15 @@
     "url": "https://www.themorning.lk/articles/3WJbpPydHgWLMoi1bwC7"
    }
   ],
-  "related_titleholder": "akesh-munasinghe"
+  "related_titleholder": "akesh-munasinghe",
+  "contact": {
+   "address": "VW67+2MM, Old Kottawa Rd, Nugegoda 10250"
+  }
  },
  {
   "name": "BK Model Agency",
   "type": "agency",
-  "city": "Sri Lanka",
+  "city": "Dehiwala",
   "description": "Model agency and academy led by Brian Kerkoven.",
   "url": "",
   "source": "personal",
@@ -185,12 +191,15 @@
     "title": "Brian Kerkoven's 'must look different' approach, Sunday Observer",
     "url": "https://www.sundayobserver.lk/2025/02/23/news-features/45630/brian-kerkovens-must-look-different-approach"
    }
-  ]
+  ],
+  "contact": {
+   "address": "196 Galle Rd, Dehiwala-Mount Lavinia 10370"
+  }
  },
  {
   "name": "Adam and Eve Modelling Agency",
   "type": "agency",
-  "city": "Sri Lanka",
+  "city": "Colombo 7",
   "description": "Modelling agency.",
   "url": "",
   "source": "personal",
@@ -204,12 +213,15 @@
   "about": [
    "Adam and Eve Modelling Agency is a Sri Lankan modelling agency, listed on Model Map LK from our own experience in the industry.",
    "We're still adding details such as their address and booking contacts. Until then, message us and we'll help you reach them, and always confirm details with the agency yourself before you sign or pay."
-  ]
+  ],
+  "contact": {
+   "address": "WV95+QH7, Union Pl, Colombo 00700"
+  }
  },
  {
   "name": "Szaid Images by Rozanne Diasz",
   "type": "academy",
-  "city": "Sri Lanka",
+  "city": "Colombo 5",
   "description": "Modelling academy led by former model Rozanne Diasz, teaching catwalk, confidence and personality.",
   "url": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799",
   "source": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799",
@@ -230,12 +242,15 @@
     "title": "Rozanne Diasz, Daily Mirror",
     "url": "https://dailymirror.lk/life/Rozanne-Diasz/243-258799"
    }
-  ]
+  ],
+  "contact": {
+   "address": "VVHM+26F, Colombo 00500"
+  }
  },
  {
   "name": "BK Model Academy",
   "type": "academy",
-  "city": "Sri Lanka",
+  "city": "Dehiwala",
   "description": "Modelling academy led by Brian Kerkoven.",
   "url": "",
   "source": "personal",
@@ -260,12 +275,15 @@
     "title": "Brian Kerkoven's 'must look different' approach, Sunday Observer",
     "url": "https://www.sundayobserver.lk/2025/02/23/news-features/45630/brian-kerkovens-must-look-different-approach"
    }
-  ]
+  ],
+  "contact": {
+   "address": "196 Galle Rd, Dehiwala-Mount Lavinia 10370"
+  }
  },
  {
   "name": "Adam and Eve Academy",
   "type": "academy",
-  "city": "Sri Lanka",
+  "city": "Colombo 8",
   "description": "Modelling academy from Adam and Eve Modelling Agency.",
   "url": "",
   "source": "personal",
@@ -279,12 +297,15 @@
   "about": [
    "Adam and Eve Academy is the training arm of Adam and Eve Modelling Agency, listed on Model Map LK from our own experience in the industry.",
    "Ask the academy about course content, length and fees, and whether graduates are considered for the agency. We're adding full contact details soon."
-  ]
+  ],
+  "contact": {
+   "address": "9/2 Dudley Senanayake Mawatha, Colombo 00800"
+  }
  },
  {
   "name": "The Walk Academy",
   "type": "academy",
-  "city": "Pepiliyane",
+  "city": "Pepiliyana",
   "description": "Modelling courses run by The Walk Agency.",
   "url": "https://www.walkagency.lk/",
   "source": "https://www.walkagency.lk/",
@@ -305,7 +326,7 @@
    "facebook": "https://www.facebook.com/TheWalkModelAcademy/",
    "phone": "076 924 2088",
    "email": "thewalkmodelagency@gmail.com",
-   "address": "Colombo Road, Pepiliyane",
+   "address": "Colombo Road, Pepiliyana Rd, 10290",
    "hours": "Monday to Friday, 9:00 AM to 6:00 PM"
   },
   "news": [
