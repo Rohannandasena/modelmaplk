@@ -190,7 +190,8 @@
   "locx": "Location",
   "getdir": "Get directions",
   "mapnote": "Map location is approximate. Confirm the exact address with the business before you visit.",
-  "spot": "Spotlight"
+  "spot": "Spotlight",
+  "onmap": "On map"
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -383,7 +384,8 @@
   "locx": "ස්ථානය",
   "getdir": "මාර්ගය ලබා ගන්න",
   "mapnote": "සිතියමේ ස්ථානය ආසන්න වශයෙනි. පැමිණීමට පෙර නිවැරදි ලිපිනය ව්‍යාපාරයෙන් තහවුරු කරගන්න.",
-  "spot": "විශේෂ අවධානය"
+  "spot": "විශේෂ අවධානය",
+  "onmap": "සිතියමේ"
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -576,6 +578,7 @@
   "locx": "இருப்பிடம்",
   "getdir": "வழி காட்டு",
   "mapnote": "வரைபட இருப்பிடம் தோராயமானது. செல்வதற்கு முன் சரியான முகவரியை வணிகத்திடம் உறுதிப்படுத்துங்கள்.",
-  "spot": "சிறப்பு"
+  "spot": "சிறப்பு",
+  "onmap": "வரைபடத்தில்"
  }
 }

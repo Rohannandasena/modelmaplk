@@ -277,11 +277,13 @@ def org_card(d):
     badges = ''
     if d.get('checked'): badges += '<span class="badge">✓ <span data-t="ok">Checked</span></span>'
     if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
+    addr = (d.get('contact') or {}).get('address')
+    pin = (f'<span class="pin"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--card,#1a1716)"/></svg><span data-t="onmap">On map</span></span>') if addr else ''
     has_c = '1' if any((d.get('contact') or {}).get(k) for k in ('phone', 'email', 'website', 'instagram')) else '0'
     return (f'<a class="org" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}" data-desc="{e(d["description"].lower())}" data-checked="{"1" if d.get("checked") else "0"}" data-contact="{has_c}" data-rank="{d.get("rank") or 999}">'
             + org_logo(d) + f'<b>{e(d["name"])}</b>'
             f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
-            f'<span class="desc">{e(d["description"])}</span>{badges}<span class="more"><span data-t="viewp">View profile</span> →</span></a>')
+            f'<span class="desc">{e(d["description"])}</span>{badges}{pin}<span class="more"><span data-t="viewp">View profile</span><i>→</i></span></a>')
 
 STEP_LINK = [('/guides/how-to-become-a-model-in-sri-lanka/', 'become'), ('/guides/model-digitals-polaroids/', 'digital'),
              ('/guides/first-modelling-portfolio-tfp/', 'portfolio'), ('/guides/how-to-make-a-comp-card/', 'comp-card'),
