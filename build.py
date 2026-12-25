@@ -687,50 +687,76 @@ def still_open(o):
     return False
 OPEN = sorted([o for o in OPPS if still_open(o) and o.get('source', '').startswith('https://')], key=lambda o: o.get('posted', ''), reverse=True)
 
+OPP_ART = {'Pageant': ('/img/bg/titles.jpg', '#3d1424', '#8e1230', '<path d="M8 40l4-22 10 10 10-16 10 16 10-10 4 22z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 48h44" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'),
+           'Casting': ('/img/covers/casting.jpg', '#2b1236', '#7d3f96', '<rect x="14" y="10" width="36" height="44" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="32" cy="28" r="7" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M22 46c3-6 17-6 20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>')}
+
+def ago(o):
+    if o.get('closes'):
+        n = (datetime.date.fromisoformat(o['closes']) - datetime.date.today()).days
+        return 'Closes today' if n <= 0 else f'{n} day{"s" if n != 1 else ""} left'
+    if o.get('posted'):
+        n = (datetime.date.today() - datetime.date.fromisoformat(o['posted'])).days
+        return 'Posted today' if n <= 0 else f'Posted {n} day{"s" if n != 1 else ""} ago'
+    return ''
+
 def opp_card(o):
-    d = datetime.date.fromisoformat(o['closes']) if o.get('closes') else None
-    if d:
-        when = f'<span class="oclose">Closes {d.day} {d.strftime("%b %Y")}</span>'
-    elif o.get('posted'):
-        p = datetime.date.fromisoformat(o['posted']); when = f'<span class="oclose">Posted {p.day} {p.strftime("%b %Y")}</span>'
-    else:
-        when = ''
-    return (f'<article class="opp"><div class="otop"><span class="otype">{e(o.get("type", "Opportunity"))}</span>{when}</div>'
-            f'<h3>{e(o["title"])}</h3><p class="oby">{e(o.get("by", ""))}</p><p>{e(o.get("details", ""))}</p>'
-            + (f'<p class="owho"><b>Who can apply:</b> {e(o["who"])}</p>' if o.get('who') else '')
-            + (f'<p class="owho"><b>Contact:</b> {e(o["contact"])}</p>' if o.get('contact') else '')
-            + f'<div class="oacts"><a class="btn pill cta" href="{e(o.get("apply") or o["source"])}" target="_blank" rel="noopener"><span>How to apply</span><span class="arr" aria-hidden="true">↗</span></a>'
-              f'<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Official post</a></div></article>')
+    img, a, b2, svg = OPP_ART.get(o.get('type'), OPP_ART['Pageant'])
+    img = o.get('image') or img
+    dt = o.get('closes') or o.get('posted')
+    dd = datetime.date.fromisoformat(dt) if dt else None
+    dlabel = (('Closes ' if o.get('closes') else 'Posted ') + f'{dd.day} {dd.strftime("%b %Y")}') if dd else ''
+    rows = ''
+    if o.get('who'): rows += f'<div class="orow"><span>Who can apply</span><b>{e(o["who"])}</b></div>'
+    if o.get('contact'): rows += f'<div class="orow"><span>Contact</span><b>{e(o["contact"])}</b></div>'
+    return (f'<article class="opc" style="--a:{a};--b:{b2}"><div class="opv"><img src="{e(img)}" alt="" loading="lazy">'
+            f'<span class="opico"><svg viewBox="0 0 64 64" aria-hidden="true">{svg}</svg></span>'
+            f'<span class="optag">{e(o.get("type", "Opportunity"))}</span><span class="oplive"><i></i>{e(ago(o))}</span></div>'
+            f'<div class="opb"><p class="opby">{e(o.get("by", ""))}</p><h3>{e(o["title"])}</h3><p class="opd">{e(o.get("details", ""))}</p>{rows}'
+            f'<div class="opf"><a class="btn pill cta" href="{e(o.get("apply") or o["source"])}" target="_blank" rel="noopener"><span>How to apply</span><span class="arr" aria-hidden="true">↗</span></a>'
+            f'<a class="opsrc" href="{e(o["source"])}" target="_blank" rel="noopener">Official post</a><span class="opdate">{e(dlabel)}</span></div></div></article>')
 
 def org_row(o):
-    lead = f'<span class="olead">{e(o["lead"])}</span>' if o.get('lead') else ''
-    fol = f'<a class="cpill" href="{e(o["follow"])}" target="_blank" rel="noopener">Follow for calls ↗</a>' if o.get('follow') else ''
-    return (f'<div class="orgr"><div><span class="otype">{e(o["for"])}</span><h3>{e(o["name"])}</h3>{lead}<p>{e(o["about"])}</p></div>'
-            f'<div class="orga">{fol}<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></div>')
+    bgi = f'<img src="{e(o["image"])}" alt="" loading="lazy">' if o.get('image') else f'<span class="orini">{e(ini(o["name"]))}</span>'
+    cur = f'<span class="orcur">Current: {e(o["current"])}</span>' if o.get('current') else ''
+    fol = f'<a class="orfol" href="{e(o["follow"])}" target="_blank" rel="noopener">Follow for calls ↗</a>' if o.get('follow') else ''
+    return (f'<article class="orc"><div class="orv">{bgi}<span class="ortag">{e(o["for"])}</span>{cur}</div>'
+            f'<div class="orbd"><h3>{e(o["name"])}</h3>' + (f'<p class="orlead">{e(o["lead"])}</p>' if o.get('lead') else '')
+            + f'<p class="orab">{e(o["about"])}</p><div class="orf">{fol}<a class="opsrc" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></div></article>')
+
+CARE = [('Fees in writing', 'Real pageants and castings tell you any entry fee in writing before you pay. Be careful with large fees that "guarantee" a title or work.', '<path d="M7 4h10l3 3v13H7z"/><path d="M10 11h7M10 15h5"/>'),
+        ('Public auditions', 'Auditions happen in public places such as hotels or the BMICH, not in private homes.', '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),
+        ('Under 18?', 'Bring a parent or guardian to every audition and meeting.', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 20c.6-4 3-6 6-6s5.4 2 6 6M14 20c.3-2.6 1.6-4 3-4s2.7 1.4 3 4"/>'),
+        ('No revealing photos', 'Never send revealing photos to get selected. Digitals are simple, clothed and natural.', '<rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M4 4l16 16"/>')]
+care_html = ''.join(f'<div class="ocard"><span class="ocic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{s}</svg></span><b>{e(t)}</b><p>{e(p)}</p></div>' for t, p, s in CARE)
 
 open_html = ''.join(opp_card(o) for o in OPEN) if OPEN else (
     '<div class="oempty"><span class="oei" aria-hidden="true">✦</span><b>No verified open calls right now</b>'
     '<p>We only list a call once we have confirmed it with the organiser or a news source, and we remove it when it closes. '
     'Follow the organisers below to hear first, or message us and we will tell you when applications open.</p>'
     f'<a class="cpill wa" href="{WA}?text={quote("Hi Model Map LK, please tell me when pageant or casting applications open.")}" target="_blank" rel="noopener">{WA_SVG}<span>Tell me when calls open</span></a></div>')
+n_open = len(OPEN)
 
 opp = f'''<main>
-<section class="band phero" style="--bgimg:url(/img/bg/titles.jpg)">
+<section class="band phero ophero" style="--bgimg:url(/img/bg/titles.jpg)">
 <div class="wrap">
- <div class="head"><div>{h1("oh", "Modelling & pageant opportunities in Sri Lanka")}<p class="soft" data-t="os">{e(T["en"]["os"])}</p></div></div>
- <div class="opps">{open_html}</div>
+ <div class="ophead">
+  <div>{h1("oh", "Modelling & pageant opportunities in Sri Lanka")}<p class="soft" data-t="os">{e(T["en"]["os"])}</p></div>
+  <div class="opstat"><span class="opn">{n_open}</span><span class="opl"><i></i><span data-t="opnow">Open now</span></span><a href="#post" data-t="oppost">Post a call →</a></div>
+ </div>
+ <div class="opgrid">{open_html}</div>
+</div>
+</section>
+<section class="band" style="padding-top:clamp(24px,3vw,40px)">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2><p class="soft" data-t="orgs">{e(T["en"]["orgs"])}</p></div></div>
+ <div class="orgrid">{"".join(org_row(o) for o in ORGS)}</div>
 </div>
 </section>
 <section class="band" style="padding-top:0">
 <div class="wrap">
- <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2><p class="soft" data-t="orgs">{e(T["en"]["orgs"])}</p></div></div>
- <div class="orgl">{"".join(org_row(o) for o in ORGS)}</div>
- <div class="ocare"><b data-t="och">Before you apply</b><ul>
-  <li>Real pageants and castings tell you any entry fee in writing before you pay. Be careful with large fees that "guarantee" a title or work.</li>
-  <li>Auditions happen in public places such as hotels or the BMICH, not in private homes.</li>
-  <li>If you are under 18, bring a parent or guardian.</li>
-  <li>Never send revealing photos to get selected.</li>
- </ul><a href="/guides/modelling-scams-sri-lanka/" data-t="osc">Read our scam guide →</a></div>
+ <div class="head"><div><h2 data-t="och">Before you apply</h2></div></div>
+ <div class="ocgrid">{care_html}</div>
+ <p style="margin-top:18px"><a class="ocsc" href="/guides/modelling-scams-sri-lanka/" data-t="osc">Read our scam guide →</a></p>
 </div>
 </section>
 <section class="band alt">
