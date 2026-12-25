@@ -466,7 +466,6 @@ home = f'''<main>
    <input id="sq" name="q" type="search" aria-label="Search" data-ph="sq" placeholder="{e(T["en"]["sq"])}">
    <button class="btn pill" type="submit" data-t="go">Search</button>
   </form>
-  <div class="stats">{stats_html}</div>
  </div>
  {art}
 </div>
