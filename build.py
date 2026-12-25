@@ -141,6 +141,9 @@ def head(path, title, desc, ld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Model Map LK">
@@ -185,7 +188,7 @@ def header(path):
     links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) else ""}>{v}</a>' for h, k, v in NAV)
     return f'''<header class="band" style="padding-block:10px">
 <div class="wrap bar">
- <a class="logo" href="/">Model Map <i>LK</i></a>
+ <a class="logo" href="/" aria-label="Model Map LK home">Model Map<i>.</i></a>
  <nav>{links}</nav>
  <div class="langs" role="group" aria-label="Language">
   <button id="l-en" data-l="en" aria-pressed="true">EN</button>
@@ -212,7 +215,7 @@ def contact_row(extra=''):
 FOOT = f'''<footer class="foot">
 <div class="band"><div class="wrap fgrid">
  <div class="fbrand">
-  <a class="logo" href="/">Model Map <i>LK</i></a>
+  <a class="logo" href="/" aria-label="Model Map LK home">Model Map<i>.</i></a>
   <p class="fbig" data-t="fbig">Your first step into modelling, mapped.</p>
   <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
  </div>
@@ -511,8 +514,8 @@ home += f'''<section class="band" id="titles">
 </section>
 </main>
 '''
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Model Map LK", "alternateName": ["ModelMap LK", "modelmap.lk"],
-       "url": SITE + "/", "logo": SITE + "/img/og/home.jpg", "email": "modelmaplk@gmail.com", "telephone": "+94788806575",
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Model Map LK", "logo": SITE + "/img/brand/icon-512.png", "alternateName": ["ModelMap LK", "modelmap.lk"],
+       "url": SITE + "/", "email": "modelmaplk@gmail.com", "telephone": "+94788806575",
        "description": "Model Map LK is a free, independent guide and directory for modelling in Sri Lanka. It lists modelling agencies, academies and photographers, profiles Sri Lankan pageant titleholders, and publishes beginner guides in English, Sinhala and Tamil.",
        "areaServed": {"@type": "Country", "name": "Sri Lanka"}, "foundingDate": "2026", "knowsLanguage": ["en", "si", "ta"]}
 ld_home = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "Model Map LK", "url": SITE + "/",
