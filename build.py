@@ -954,6 +954,7 @@ def map_block(d):
             f'<p class="mapnote" data-t="mapnote">Map location is approximate. Confirm the exact address with the business before you visit.</p>')
 
 def listing_page(d):
+    is_ph = d['type'] == 'photo'
     rank = d.get('rank')
     same = [o for o in LIST if o['type'] == d['type'] and o is not d][:4]
     kind = {'agency': 'agencies', 'academy': 'academies', 'photo': 'photographers'}[d['type']]
@@ -1002,11 +1003,10 @@ def listing_page(d):
 <div class="wrap lpbody">
  <article class="lparticle">
   <h2 data-t="aboutx">About</h2>{about}{rel}
-  {map_block(d)}
-  <h2 data-t="beforej">Before you join</h2>
-  <ul class="lpchecks">{checks}</ul>
+  {'' if is_ph and not (d.get('contact') or {}).get('address') else map_block(d)}
+  {'' if is_ph else '<h2 data-t="beforej">Before you join</h2><ul class="lpchecks">' + checks + '</ul>'}
   {news}
-  <p class="note2">Written by Model Map LK from public sources and our own experience. Details can change, so always confirm with the business directly.</p>
+  {'' if is_ph else '<p class="note2">Written by Model Map LK from public sources and our own experience. Details can change, so always confirm with the business directly.</p>'}
  </article>
  {enquiry_card(d) if d['type'] == 'academy' else contact_card(d)}
 </div>
