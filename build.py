@@ -6,6 +6,7 @@ Needs: pip install -r requirements.txt   (the "markdown" package)
 The build stops with an error if a safety check fails (see check() below).
 """
 import json, os, re, sys, html, shutil, datetime
+from urllib.parse import quote
 
 try:
     import markdown
@@ -159,9 +160,10 @@ def head(path, title, desc, ld=None):
 <body>
 '''
 
-NAV = [('/agencies/', 'n1', 'Agencies'), ('/titleholders/', 'n2', 'Titleholders'), ('/grooming/', 'n3', 'Grooming'), ('/guides/', 'n4', 'Guides')]
+NAV = [('/agencies/', 'n1', 'Agencies'), ('/opportunities/', 'n5', 'Opportunities'), ('/titleholders/', 'n2', 'Titleholders'), ('/grooming/', 'n3', 'Grooming'), ('/guides/', 'n4', 'Guides')]
 
 TAB_ICONS = {
+ '/opportunities/': '<path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3M4 13h16"/><circle cx="18" cy="6" r="2.4" fill="currentColor" stroke="none"/>',
  '/': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
  '/agencies/': '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5h6v2M4 12h16"/>',
  '/titleholders/': '<path d="M4 17l2-9 4 4 2-6 2 6 4-4 2 9z"/><path d="M5 20h14"/>',
@@ -170,7 +172,8 @@ TAB_ICONS = {
 }
 
 def tabs(path):
-    items = [('/', 'home', 'Home')] + [(h, k, v) for h, k, v in NAV]
+    SHORT = {'/opportunities/': ('tb5', 'Calls'), '/titleholders/': ('tb2', 'Titles')}
+    items = [('/', 'home', 'Home')] + [(h, *SHORT.get(h, (k, v))) for h, k, v in NAV]
     out = ''
     for h, k, v in items:
         cur = (path == '/') if h == '/' else path.startswith(h)
@@ -214,7 +217,7 @@ FOOT = f'''<footer class="foot">
   <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
  </div>
  <div class="fcol"><b data-t="explore">Explore</b>
-  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/about/" data-t="abt">About</a>
+  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
   <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
@@ -674,6 +677,79 @@ gr = f'''<main>
 </section>
 </main>
 '''
+# ---------- opportunities ----------
+OPPS = jl('data/opportunities.json')
+ORGS = jl('data/organisers.json')
+TODAY = datetime.date.today().isoformat()
+OPEN = sorted([o for o in OPPS if o.get('closes', '9999') >= TODAY and o.get('source', '').startswith('https://')], key=lambda o: o.get('closes', '9999'))
+
+def opp_card(o):
+    d = datetime.date.fromisoformat(o['closes']) if o.get('closes') else None
+    when = f'<span class="oclose">Closes {d.day} {d.strftime("%b %Y")}</span>' if d else ''
+    return (f'<article class="opp"><div class="otop"><span class="otype">{e(o.get("type", "Opportunity"))}</span>{when}</div>'
+            f'<h3>{e(o["title"])}</h3><p class="oby">{e(o.get("by", ""))}</p><p>{e(o.get("details", ""))}</p>'
+            + (f'<p class="owho"><b>Who can apply:</b> {e(o["who"])}</p>' if o.get('who') else '')
+            + f'<div class="oacts"><a class="btn pill cta" href="{e(o.get("apply") or o["source"])}" target="_blank" rel="noopener"><span>How to apply</span><span class="arr" aria-hidden="true">↗</span></a>'
+              f'<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></article>')
+
+def org_row(o):
+    lead = f'<span class="olead">{e(o["lead"])}</span>' if o.get('lead') else ''
+    fol = f'<a class="cpill" href="{e(o["follow"])}" target="_blank" rel="noopener">Follow for calls ↗</a>' if o.get('follow') else ''
+    return (f'<div class="orgr"><div><span class="otype">{e(o["for"])}</span><h3>{e(o["name"])}</h3>{lead}<p>{e(o["about"])}</p></div>'
+            f'<div class="orga">{fol}<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></div>')
+
+open_html = ''.join(opp_card(o) for o in OPEN) if OPEN else (
+    '<div class="oempty"><span class="oei" aria-hidden="true">✦</span><b>No verified open calls right now</b>'
+    '<p>We only list a call once we have confirmed it with the organiser or a news source, and we remove it when it closes. '
+    'Follow the organisers below to hear first, or message us and we will tell you when applications open.</p>'
+    f'<a class="cpill wa" href="{WA}?text={quote("Hi Model Map LK, please tell me when pageant or casting applications open.")}" target="_blank" rel="noopener">{WA_SVG}<span>Tell me when calls open</span></a></div>')
+
+opp = f'''<main>
+<section class="band phero" style="--bgimg:url(/img/bg/titles.jpg)">
+<div class="wrap">
+ <div class="head"><div>{h1("oh", "Modelling & pageant opportunities in Sri Lanka")}<p class="soft" data-t="os">{e(T["en"]["os"])}</p></div></div>
+ <div class="opps">{open_html}</div>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2><p class="soft" data-t="orgs">{e(T["en"]["orgs"])}</p></div></div>
+ <div class="orgl">{"".join(org_row(o) for o in ORGS)}</div>
+ <div class="ocare"><b data-t="och">Before you apply</b><ul>
+  <li>Real pageants and castings tell you any entry fee in writing before you pay. Be careful with large fees that "guarantee" a title or work.</li>
+  <li>Auditions happen in public places such as hotels or the BMICH, not in private homes.</li>
+  <li>If you are under 18, bring a parent or guardian.</li>
+  <li>Never send revealing photos to get selected.</li>
+ </ul><a href="/guides/modelling-scams-sri-lanka/" data-t="osc">Read our scam guide →</a></div>
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="notlisted" id="post">
+  <h3 data-t="oph">Running a pageant, casting or model search?</h3>
+  <p data-t="opp">Post it here for free. We check every call before it goes live.</p>
+  <form class="eform w3f opform" action="https://api.web3forms.com/submit" method="POST">
+   <input type="hidden" name="access_key" value="{KEY}"><input type="hidden" name="subject" value="New opportunity submitted"><input type="hidden" name="from_name" value="Model Map LK opportunities">
+   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+   <div class="efields">
+    <label class="ef"><input name="title" required placeholder=" "><span data-t="of1">Pageant or casting name</span></label>
+    <label class="ef"><input name="organiser" required placeholder=" "><span data-t="of2">Organiser</span></label>
+    <div class="erow"><label class="ef"><input name="closes" type="date" required placeholder=" "><span data-t="of3">Applications close</span></label>
+    <label class="ef"><input name="link" type="url" required placeholder=" "><span data-t="of4">Link to the official post</span></label></div>
+    <label class="ef"><input name="contact" required placeholder=" "><span data-t="of5">Your phone or email</span></label>
+    <label class="ef"><textarea name="details" rows="3" placeholder=" "></textarea><span data-t="of6">Who can apply, fees, audition date and place</span></label>
+   </div>
+   <button class="btn pill cta esend" type="submit"><span data-t="of7">Submit for review</span><span class="arr" aria-hidden="true">→</span></button>
+   <p class="fmsg" role="status"></p>
+  </form>
+ </div>
+</div>
+</section>
+</main>
+'''
+write('opportunities/index.html', page('/opportunities/', 'Pageant & Modelling Opportunities in Sri Lanka: Open Calls | Model Map LK',
+      'Open pageant applications, auditions and model castings in Sri Lanka, plus the national pageant organisers to follow. Every call is checked and removed when it closes.', opp))
+
 write('grooming/index.html', page('/grooming/', 'Skin, Hair & Grooming Tips for Models in Sri Lanka | Model Map LK',
       'Simple skin, hair, fitness and style habits for new models in Sri Lanka, for castings and shoots. General tips, not medical advice.', gr))
 
@@ -968,7 +1044,7 @@ for path, (rel, langs) in LOCAL.items():
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/about/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
+urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

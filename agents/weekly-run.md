@@ -27,3 +27,6 @@ The scheduled task runs this once a week. Do at most **3 tasks**, done well.
 ```
 
 7. Commit only the files you changed (including the rebuilt `site/`), with a clear message, and push to `main`. Then stop.
+
+## Opportunities check (every run)
+Search the news and the organisers in `data/organisers.json` for pageant applications, auditions and model searches open in Sri Lanka. Add verified ones to `data/opportunities.json` (rules in RULES.md 6f) and remove expired ones. Log what you checked in notes/agent-log.md.
