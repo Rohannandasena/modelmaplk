@@ -1126,3 +1126,6 @@ img,svg,video{max-width:100%}
 .fclr{font:inherit;font-size:14px;font-weight:700;color:var(--acc);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.ftools{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.ftools::-webkit-scrollbar{display:none}.ftools > *{flex:none}.fres{margin-left:0}}
 .org[hidden],.dgroup[hidden],.featrow[hidden]{display:none!important}
+.dqwrap{position:relative;flex:1;min-width:0;z-index:30}
+.dqwrap .dq{width:100%}
+.dqwrap .sugg{top:calc(100% + 8px)}

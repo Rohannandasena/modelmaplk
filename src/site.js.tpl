@@ -70,7 +70,12 @@ if(dir){
    history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+(type!=="all"?"#"+type:""))}catch(_){}}
  };
  $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;type=b.dataset.k;filter()});
- $("#dq").addEventListener("input",()=>filter());
+ {const dq=$("#dq"),w=document.createElement("div");w.className="dqwrap";dq.parentNode.insertBefore(w,dq);w.appendChild(dq);
+  const D=S.filter(x=>["Agency","Academy","Photographer","City"].includes(x.k));
+  suggest(dq,w,D,D.filter(x=>x.k!=="City").slice(0,5),"dsugg",x=>{if(x.k==="City"){const c=$("#city");if([...c.options].some(o=>o.value===x.l)){c.value=x.l;dq.value=""}else dq.value=x.l;filter();return true}return false});
+  dq.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();filter()}});
+  dq.addEventListener("search",()=>filter());
+  dq.addEventListener("input",()=>{if(!dq.value)filter()});}
  ["#city","#fchk","#fcon","#fsort"].forEach(s=>$(s).addEventListener("change",()=>filter()));
  $("#fclr").addEventListener("click",()=>{type="all";$("#dq").value="";$("#city").value="all";$("#fchk").checked=false;$("#fcon").checked=false;$("#fsort").value="rank";filter()});
  addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(["all","agency","academy","photo"].includes(k)){type=k;filter(false)}});
@@ -113,37 +118,39 @@ if(f){
 
 apply();
 
-/* search suggestions */
-const sq=$("#sq");
-if(sq){
- const form=$("#sform");
- const box=document.createElement("ul");box.className="sugg";box.id="sugg";box.setAttribute("role","listbox");box.hidden=true;form.appendChild(box);
- sq.setAttribute("role","combobox");sq.setAttribute("aria-autocomplete","list");sq.setAttribute("aria-controls","sugg");sq.setAttribute("aria-expanded","false");sq.autocomplete="off";
+/* search suggestions (home search and directory search) */
+function suggest(inp,wrap,src,pop,id,onPick){
+ const box=document.createElement("ul");box.className="sugg";box.id=id;box.setAttribute("role","listbox");box.hidden=true;wrap.appendChild(box);
+ inp.setAttribute("role","combobox");inp.setAttribute("aria-autocomplete","list");inp.setAttribute("aria-controls",id);inp.setAttribute("aria-expanded","false");inp.autocomplete="off";
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const POP=[0,3,S.findIndex(x=>x.k==="Guide"),S.findIndex(x=>x.k==="Titleholder")].filter(i=>i>=0).map(i=>S[i]);
  let list=[],act=-1;
  const hl=(t,q)=>{if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length))};
  const show=()=>{
-  const q=sq.value.trim().toLowerCase();
-  if(!q){list=POP}else{
-   list=S.map(x=>{const l=x.l.toLowerCase(),o=(x.k+" "+(x.x||"")).toLowerCase();const s=l.startsWith(q)?3:l.split(/\s+/).some(w=>w.startsWith(q))?2:l.includes(q)?1:o.includes(q)?.5:0;return[s,x]}).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,7).map(a=>a[1]);
+  const q=inp.value.trim().toLowerCase();
+  if(!q){list=pop}else{
+   list=src.map(x=>{const l=x.l.toLowerCase(),o=(x.k+" "+(x.x||"")).toLowerCase();const s=l.startsWith(q)?3:l.split(/\s+/).some(w=>w.startsWith(q))?2:l.includes(q)?1:o.includes(q)?.5:0;return[s,x]}).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,7).map(a=>a[1]);
   }
   act=-1;
-  box.innerHTML=(q?"":`<li class="sh">${esc(T[L].sugpop)}</li>`)+(list.length?list.map((x,i)=>`<li role="option" id="sg${i}" data-i="${i}"><a href="${esc(x.u)}"><span class="sl">${hl(x.l,q)}</span><span class="sk">${esc(x.k)}${x.x?" · "+esc(x.x):""}</span></a></li>`).join(""):`<li class="sh">${esc(T[L].sugnone)}</li>`);
-  box.hidden=false;sq.setAttribute("aria-expanded","true");
+  box.innerHTML=(q?"":`<li class="sh">${esc(T[L].sugpop)}</li>`)+(list.length?list.map((x,i)=>`<li role="option" id="${id}${i}" data-i="${i}"><a href="${esc(x.u)}"><span class="sl">${hl(x.l,q)}</span><span class="sk">${esc(x.k)}${x.x?" · "+esc(x.x):""}</span></a></li>`).join(""):`<li class="sh">${esc(T[L].sugnone)}</li>`);
+  box.hidden=false;inp.setAttribute("aria-expanded","true");
  };
- const hide=()=>{box.hidden=true;sq.setAttribute("aria-expanded","false");sq.removeAttribute("aria-activedescendant")};
- const mark=()=>{$$("#sugg li[role=option]").forEach((li,i)=>li.classList.toggle("on",i===act));if(act>=0)sq.setAttribute("aria-activedescendant","sg"+act)};
- sq.addEventListener("input",show);sq.addEventListener("focus",show);
- sq.addEventListener("keydown",e=>{
+ const hide=()=>{box.hidden=true;inp.setAttribute("aria-expanded","false");inp.removeAttribute("aria-activedescendant")};
+ const mark=()=>{box.querySelectorAll("li[role=option]").forEach((li,i)=>li.classList.toggle("on",i===act));if(act>=0)inp.setAttribute("aria-activedescendant",id+act)};
+ const pick=x=>{if(onPick&&onPick(x)){hide();return}location.href=x.u};
+ box.addEventListener("click",e=>{const li=e.target.closest("li[role=option]");if(!li)return;e.preventDefault();pick(list[+li.dataset.i])});
+ inp.addEventListener("input",show);inp.addEventListener("focus",show);
+ inp.addEventListener("keydown",e=>{
   if(box.hidden)return;
   if(e.key==="ArrowDown"){e.preventDefault();act=Math.min(act+1,list.length-1);mark()}
   else if(e.key==="ArrowUp"){e.preventDefault();act=Math.max(act-1,-1);mark()}
-  else if(e.key==="Enter"&&act>=0){e.preventDefault();location.href=list[act].u}
+  else if(e.key==="Enter"&&act>=0){e.preventDefault();e.stopImmediatePropagation();pick(list[act])}
+  else if(e.key==="Enter"){hide()}
   else if(e.key==="Escape"){hide()}
  });
- document.addEventListener("pointerdown",e=>{if(!form.contains(e.target))hide()});
+ document.addEventListener("pointerdown",e=>{if(!wrap.contains(e.target))hide()});
 }
+const sq=$("#sq");
+if(sq){const POP=[0,3,S.findIndex(x=>x.k==="Guide"),S.findIndex(x=>x.k==="Titleholder")].filter(i=>i>=0).map(i=>S[i]);suggest(sq,$("#sform"),S,POP,"sugg")}
 
 /* ---------- motion (like Kotiya Trails) ---------- */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
