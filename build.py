@@ -681,16 +681,26 @@ gr = f'''<main>
 OPPS = jl('data/opportunities.json')
 ORGS = jl('data/organisers.json')
 TODAY = datetime.date.today().isoformat()
-OPEN = sorted([o for o in OPPS if o.get('closes', '9999') >= TODAY and o.get('source', '').startswith('https://')], key=lambda o: o.get('closes', '9999'))
+def still_open(o):
+    if o.get('closes'): return o['closes'] >= TODAY
+    if o.get('posted'): return (datetime.date.fromisoformat(o['posted']) + datetime.timedelta(days=45)).isoformat() >= TODAY
+    return False
+OPEN = sorted([o for o in OPPS if still_open(o) and o.get('source', '').startswith('https://')], key=lambda o: o.get('posted', ''), reverse=True)
 
 def opp_card(o):
     d = datetime.date.fromisoformat(o['closes']) if o.get('closes') else None
-    when = f'<span class="oclose">Closes {d.day} {d.strftime("%b %Y")}</span>' if d else ''
+    if d:
+        when = f'<span class="oclose">Closes {d.day} {d.strftime("%b %Y")}</span>'
+    elif o.get('posted'):
+        p = datetime.date.fromisoformat(o['posted']); when = f'<span class="oclose">Posted {p.day} {p.strftime("%b %Y")}</span>'
+    else:
+        when = ''
     return (f'<article class="opp"><div class="otop"><span class="otype">{e(o.get("type", "Opportunity"))}</span>{when}</div>'
             f'<h3>{e(o["title"])}</h3><p class="oby">{e(o.get("by", ""))}</p><p>{e(o.get("details", ""))}</p>'
             + (f'<p class="owho"><b>Who can apply:</b> {e(o["who"])}</p>' if o.get('who') else '')
+            + (f'<p class="owho"><b>Contact:</b> {e(o["contact"])}</p>' if o.get('contact') else '')
             + f'<div class="oacts"><a class="btn pill cta" href="{e(o.get("apply") or o["source"])}" target="_blank" rel="noopener"><span>How to apply</span><span class="arr" aria-hidden="true">↗</span></a>'
-              f'<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></article>')
+              f'<a class="cupd" href="{e(o["source"])}" target="_blank" rel="noopener">Official post</a></div></article>')
 
 def org_row(o):
     lead = f'<span class="olead">{e(o["lead"])}</span>' if o.get('lead') else ''

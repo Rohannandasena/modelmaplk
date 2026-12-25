@@ -73,6 +73,6 @@ Guides are English on the site. If asked to translate, write Sinhala or Tamil ve
 ## 6f. Opportunities (data/opportunities.json)
 - Each open call: {"title", "type" (Pageant / Casting / Model search), "by", "details", "who", "closes" (YYYY-MM-DD), "apply", "source"}.
 - Add a call only when the organiser's official page or a named news report says applications are open, and it gives a closing or audition date. Put that link in "source". Never guess a date.
-- The build hides a call automatically after its "closes" date. Delete calls that closed more than a month ago.
+- If the post gives no closing date, use "posted" (YYYY-MM-DD) instead; the build hides it 45 days after posting. The build hides a call automatically after its "closes" date. Delete calls that closed more than a month ago.
 - Never list calls that ask for revealing photos, guaranteed titles for a fee, or private-home auditions.
 - `data/organisers.json` is the organisers list. Update a director's name only with a source.
