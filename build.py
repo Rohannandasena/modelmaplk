@@ -277,7 +277,8 @@ def org_card(d):
     badges = ''
     if d.get('checked'): badges += '<span class="badge">✓ <span data-t="ok">Checked</span></span>'
     if d.get('featured'): badges += '<span class="badge sp" data-t="sp">Featured</span>'
-    return (f'<a class="org" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}">'
+    has_c = '1' if any((d.get('contact') or {}).get(k) for k in ('phone', 'email', 'website', 'instagram')) else '0'
+    return (f'<a class="org" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}" data-desc="{e(d["description"].lower())}" data-checked="{"1" if d.get("checked") else "0"}" data-contact="{has_c}" data-rank="{d.get("rank") or 999}">'
             + org_logo(d) + f'<b>{e(d["name"])}</b>'
             f'<span><span data-t="{d["type"]}">{TYPE_EN[d["type"]]}</span> · {e(d["city"])}</span>'
             f'<span class="desc">{e(d["description"])}</span>{badges}<span class="more"><span data-t="viewp">View profile</span> →</span></a>')
@@ -543,7 +544,8 @@ write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & 
 # agencies
 cities = sorted({d['city'] for d in LIST})
 city_opts = '<option value="all" data-t="allc">All cities</option>' + ''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in cities)
-chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}" data-t="{k}">{e(T["en"][k])}</button>' for k in ['all', 'agency', 'academy', 'photo'])
+_cnt = lambda k: len(LIST) if k == 'all' else sum(1 for d in LIST if d['type'] == k)
+chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"><span data-t="{k}">{e(T["en"][k])}</span><i class="cc">{_cnt(k)}</i></button>' for k in ['all', 'agency', 'academy', 'photo'])
 def dir_groups():
     out = ''
     for k, t, n in [('agency', 'gh_ag', 'Modelling agencies'), ('academy', 'gh_ac', 'Modelling academies'), ('photo', 'gh_ph', 'Photographers')]:
@@ -569,6 +571,13 @@ ag = f'''<main>
  <div class="tools">
   <input class="dq" id="dq" type="search" aria-label="Search directory" data-ph="dq" placeholder="Search by name or city">
   <select id="city" aria-label="City">{city_opts}</select>
+ </div>
+ <div class="ftools">
+  <label class="tg"><input type="checkbox" id="fchk"><span data-t="fchk">Checked only</span></label>
+  <label class="tg"><input type="checkbox" id="fcon"><span data-t="fcon">Has contact details</span></label>
+  <label class="srt"><span data-t="fsort">Sort</span><select id="fsort"><option value="rank" data-t="srank">Our ranking</option><option value="az" data-t="saz">A to Z</option></select></label>
+  <span class="fres" aria-live="polite"><b id="fn">{len(LIST)}</b> <span data-t="fres">results</span></span>
+  <button type="button" class="fclr" id="fclr" hidden data-t="fclr">Clear filters</button>
  </div>
  {feat_html}
  <div id="dir">{dir_groups()}</div>

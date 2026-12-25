@@ -45,23 +45,36 @@ $$("form.w3f").forEach(f=>{
  if(done)done.querySelector(".eagain").addEventListener("click",()=>{done.hidden=true;f.hidden=false});
 });
 
-/* directory filters */
+/* directory filters: everything updates instantly and is kept in the address */
 const dir=$("#dir");
 if(dir){
  let type="all";
- const h=location.hash.slice(1);if(["agency","academy","photo"].includes(h))type=h;
- const q0=new URLSearchParams(location.search).get("q");if(q0)$("#dq").value=q0;
- const filter=()=>{
-  const q=$("#dq").value.trim().toLowerCase(),c=$("#city").value;let n=0;
-  $$(".org").forEach(o=>{const ok=(type==="all"||o.dataset.type===type)&&(c==="all"||o.dataset.city===c)&&(!q||(o.dataset.name+" "+o.dataset.city.toLowerCase()).includes(q));o.hidden=!ok;if(ok)n++});
-  $$(".featrow").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));$$(".dgroup").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));
-  $("#empty").hidden=n>0;
+ const P=new URLSearchParams(location.search),h=location.hash.slice(1);
+ if(["agency","academy","photo"].includes(h))type=h;
+ if(P.get("q"))$("#dq").value=P.get("q");
+ if(P.get("city")&&[...$("#city").options].some(o=>o.value===P.get("city")))$("#city").value=P.get("city");
+ if(P.get("checked")==="1")$("#fchk").checked=true;
+ if(P.get("contact")==="1")$("#fcon").checked=true;
+ if(P.get("sort")==="az")$("#fsort").value="az";
+ const orgs=$$(".org");
+ const filter=(save=true)=>{
+  const q=$("#dq").value.trim().toLowerCase(),c=$("#city").value,chk=$("#fchk").checked,con=$("#fcon").checked,srt=$("#fsort").value;let n=0;
+  orgs.forEach(o=>{const d=o.dataset;const ok=(type==="all"||d.type===type)&&(c==="all"||d.city===c)&&(!chk||d.checked==="1")&&(!con||d.contact==="1")&&(!q||(d.name+" "+d.city.toLowerCase()+" "+(d.desc||"")).includes(q));o.hidden=!ok;if(ok)n++});
+  $$(".grid").forEach(g=>{const it=[...g.children].filter(x=>x.classList.contains("org"));it.sort((a,b)=>srt==="az"?a.dataset.name.localeCompare(b.dataset.name):(+a.dataset.rank-+b.dataset.rank)).forEach(x=>g.appendChild(x))});
+  $$(".featrow").forEach(f=>f.hidden=!f.querySelector(".org:not([hidden])"));
+  $$(".dgroup").forEach(f=>{f.hidden=!f.querySelector(".org:not([hidden])");const cnt=f.querySelector(".dgcount");if(cnt)cnt.textContent=f.querySelectorAll(".org:not([hidden])").length});
+  $("#empty").hidden=n>0;$("#fn").textContent=n;
   $$("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===type));
+  const active=q||c!=="all"||chk||con||srt!=="rank"||type!=="all";$("#fclr").hidden=!active;
+  if(save){try{const u=new URLSearchParams();if(q)u.set("q",q);if(c!=="all")u.set("city",c);if(chk)u.set("checked","1");if(con)u.set("contact","1");if(srt!=="rank")u.set("sort",srt);
+   history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+(type!=="all"?"#"+type:""))}catch(_){}}
  };
  $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;type=b.dataset.k;filter()});
- $("#dq").addEventListener("input",filter);
- $("#city").addEventListener("change",filter);
- filter();
+ $("#dq").addEventListener("input",()=>filter());
+ ["#city","#fchk","#fcon","#fsort"].forEach(s=>$(s).addEventListener("change",()=>filter()));
+ $("#fclr").addEventListener("click",()=>{type="all";$("#dq").value="";$("#city").value="all";$("#fchk").checked=false;$("#fcon").checked=false;$("#fsort").value="rank";filter()});
+ addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(["all","agency","academy","photo"].includes(k)){type=k;filter(false)}});
+ filter(false);
 }
 
 /* titleholder rail */
