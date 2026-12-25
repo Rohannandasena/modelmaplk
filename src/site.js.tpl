@@ -17,6 +17,14 @@ function apply(){
 }
 $$(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("mm-lang",L)}catch(_){}if(b.dataset.href&&b.dataset.href!==location.pathname){location.href=b.dataset.href+location.search+location.hash;return}apply()}));
 
+/* titleholder tabs */
+$$(".thtabs button").forEach(b=>b.addEventListener("click",()=>{
+ $$(".thtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ $$(".thgroup").forEach(g=>{g.hidden=g.dataset.g!==b.dataset.g;if(!g.hidden)g.querySelectorAll(".crowns > *").forEach(c=>c.classList.add("reveal-on","in"))});
+ try{history.replaceState(null,"","#"+b.dataset.g)}catch(_){}
+}));
+if(location.hash==="#men"){const b=document.querySelector('.thtabs button[data-g="men"]');b&&b.click()}
+
 /* course enquiry forms */
 $$("form.w3f").forEach(f=>{
  const age=f.querySelector('[name=age]'),g=f.querySelector('.guard'),gi=g&&g.querySelector("input"),done=f.parentElement.querySelector(".edone");

@@ -373,6 +373,23 @@ def glist(gs, feature=True):
 def crowns_html():
     return ''.join(crown_card(c, i) for i, c in enumerate(CROWNS))
 
+def is_men(c):
+    t = c['title'].lower()
+    return t.startswith(('mr.', 'mr ', 'mister', 'man ', 'manhunt')) and not t.startswith(('mrs', 'miss'))
+
+def th_groups():
+    out = '<div class="thtabs" role="tablist"><button role="tab" aria-selected="true" data-g="women" data-t="thw">Miss &amp; Mrs</button><button role="tab" aria-selected="false" data-g="men" data-t="thm">Mr &amp; Mister</button></div>'
+    for g, men in (('women', False), ('men', True)):
+        items = [c for c in CROWNS if is_men(c) == men]
+        years = sorted({str(c['year']) for c in items}, reverse=True)
+        out += f'<div class="thgroup" data-g="{g}"' + (' hidden' if men else '') + '>'
+        for y in years:
+            row = [c for c in items if str(c['year']) == y]
+            out += (f'<section class="thyear"><div class="thyh"><h2>{y}</h2><span class="dgcount">{len(row)}</span><span class="dgline"></span></div>'
+                    f'<div class="crowns">{"".join(crown_card(c, CROWNS.index(c)) for c in row)}</div></section>')
+        out += '</div>'
+    return out
+
 def h1(key, text):
     return f'<h1 data-t="{key}" style="font-size:clamp(34px,4.6vw,52px)">{e(text)}</h1>'
 
@@ -585,7 +602,7 @@ th = f'''<main>
 <section class="band phero" style="--bgimg:url(/img/bg/titles.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("th", "Sri Lanka's titleholders")}<p class="soft" data-t="ts">{e(T["en"]["ts"])}</p></div></div>
- <div class="crowns">{crowns_html()}</div>
+ {th_groups()}
 </div>
 </section>
 </main>

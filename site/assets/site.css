@@ -1002,3 +1002,12 @@ img,svg,video{max-width:100%}
 .band:not(.dark) .crown > .s,.band:not(.dark) .crown > .t,.band:not(.dark) .crown .credit{color:var(--soft)}
 .band:not(.dark) .crown:hover > .s{color:var(--acc)}
 .band:not(.dark) .rarrow{background:var(--ink);color:var(--bg)}
+
+/* titleholders: Miss/Mr tabs and year groups */
+.thtabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin:8px 0 10px}
+.thtabs button{font:600 15px/1 var(--txt);padding:12px 22px;border-radius:999px;border:0;background:none;color:var(--soft);cursor:pointer;transition:background-color .3s,color .3s}
+.thtabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.thgroup[hidden]{display:none}
+.thyear{margin-top:clamp(26px,4vw,44px)}
+.thyh{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.thyh h2{font:500 clamp(30px,3.4vw,44px)/1 "Fraunces",Georgia,serif;margin:0}
