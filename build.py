@@ -711,22 +711,22 @@ def opp_card(o):
     return (f'<article class="opc" style="--a:{a};--b:{b2}"><div class="opv"><img src="{e(img)}" alt="" loading="lazy">'
             f'<span class="opico"><svg viewBox="0 0 64 64" aria-hidden="true">{svg}</svg></span>'
             f'<span class="optag">{e(o.get("type", "Opportunity"))}</span><span class="oplive"><i></i>{e(ago(o))}</span></div>'
-            f'<div class="opb"><p class="opby">{e(o.get("by", ""))}</p><h3>{e(o["title"])}</h3><p class="opd">{e(o.get("details", ""))}</p>{rows}'
+            f'<div class="opb"><h3>{e(o["title"])}</h3>{rows}'
             f'<div class="opf"><a class="btn pill cta" href="{e(o.get("apply") or o["source"])}" target="_blank" rel="noopener"><span>How to apply</span><span class="arr" aria-hidden="true">↗</span></a>'
-            f'<a class="opsrc" href="{e(o["source"])}" target="_blank" rel="noopener">Official post</a><span class="opdate">{e(dlabel)}</span></div></div></article>')
+            f'<a class="opsrc" href="{e(o["source"])}" target="_blank" rel="noopener">View post</a></div></div></article>')
 
 def org_row(o):
     bgi = f'<img src="{e(o["image"])}" alt="" loading="lazy">' if o.get('image') else f'<span class="orini">{e(ini(o["name"]))}</span>'
-    cur = f'<span class="orcur">Current: {e(o["current"])}</span>' if o.get('current') else ''
+    cur = ''
     fol = f'<a class="orfol" href="{e(o["follow"])}" target="_blank" rel="noopener">Follow for calls ↗</a>' if o.get('follow') else ''
     return (f'<article class="orc"><div class="orv">{bgi}<span class="ortag">{e(o["for"])}</span>{cur}</div>'
             f'<div class="orbd"><h3>{e(o["name"])}</h3>' + (f'<p class="orlead">{e(o["lead"])}</p>' if o.get('lead') else '')
-            + f'<p class="orab">{e(o["about"])}</p><div class="orf">{fol}<a class="opsrc" href="{e(o["source"])}" target="_blank" rel="noopener">Source</a></div></div></article>')
+            + f'<div class="orf">{fol}</div></div></article>')
 
-CARE = [('Fees in writing', 'Real pageants and castings tell you any entry fee in writing before you pay. Be careful with large fees that "guarantee" a title or work.', '<path d="M7 4h10l3 3v13H7z"/><path d="M10 11h7M10 15h5"/>'),
-        ('Public auditions', 'Auditions happen in public places such as hotels or the BMICH, not in private homes.', '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),
-        ('Under 18?', 'Bring a parent or guardian to every audition and meeting.', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 20c.6-4 3-6 6-6s5.4 2 6 6M14 20c.3-2.6 1.6-4 3-4s2.7 1.4 3 4"/>'),
-        ('No revealing photos', 'Never send revealing photos to get selected. Digitals are simple, clothed and natural.', '<rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M4 4l16 16"/>')]
+CARE = [('Fees in writing', 'Get any fee in writing. No one can guarantee a title.', '<path d="M7 4h10l3 3v13H7z"/><path d="M10 11h7M10 15h5"/>'),
+        ('Public auditions', 'Only in public places, never private homes.', '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'),
+        ('Under 18?', 'Bring a parent or guardian.', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 20c.6-4 3-6 6-6s5.4 2 6 6M14 20c.3-2.6 1.6-4 3-4s2.7 1.4 3 4"/>'),
+        ('No revealing photos', 'Never send them to get selected.', '<rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M4 4l16 16"/>')]
 care_html = ''.join(f'<div class="ocard"><span class="ocic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{s}</svg></span><b>{e(t)}</b><p>{e(p)}</p></div>' for t, p, s in CARE)
 
 open_html = ''.join(opp_card(o) for o in OPEN) if OPEN else (
@@ -748,7 +748,7 @@ opp = f'''<main>
 </section>
 <section class="band" style="padding-top:clamp(24px,3vw,40px)">
 <div class="wrap">
- <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2><p class="soft" data-t="orgs">{e(T["en"]["orgs"])}</p></div></div>
+ <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2></div></div>
  <div class="orgrid">{"".join(org_row(o) for o in ORGS)}</div>
 </div>
 </section>
