@@ -214,7 +214,7 @@ FOOT = f'''<footer class="foot">
   <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
  </div>
  <div class="fcol"><b data-t="explore">Explore</b>
-  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a>
+  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
   <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
@@ -489,9 +489,34 @@ home += f'''<section class="band" id="titles">
 </section>
 </main>
 '''
-ld_home = {"@context": "https://schema.org", "@type": "WebSite", "name": "Model Map LK", "url": SITE + "/",
-           "description": "A free guide and directory for modelling in Sri Lanka.",
-           "potentialAction": {"@type": "SearchAction", "target": SITE + "/agencies/?q={search_term_string}", "query-input": "required name=search_term_string"}}
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Model Map LK", "alternateName": ["ModelMap LK", "modelmap.lk"],
+       "url": SITE + "/", "logo": SITE + "/img/og/home.jpg", "email": "modelmaplk@gmail.com", "telephone": "+94788806575",
+       "description": "Model Map LK is a free, independent guide and directory for modelling in Sri Lanka. It lists modelling agencies, academies and photographers, profiles Sri Lankan pageant titleholders, and publishes beginner guides in English, Sinhala and Tamil.",
+       "areaServed": {"@type": "Country", "name": "Sri Lanka"}, "foundingDate": "2026", "knowsLanguage": ["en", "si", "ta"]}
+ld_home = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "Model Map LK", "url": SITE + "/",
+           "description": "A free guide and directory for modelling in Sri Lanka.", "publisher": {"@id": SITE + "/#org"}, "inLanguage": ["en", "si", "ta"],
+           "potentialAction": {"@type": "SearchAction", "target": SITE + "/agencies/?q={search_term_string}", "query-input": "required name=search_term_string"}}]}
+
+about = f'''<main>
+<section class="band phero" style="--bgimg:url(/img/bg/ambient.jpg)">
+<div class="wrap article" style="max-width:820px">
+ <h1>About Model Map LK</h1>
+ <p class="lede">Model Map LK is a free, independent guide and directory for modelling in Sri Lanka, at modelmap.lk.</p>
+ <h2>What we do</h2>
+ <p>We bring together the places a new model needs, in one site: modelling agencies, academies and photographers across Sri Lanka, profiles of Sri Lankan pageant titleholders, grooming tips, and practical guides on digitals, portfolios, comp cards, castings and avoiding scams. The site is in English, Sinhala and Tamil.</p>
+ <h2>How listings work</h2>
+ <p>Listing a business is free. Each profile is written by Model Map LK from the business's own website or social pages, news coverage and our own experience in the industry, and lists its sources. A <b>Checked</b> badge means we have confirmed the business is real and active. A <b>Featured</b> label, when used, is always marked as paid placement. Details can change, so we always advise models to confirm with the business directly before they sign or pay.</p>
+ <h2>Our guides</h2>
+ <p>Our guides are written for beginners and checked against public sources. They never give body or diet targets, and we never accuse a named business of being a scam.</p>
+ <h2>Contact</h2>
+ <p>Email <a href="mailto:modelmaplk@gmail.com">modelmaplk@gmail.com</a> or WhatsApp <a href="{WA}" target="_blank" rel="noopener">+94 78 880 6575</a>. Businesses can <a href="/agencies/#list">list or update a profile</a> for free.</p>
+</div>
+</section>
+</main>
+'''
+write('about/index.html', page('/about/', 'About Model Map LK: Sri Lanka Modelling Directory & Guide',
+      'Model Map LK is a free, independent guide and directory for modelling in Sri Lanka: agencies, academies, photographers, titleholders and beginner guides.', about,
+      {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About Model Map LK", "about": ORG}))
 write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & Guides',
       'Model Map LK is the home of modelling in Sri Lanka. Find modelling agencies, academies and photographers, see Sri Lankan titleholders, and learn how to become a model.', home, ld_home))
 
@@ -926,7 +951,7 @@ for path, (rel, langs) in LOCAL.items():
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
+urls = [('/', today), ('/about/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
