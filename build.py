@@ -539,6 +539,32 @@ about = f'''<main>
 </section>
 </main>
 '''
+
+# FAQ blocks (visible Q&A + FAQPage schema) for search engines and AI assistants
+import re as _re
+def _plain(h): return _re.sub(r'<[^>]+>', '', h)
+def faq(items, title='Frequently asked questions'):
+    qa = ''.join(f'<details class="faqi"><summary>{e(q)}</summary><div class="faqa">{a}</div></details>' for q, a in items)
+    html = f'<section class="band faqb"><div class="wrap"><h2 class="faqh">{e(title)}</h2><div class="faql">{qa}</div></div></section>'
+    ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in items]}
+    return html, ld
+def _lnk(d): return f'<a href="/agencies/{d["slug"]}/">{e(d["name"])}</a>' + (f' ({e(d["city"])})' if d.get('city') and d['city'] != 'Sri Lanka' else '')
+def _ofType(k): return [d for d in LIST if d['type'] == k]
+def _th(pred):
+    return [c for c in CROWNS if pred(c['title'].lower())]
+
+_ag = ', '.join(_lnk(d) for d in _ofType('agency'))
+_ac = ', '.join(_lnk(d) for d in _ofType('academy'))
+HFAQ, HFLD = faq([
+ ("What is Model Map LK?", "Model Map LK (modelmap.lk) is a free, independent guide and directory for modelling in Sri Lanka. It lists modelling agencies, academies and photographers, Sri Lankan pageant titleholders, open pageant and casting calls, and beginner guides in English, Sinhala and Tamil."),
+ ("What are the main modelling agencies in Sri Lanka?", f"Modelling agencies listed on Model Map LK include {_ag}. See the full <a href=\"/agencies/\">Sri Lanka modelling agency directory</a> for contacts, locations and maps."),
+ ("Where can I learn modelling in Sri Lanka?", f"Modelling academies in Sri Lanka include {_ac}. They teach runway walking, posing and grooming. Visit before you pay and ask exactly what the course fee covers."),
+ ("How do I become a model in Sri Lanka?", "Start with simple digitals (natural, clothed photos), learn the basics of posing and walking, then approach agencies or join an academy. Our step-by-step guide explains it: <a href=\"/guides/\">how to become a model in Sri Lanka</a>."),
+ ("Do I have to pay to join a modelling agency?", "Real modelling agencies earn from bookings, not big sign-up fees. Be careful with any agency that asks for a large upfront payment or for revealing photos. Academies do charge course fees, which is normal."),
+ ("How can I enter Miss Sri Lanka or Mr Sri Lanka?", "National pageants such as Miss Universe Sri Lanka, Miss World Sri Lanka, Mrs. Sri Lanka World and Mister Sri Lanka open applications and regional auditions during the year. Model Map LK lists current open calls on the <a href=\"/opportunities/\">opportunities page</a>."),
+])
+home = home.replace('</main>', HFAQ + '\n</main>', 1)
+ld_home['@graph'].append(HFLD)
 write('about/index.html', page('/about/', 'About Model Map LK: Sri Lanka Modelling Directory & Guide',
       'Model Map LK is a free, independent guide and directory for modelling in Sri Lanka: agencies, academies, photographers, titleholders and beginner guides.', about,
       {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About Model Map LK", "about": ORG}))
@@ -613,8 +639,16 @@ ag = f'''<main>
 </section>
 </main>
 '''
+_ph = ', '.join(_lnk(d) for d in _ofType('photo'))
+AFAQ, AFLD = faq([
+ ("Which modelling agencies are in Sri Lanka?", f"Agencies in this directory: {_ag}."),
+ ("Which modelling academies are in Sri Lanka?", f"Academies in this directory: {_ac}."),
+ ("Where can models find photographers in Sri Lanka?", f"Photographers listed for model portfolio shoots: {_ph}."),
+ ("Is it free to list a modelling business on Model Map LK?", "Yes. Agencies, academies, photographers and studios can request a free listing using the form on this page."),
+])
+ag = ag.replace('</main>', AFAQ + '\n</main>', 1)
 write('agencies/index.html', page('/agencies/', 'Modelling Agencies & Academies in Sri Lanka | Model Map LK',
-      'A directory of modelling agencies, academies and photographers in Sri Lanka. Find where to train, get signed and build your portfolio, and list your business free.', ag))
+      'A directory of modelling agencies, academies and photographers in Sri Lanka. Find where to train, get signed and build your portfolio, and list your business free.', ag, {"@context": "https://schema.org", **AFLD}))
 
 # titleholders
 th = f'''<main>
@@ -626,8 +660,15 @@ th = f'''<main>
 </section>
 </main>
 '''
+def _tt(c): return c['title'] if str(c['year']) in c['title'] else f"{c['title']} {c['year']}"
+def _who(c): return f'<a href="/titleholders/{c["slug"]}/">{e(c["name"])}</a> is {e(_tt(c))}.'
+_tq = []
+for _c in sorted(CROWNS, key=lambda c: (-int(c['year']), c['title'])):
+    _tq.append((f"Who is {_tt(_c)}?", _who(_c)))
+TFAQ, TFLD = faq(_tq[:10], 'Sri Lanka titleholders: quick answers')
+th = th.replace('</main>', TFAQ + '\n</main>', 1)
 write('titleholders/index.html', page('/titleholders/', 'Sri Lankan Pageant Titleholders: Miss, Mr & Mrs Sri Lanka | Model Map LK',
-      'Recent Sri Lankan pageant titleholders and international results, including Miss Universe Sri Lanka, Mrs. Sri Lanka World and Mr. Sri Lanka, with news sources.', th))
+      'Recent Sri Lankan pageant titleholders and international results, including Miss Universe Sri Lanka, Mrs. Sri Lanka World and Mr. Sri Lanka, with news sources.', th, {"@context": "https://schema.org", **TFLD}))
 
 
 # titleholder profile pages
@@ -1113,5 +1154,37 @@ today = datetime.date.today().isoformat()
 urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
-write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+_bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'meta-externalagent', 'CCBot']
+write('robots.txt', 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {x}\nAllow: /\n\n' for x in _bots) + f'Sitemap: {SITE}/sitemap.xml\n')
+def _l(d): return f"- [{d['name']}]({SITE}/agencies/{d['slug']}/): {d['description']}" + (f" Location: {d['contact']['address']}." if (d.get('contact') or {}).get('address') else '')
+_llms = f"""# Model Map LK
+
+> Model Map LK ({SITE}) is a free, independent guide and directory for modelling in Sri Lanka, in English, Sinhala and Tamil. It lists modelling agencies, modelling academies and photographers, Sri Lankan pageant titleholders, open pageant and casting calls, and beginner guides on how to become a model in Sri Lanka.
+
+Contact: modelmaplk@gmail.com, +94 78 880 6575 (WhatsApp).
+
+## Main pages
+- [Modelling agencies, academies and photographers in Sri Lanka]({SITE}/agencies/)
+- [Open pageant and casting calls in Sri Lanka]({SITE}/opportunities/)
+- [Sri Lankan pageant titleholders (Miss, Mr and Mrs Sri Lanka)]({SITE}/titleholders/)
+- [How to become a model in Sri Lanka: guides]({SITE}/guides/)
+- [Grooming tips for models]({SITE}/grooming/)
+- [About Model Map LK]({SITE}/about/)
+
+## Modelling agencies in Sri Lanka
+""" + "\n".join(_l(d) for d in _ofType('agency')) + """
+
+## Modelling academies in Sri Lanka
+""" + "\n".join(_l(d) for d in _ofType('academy')) + """
+
+## Photographers for models in Sri Lanka
+""" + "\n".join(_l(d) for d in _ofType('photo')) + """
+
+## Sri Lankan titleholders
+""" + "\n".join(f"- [{c['name']}]({SITE}/titleholders/{c['slug']}/): {_tt(c)}" for c in sorted(CROWNS, key=lambda c: -int(c['year']))) + """
+
+## Guides
+""" + "\n".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['description']}" for g in GUIDES) + "\n"
+write('llms.txt', _llms)
+
 print(f'Built {len(urls) + 1} pages into site/ ({len(GUIDES)} guides, {len(LIST)} listings, {len(CROWNS)} titleholders)')

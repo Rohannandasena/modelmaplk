@@ -1168,3 +1168,16 @@ a.org .badge{margin-bottom:10px}
 a.org .pin{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);margin:0 0 12px}
 a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px}
 @media(max-width:720px){a.org:not(.spot) .more{grid-column:2;justify-self:start;margin-top:8px}a.org .pin{grid-column:2}}
+
+/* FAQ */
+.faqb{padding-top:clamp(30px,4vw,56px)}
+.faqh{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
+.faql{display:grid;gap:10px;max-width:880px}
+.faqi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px;transition:border-color .25s}
+.faqi[open]{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.faqi summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:16px}
+.faqi summary::-webkit-details-marker{display:none}
+.faqi summary::after{content:"+";font:400 24px/1 "Fraunces",Georgia,serif;color:var(--acc);transition:transform .25s;flex:none}
+.faqi[open] summary::after{transform:rotate(45deg)}
+.faqa{padding:0 0 18px;color:var(--soft);line-height:1.65;max-width:72ch}
+.faqa a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
