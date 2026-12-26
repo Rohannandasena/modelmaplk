@@ -141,19 +141,25 @@ def head(path, title, desc, ld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0E0C0B">
 <link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Model Map LK">
+<meta property="og:locale" content="en_LK">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image(path)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_image(path)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,11 +247,35 @@ FOOT = f'''<footer class="foot">
 '''
 
 def page(path, title, desc, body, ld=None):
+    if len(title) > 62 and title.endswith(' | Model Map LK'):
+        title = title[:-len(' | Model Map LK')]
     return head(path, title, desc, ld) + header(path) + body + FOOT
 
 PAGES = {}
+_DIM = {}
+def _dims(src):
+    if src not in _DIM:
+        f = os.path.join(ROOT, 'src', src.lstrip('/'))
+        try:
+            if src.endswith('.svg'): raise ValueError
+            from PIL import Image
+            with Image.open(f) as im: _DIM[src] = im.size
+        except Exception:
+            _DIM[src] = None
+    return _DIM[src]
+def _imgdims(html):
+    def f(m):
+        tag = m.group(0)
+        if ' width=' in tag: return tag
+        s = re.search(r'src="(/img/[^"]+)"', tag)
+        d = _dims(s.group(1)) if s else None
+        return tag[:-1].rstrip('/').rstrip() + f' width="{d[0]}" height="{d[1]}">' if d else tag
+    html = re.sub(r'<img\b[^>]*>', f, html)
+    return html
 def write(rel, content):
-    if rel.endswith('.html'): PAGES[rel] = content
+    if rel.endswith('.html'):
+        content = _imgdims(content)
+        PAGES[rel] = content
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(content)
@@ -569,7 +599,7 @@ write('about/index.html', page('/about/', 'About Model Map LK: Sri Lanka Modelli
       'Model Map LK is a free, independent guide and directory for modelling in Sri Lanka: agencies, academies, photographers, titleholders and beginner guides.', about,
       {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About Model Map LK", "about": ORG}))
 write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & Guides',
-      'Model Map LK is the home of modelling in Sri Lanka. Find modelling agencies, academies and photographers, see Sri Lankan titleholders, and learn how to become a model.', home, ld_home))
+      'The guide to modelling in Sri Lanka: modelling agencies, academies and photographers, pageant winners, open casting calls and how to become a model.', home, ld_home))
 
 # agencies
 cities = sorted({d['city'] for d in LIST})
@@ -647,8 +677,8 @@ AFAQ, AFLD = faq([
  ("Is it free to list a modelling business on Model Map LK?", "Yes. Agencies, academies, photographers and studios can request a free listing using the form on this page."),
 ])
 ag = ag.replace('</main>', AFAQ + '\n</main>', 1)
-write('agencies/index.html', page('/agencies/', 'Modelling Agencies & Academies in Sri Lanka | Model Map LK',
-      'A directory of modelling agencies, academies and photographers in Sri Lanka. Find where to train, get signed and build your portfolio, and list your business free.', ag, {"@context": "https://schema.org", **AFLD}))
+write('agencies/index.html', page('/agencies/', 'Modelling Agencies in Sri Lanka & Academies | Model Map LK',
+      'Modelling agencies, academies and photographers in Sri Lanka with contacts, locations and maps. Find where to train, get signed and build your portfolio.', ag, {"@context": "https://schema.org", **AFLD}))
 
 # titleholders
 th = f'''<main>
@@ -667,8 +697,8 @@ for _c in sorted(CROWNS, key=lambda c: (-int(c['year']), c['title'])):
     _tq.append((f"Who is {_tt(_c)}?", _who(_c)))
 TFAQ, TFLD = faq(_tq[:10], 'Sri Lanka titleholders: quick answers')
 th = th.replace('</main>', TFAQ + '\n</main>', 1)
-write('titleholders/index.html', page('/titleholders/', 'Sri Lankan Pageant Titleholders: Miss, Mr & Mrs Sri Lanka | Model Map LK',
-      'Recent Sri Lankan pageant titleholders and international results, including Miss Universe Sri Lanka, Mrs. Sri Lanka World and Mr. Sri Lanka, with news sources.', th, {"@context": "https://schema.org", **TFLD}))
+write('titleholders/index.html', page('/titleholders/', 'Miss & Mr Sri Lanka Winners List 2026 | Model Map LK',
+      'Sri Lanka pageant winners list: Miss Universe Sri Lanka, Miss World Sri Lanka, Mr. Sri Lanka, Mrs. Sri Lanka World and Mister International, 2024 to 2026.', th, {"@context": "https://schema.org", **TFLD}))
 
 
 # titleholder profile pages
@@ -840,8 +870,8 @@ opp = f'''<main>
 </section>
 </main>
 '''
-write('opportunities/index.html', page('/opportunities/', 'Pageant & Modelling Opportunities in Sri Lanka: Open Calls | Model Map LK',
-      'Open pageant applications, auditions and model castings in Sri Lanka, plus the national pageant organisers to follow. Every call is checked and removed when it closes.', opp))
+write('opportunities/index.html', page('/opportunities/', 'Open Pageant & Model Casting Calls in Sri Lanka | Model Map LK',
+      'Open pageant applications, auditions and model castings in Sri Lanka, plus the national pageant organisers to follow. Checked and removed when they close.', opp))
 
 write('grooming/index.html', page('/grooming/', 'Skin, Hair & Grooming Tips for Models in Sri Lanka | Model Map LK',
       'Simple skin, hair, fitness and style habits for new models in Sri Lanka, for castings and shoots. General tips, not medical advice.', gr))
@@ -1089,7 +1119,7 @@ write('assets/site.js', rd('src/site.js.tpl').replace('__T__', json.dumps(T, ens
 # ---------- Sinhala / Tamil pages (real URLs Google can index) ----------
 LOCAL = {  # English path -> (file, {lang: (title, description key)})
  '/': ('index.html', {'si': ('Model Map LK: ශ්‍රී ලංකාවේ නිරූපණ ආයතන, ඇකඩමි සහ මාර්ගෝපදේශ', 'sub'),
-                      'ta': ('Model Map LK: இலங்கையில் மாடலிங் நிறுவனங்கள், அகாடமிகள் மற்றும் வழிகாட்டிகள்', 'sub')}),
+                      'ta': ('Model Map LK: இலங்கை மாடலிங் நிறுவனங்கள் & வழிகாட்டிகள்', 'sub')}),
  '/agencies/': ('agencies/index.html', {'si': ('ශ්‍රී ලංකාවේ නිරූපණ ආයතන සහ ඇකඩමි | Model Map LK', 'ds'),
                                         'ta': ('இலங்கையில் மாடலிங் நிறுவனங்கள் மற்றும் அகாடமிகள் | Model Map LK', 'ds')}),
  '/titleholders/': ('titleholders/index.html', {'si': ('ශ්‍රී ලංකාවේ රූ රැජිනියන් සහ කිරුළ දිනූවන් | Model Map LK', 'ts'),
@@ -1132,6 +1162,10 @@ def localize(html, path, l, title, dkey):
     html = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(desc), html, count=1)
     html = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(title), html, count=1)
     html = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(desc), html, count=1)
+    html = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(desc), html, count=1)
+    html = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(title), html, count=1)
+    html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m.group(1) + e(title), html, count=1)
+    html = html.replace('<meta property="og:locale" content="en_LK">', f'<meta property="og:locale" content="{l}_LK">\n<meta property="og:locale:alternate" content="en_LK">', 1)
     html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}{lurl(path, l)}">', html, count=1)
     html = html.replace(f'content="{SITE}{path}">', f'content="{SITE}{lurl(path, l)}">', 1)  # og:url
     def rep_href(m):
@@ -1145,6 +1179,7 @@ def localize(html, path, l, title, dkey):
 for path, (rel, langs) in LOCAL.items():
     base = PAGES[rel].replace('<link rel="canonical"', alternates(path) + '<link rel="canonical"', 1)
     base = langlinks(base, path)
+    base = base.replace('<meta property="og:locale" content="en_LK">', '<meta property="og:locale" content="en_LK">\n<meta property="og:locale:alternate" content="si_LK">\n<meta property="og:locale:alternate" content="ta_LK">', 1)
     write(rel, base)
     for l, (title, dkey) in langs.items():
         write(f'{l}/{rel}', localize(base, path, l, title, dkey))
