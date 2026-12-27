@@ -968,8 +968,6 @@ def contact_card(d):
         rows += f'<a class="crow" href="https://www.google.com/maps/search/?api=1&query={quote(d["name"] + ", " + c["address"] + ", Sri Lanka")}" target="_blank" rel="noopener">{ic("address")}<span><small>Address</small>{e(c["address"])}</span></a>'
     if c.get('hours'):
         rows += f'<div class="crow">{ic("hours")}<span><small>Hours</small>{e(c["hours"])}</span></div>'
-    if not rows:
-        rows = f'<p class="cnone">We\'re adding {e(d["name"])}\'s contact details. Message us and we\'ll help you reach them.</p>'
     ask = quote(f'Hi Model Map LK, I would like to contact {d["name"]}.')
     upd = quote(f'Hi Model Map LK, I would like to update the listing for {d["name"]}.')
     return (f'<aside class="ccard"><p class="eyebrow"><span data-t="cth">Contact</span></p>{rows}'
@@ -1016,8 +1014,7 @@ def enquiry_card(d):
 def map_block(d):
     c = d.get('contact') or {}
     if not c.get('address'):
-        return (f'<h2 data-t="locx">Location</h2><div class="mapnone"><span aria-hidden="true">{ic("address")}</span>'
-                f'<p>{e(d["name"])} doesn\'t list a public address. Contact them directly to arrange a visit, or message us and we\'ll help.</p></div>')
+        return ''
     place = c['address'] + ', Sri Lanka'
     q = quote(place)
     return (f'<h2 data-t="locx">Location</h2><div class="mapc"><iframe title="Map showing {e(d["name"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
