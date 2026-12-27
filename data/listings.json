@@ -237,7 +237,7 @@
   }
  },
  {
-  "name": "Szaid Images by Rozanne Diasz",
+  "name": "Zsaid Images by Rozanne Diasz",
   "type": "academy",
   "city": "Colombo 5",
   "description": "Modelling academy led by former model Rozanne Diasz, teaching catwalk, confidence and personality.",
@@ -251,7 +251,7 @@
   "logo": "/img/logos/szaid-images.png",
   "logo_bg": "#ffffff",
   "about": [
-   "Szaid Images is the modelling academy of Rozanne Diasz, a Sri Lankan runway model often called a queen of the ramp, who has walked shows at home and abroad.",
+   "Zsaid Images is the modelling academy of Rozanne Diasz, a Sri Lankan runway model often called a queen of the ramp, who has walked shows at home and abroad.",
    "She began training with just two models more than 16 years ago. Her teaching goes beyond the catwalk to building confidence and personality, and she focuses on what the local fashion industry actually needs.",
    "Students learn the whole production, not just the walk. In her yearly student show, groups create their own concepts, music, choreography and styling."
   ],
@@ -263,7 +263,8 @@
   ],
   "contact": {
    "address": "VVHM+26F, Colombo 00500"
-  }
+  },
+  "slug": "szaid-images-by-rozanne-diasz"
  },
  {
   "name": "BK Model Academy",

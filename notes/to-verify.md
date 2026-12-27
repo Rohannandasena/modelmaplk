@@ -22,7 +22,7 @@ Rohan: write the answer under an item and tick it; agents will apply it.
 
 - [ ] the agency sri lanka: The Morning (15 Nov 2026) says it represents three young Sri Lankans (aged 12-15) nominated for Face of Asia Junior 2026. Left off the listing page because it involves minors (RULES 1.5). Is the Facebook page facebook.com/theagencysrilanka (named in 2016 news) still live? Any Instagram?
 - [ ] Adam and Eve: Sunday Observer (9 Apr 2023) says a model trained at "an institute called Adam and Eve". Same business? Any official page?
-- [ ] Szaid Images: correct spelling (Szaid or Zsaid)? Life.lk (May 2023) says Rozanne Diasz then taught at IAB Academy. Current location and social page?
+- [x] Zsaid Images: spelling is "Zsaid" (Rohan, Google Maps screenshot, 2026-12-27; fixed, page address kept). Still open: Life.lk (May 2023) says Rozanne Diasz then taught at IAB Academy. Current location and social page?
 - [ ] BK Model Agency: the "India, Spain, the UK and the USA" collections line still needs checking against the Daily FT 2014 piece.
 - [ ] Shane Wijesooriya: "Sri Lanka's first Top 6 at Mister International" rests on Wikipedia only (kept on his page, removed from the winners list).
 - [ ] Megha Sooriyaarachchi: People's Choice for Asia & Oceania (Ada Derana) not yet confirmed. Dilshan Perera: year of his Mister Photogenic win.
