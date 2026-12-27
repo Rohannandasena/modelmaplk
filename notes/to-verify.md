@@ -10,7 +10,7 @@ Rohan: write the answer under an item and tick it; agents will apply it.
 - [ ] the agency sri lanka: only a 2015 interview as source. Still active? Current website/Instagram? (2026-12-27: active in 2026. The Morning, 15 Nov 2026, shows it still represents talent (works with Kosh Hewage's team): https://www.themorning.lk/articles/ZWeWI9b8hT9i76debHLn; Life.lk, Jun 2025, called Hewage its CEO. No official website/Instagram found.)
 
 - [ ] Catwalk Model Academy (Facebook "Catwalk - Modeling Training Sri Lanka", https://www.facebook.com/catwalkmodel.lk/, website catwalkmodel.lk), Colombo 7. Runway, TV and fashion courses, grooming, portfolio shoots. Posts seen up to 2 Nov 2026, but only via a third-party mirror (http://www.findglocal.com/LK/Colombo/504599969736937/Catwalk). Rohan: open the Facebook page; if real and active, agents will add it.
-- [ ] Stylo Rami Model Academy (Jaffna, added 2026-12-27 from Daily Mirror): find its official Instagram/Facebook before marking Checked.
+- [x] Stylo Rami Model Academy: removed by Rohan 2026-12-27. Do not add it back.
 - [ ] Catwa (catwa.lk, Noimos (Pvt) Ltd, Colombo): online model booking platform with a free online academy and a paid "CatwaGold" membership. Not an agency/academy/photographer, so not listed. Do you want it listed?
 - [ ] Colombo Models Academy: last news Sunday Observer, 28 Apr 2024. No newer activity found.
 
@@ -38,5 +38,4 @@ Rohan: write the answer under an item and tick it; agents will apply it.
 
 ## For Rohan to mark Checked (after contacting them)
 - [ ] The Walk Academy
-- [ ] Stylo Rami Model Academy (Jaffna, added 2026-12-27)
 - [x] Pioneer International Campus (removed by Rohan 2026-12-24)

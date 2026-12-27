@@ -2,6 +2,10 @@
 
 Newest entries at the top.
 
+## 2026-12-27 (Rohan's instructions in chat)
+- Removed Stylo Rami Model Academy from the directory (Rohan). Added GOYA Model Management at No. 6 with logo (Rohan).
+- Weekly run changed to opportunities only (agents/weekly-run.md and notes/mentor.md, at Rohan's request).
+
 ## 2026-12-27 (second update, asked by Rohan)
 - Later, with Rohan's OK: changed build.py so listing pages never mention missing details. No "We're adding contact details" line, and no Location section when there's no address. Removed the "still adding details" line from Adam and Eve Modelling Agency. Rohan: don't mention details we haven't added; let readers ask us.
 - Did: Rohan shared Search Console data and asked for winners lists and fuller listings. (1) Added the data and takeaways to notes/keyword-plan.md. (2) New winners-list pages, one per title, news-sourced rows only (Wikipedia-only years left out and named as gaps): Miss Sri Lanka (Miss Universe Sri Lanka), Mr Sri Lanka (Mister International, Mister Global, Mr World Sri Lanka and other men's titles), Miss World Sri Lanka. (3) Listings: Model with Ruki (fuller about text from mwr.lk, website, Instagram, Facebook); BK Model Agency and Academy (Sunday Times Oct 2026 line and link); the agency sri lanka (Kosh Hewage, CEO per Life.lk 2025); Stylo Rami Model Academy (training details). Also added Rohan's photo for Thasmila Peiris (credit Day News).

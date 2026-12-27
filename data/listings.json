@@ -475,29 +475,5 @@
   "contact": {
    "instagram": "https://www.instagram.com/dazza__photography/"
   }
- },
- {
-  "name": "Stylo Rami Model Academy",
-  "type": "academy",
-  "city": "Jaffna",
-  "description": "Jaffna modelling academy offering model training; announced the Sri Lankan Upcoming Model 2026 auditions in June 2026.",
-  "url": "",
-  "source": "https://www.dailymirror.lk/news-features/The-Jaffna-model-the-world-noticed/131-343836",
-  "color": "#1d2238",
-  "checked": false,
-  "featured": false,
-  "added": "2026-12-27",
-  "about": [
-   "Stylo Rami Model Academy is a modelling academy in Jaffna founded by model Haran Raminshan. It opened on 7 March 2026 with a first group of 20 students, the Daily Mirror reported.",
-   "Training covers runway, grooming and photoshoots, and the academy helps students enter national and international competitions. It also runs workshops outside Jaffna. Founder Haran Raminshan reached the Top 10 at Mister Glam International 2025 in Manila.",
-   "In June 2026 it announced auditions for Sri Lankan Upcoming Model 2026, a talent and pageant platform, with a Jaffna audition on 28 June."
-  ],
-  "news": [
-   {
-    "title": "The Jaffna model the world noticed, Daily Mirror",
-    "url": "https://www.dailymirror.lk/news-features/The-Jaffna-model-the-world-noticed/131-343836"
-   }
-  ],
-  "contact": {}
  }
 ]
