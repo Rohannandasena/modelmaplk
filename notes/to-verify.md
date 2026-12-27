@@ -20,8 +20,10 @@ Rohan: write the answer under an item and tick it; agents will apply it.
 - [ ] Piyumal Sithum Pattuwearachchi, Manhunt International 2025 First Runner-Up (Ada Derana, 10 Jun 2025). Add as a titleholder?
 - [ ] Model with Ruki address "VW67+2MM, Old Kottawa Rd, Nugegoda" isn't on its official site (https://www.mwr.lk/academy). Did you add it? If not, it needs a source.
 
-- [ ] the agency sri lanka: The Morning (15 Nov 2026) says it represents three young Sri Lankans (aged 12-15) nominated for Face of Asia Junior 2026. Left off the listing page because it involves minors (RULES 1.5). Is the Facebook page facebook.com/theagencysrilanka (named in 2016 news) still live? Any Instagram?
+- [x] the agency sri lanka: The Morning (15 Nov 2026) says it represents three young Sri Lankans (aged 12-15) nominated for Face of Asia Junior 2026. Rohan (2026-12-27): leave it off. Do not add it.
+- [ ] the agency sri lanka: Is the Facebook page facebook.com/theagencysrilanka (named in 2016 news) still live? Any Instagram?
 - [ ] Adam and Eve: Sunday Observer (9 Apr 2023) says a model trained at "an institute called Adam and Eve". Same business? Any official page?
+  - Rohan (2026-12-27): Adam and Eve is run by Sameera, a model. Still needed: Sameera's full name, and whether the 2023 "institute" is the same Adam and Eve, before anything is added to the pages.
 - [x] Zsaid Images: spelling is "Zsaid" (Rohan, Google Maps screenshot, 2026-12-27; fixed, page address kept). Still open: Life.lk (May 2023) says Rozanne Diasz then taught at IAB Academy. Current location and social page?
 - [ ] BK Model Agency: the "India, Spain, the UK and the USA" collections line still needs checking against the Daily FT 2014 piece.
 - [ ] Shane Wijesooriya: "Sri Lanka's first Top 6 at Mister International" rests on Wikipedia only (kept on his page, removed from the winners list).
