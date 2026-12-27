@@ -4,7 +4,7 @@ Things agents found but couldn't confirm, and things only Rohan can confirm (by 
 Rohan: write the answer under an item and tick it; agents will apply it.
 
 ## Listings to check
-- [ ] GOYA Model Management: news from 2021 (https://www.dailymirror.lk/print/the_weekend_online/GOYA-Model-Management/426-210950). Still active? (2026-12-27: no activity found in the last 12 months; Facebook page https://www.facebook.com/goyamodelmanagement/ couldn't be opened by agents.)
+- [x] GOYA Model Management: added 2026-12-27 by Rohan at No. 6 with logo, Instagram https://www.instagram.com/goyamodels/. Earlier note: news from 2021 (https://www.dailymirror.lk/print/the_weekend_online/GOYA-Model-Management/426-210950). Still active? (2026-12-27: no activity found in the last 12 months; Facebook page https://www.facebook.com/goyamodelmanagement/ couldn't be opened by agents.)
 - [ ] Runway Model Academy: news from 2018 (https://www.ft.lk/Fashion/Runway-Model-Academy-to-provide-education-to-the-fashion-industry/10404-660798). Still running? (2026-12-27: newest item found is from 2019.)
 - [ ] AYA Talents: Facebook page only. Active? City? (2026-12-27: nothing found in searches. Drop unless you have a link.)
 - [ ] the agency sri lanka: only a 2015 interview as source. Still active? Current website/Instagram? (2026-12-27: active in 2026. The Morning, 15 Nov 2026, shows it still represents talent (works with Kosh Hewage's team): https://www.themorning.lk/articles/ZWeWI9b8hT9i76debHLn; Life.lk, Jun 2025, called Hewage its CEO. No official website/Instagram found.)

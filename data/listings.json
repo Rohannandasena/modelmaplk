@@ -10,7 +10,7 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 6,
+  "rank": 7,
   "logo": "/img/logos/the-walk-agency.png",
   "logo_bg": "#000000",
   "about": [
@@ -69,6 +69,27 @@
     "url": "https://www.themodelatelier.com/contact"
    }
   ]
+ },
+ {
+  "name": "GOYA Model Management",
+  "type": "agency",
+  "city": "Sri Lanka",
+  "description": "Model management agency.",
+  "url": "https://www.instagram.com/goyamodels/",
+  "source": "https://www.instagram.com/goyamodels/",
+  "color": "#14302b",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-27",
+  "rank": 6,
+  "logo": "/img/logos/goya-model-management.png",
+  "logo_bg": "#123133",
+  "about": [
+   "GOYA Model Management is a Sri Lankan model management agency, listed on Model Map LK from our own experience in the industry."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/goyamodels/"
+  }
  },
  {
   "name": "the agency sri lanka",
@@ -154,7 +175,7 @@
   "checked": true,
   "featured": false,
   "added": "2026-12-24",
-  "rank": 7,
+  "rank": 8,
   "logo": "/img/logos/model-with-ruki.png",
   "logo_bg": "#000000",
   "about": [
