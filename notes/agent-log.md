@@ -2,6 +2,14 @@
 
 Newest entries at the top.
 
+## 2026-12-27 (second update, asked by Rohan)
+- Did: Rohan shared Search Console data and asked for winners lists and fuller listings. (1) Added the data and takeaways to notes/keyword-plan.md. (2) New winners-list pages, one per title, news-sourced rows only (Wikipedia-only years left out and named as gaps): Miss Sri Lanka (Miss Universe Sri Lanka), Mr Sri Lanka (Mister International, Mister Global, Mr World Sri Lanka and other men's titles), Miss World Sri Lanka. (3) Listings: Model with Ruki (fuller about text from mwr.lk, website, Instagram, Facebook); BK Model Agency and Academy (Sunday Times Oct 2026 line and link); the agency sri lanka (Kosh Hewage, CEO per Life.lk 2025); Stylo Rami Model Academy (training details). Also added Rohan's photo for Thasmila Peiris (credit Day News).
+- Fixes found by the checker: removed personal details from two titleholder pages (Prathibha Liyanaarachchi's family detail, Shane Wijesooriya's hometown).
+- Pages/data changed: content/guides/miss-sri-lanka-winners-list.md, mr-sri-lanka-winners-list.md, miss-world-sri-lanka-winners-list.md (new); data/listings.json; data/titleholders.json; notes/keyword-plan.md, to-verify.md, briefs; site/ rebuilt.
+- New listings: none.
+- Questions for Rohan: see the new items in notes/to-verify.md (the agency sri lanka's Face of Asia Junior news involves minors, so it was left off; Adam and Eve, Szaid Images and BK details; Shane's "first Top 6").
+- Next: add Mrs Sri Lanka World and Mister International year lists if news allows; fill in missing years when news reports turn up.
+
 ## 2026-12-27
 - Did: (1) New guide: How to become a male model in Sri Lanka. (2) Miss World Sri Lanka 2026 check: no Sri Lankan news report of Shwetha Liyanaduwa's crowning found, so her page now says only what the one source (Conan Daily) says. Added Thasmila Peiris, Mrs Universe Sri Lanka 2026, seventh runner-up at Mrs Universe 2026 in Colombo (Sunday Times). (3) Directory: added Stylo Rami Model Academy (Jaffna, Daily Mirror, June 2026). Added official site and social links for Panthera Management Agency (pantherama.com) and Model with Ruki (mwr.lk/academy). GOYA, Runway Model Academy and AYA Talents: no activity in the last 12 months.
 - Opportunities check: searched news and the organisers list. No new open call met the rules (Greenville Fashion Week is US-based and charges a fee; mrsearth.lk gives no closing date and has placeholder text; Queen of the World Sri Lanka article is from 2024). The two existing calls (Southern Province audition, Zoe & Co) couldn't be rechecked on Facebook; nothing says they closed. The build hides them after 45 days.

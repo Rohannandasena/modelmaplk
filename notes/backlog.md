@@ -33,3 +33,5 @@ Agents: work top to bottom. Tick `[x]` when done. Add new ideas at the bottom.
 - [ ] Usage rights explained: why where your photos are used changes the pay
 - [ ] Pageants for men in Sri Lanka: Mister Sri Lanka, Mister International, Manhunt and how they select delegates (sourced)
 - [ ] Modelling in Jaffna and the North: where to train and find castings (sourced)
+- [x] Winners lists per title: Miss Sri Lanka, Mr Sri Lanka, Miss World Sri Lanka (2026-12-27)
+- [ ] Winners lists: Mrs Sri Lanka World, and fill the missing years in the three lists when news sources are found
