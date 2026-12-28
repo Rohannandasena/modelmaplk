@@ -19,6 +19,25 @@ SITE = 'https://modelmap.lk'
 KEY = '475ef4e5-21b8-43ec-869b-23df940b0650'   # Web3Forms public access key (safe to publish)
 e = html.escape
 
+
+def _tables(html):
+    """Wrap tables in a card and label each cell with its column, so phones can stack rows."""
+    import re as _r
+    def one(m):
+        t = m.group(0)
+        heads = [_r.sub(r'<[^>]+>', '', h).strip() for h in _r.findall(r'<th[^>]*>(.*?)</th>', t, _r.S)]
+        def row(rm):
+            i = [0]
+            def cell(cm):
+                lab = heads[i[0]] if i[0] < len(heads) else ''
+                i[0] += 1
+                return '<td data-l="' + lab.replace('"', '&quot;') + '"' + cm.group(1) + '>'
+            return _r.sub(r'<td([^>]*)>', cell, rm.group(0))
+        t = _r.sub(r'<tr>.*?</tr>', row, t, flags=_r.S)
+        cls = ' class="tw"' if any(h.lower() == 'winner' for h in heads) else ''
+        return '<div class="tbl"><table' + cls + '>' + t[len('<table>'):] + '</div>'
+    return _r.sub(r'<table>.*?</table>', one, html, flags=_r.S)
+
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 def jl(p): return json.loads(rd(p))
 
@@ -53,7 +72,7 @@ def load_guides():
                 meta[k.strip()] = v.strip()
         meta['slug'] = f[:-3]
         meta['md'] = m.group(2)
-        meta['html'] = markdown.markdown(m.group(2), extensions=['tables', 'sane_lists'])
+        meta['html'] = _tables(markdown.markdown(m.group(2), extensions=['tables', 'sane_lists']))
         if meta.get('draft', '').lower() == 'true':
             continue
         out.append(meta)
