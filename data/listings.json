@@ -15,7 +15,7 @@
   "logo_bg": "#000000",
   "about": [
    "The Walk Agency is a Sri Lankan modelling agency and booking platform based in Pepiliyane. Clients can book models, beauty artists, photographers and influencers in one place.",
-   "Talent can register online and build a public profile. The agency says it represents more than 200 models and has completed more than 500 bookings. It also runs The Walk Academy for new models."
+   "Talent can register online and build a public profile. The agency says it represents more than 200 models and has completed more than 500 bookings. It also runs The Walk Model Academy for new models."
   ],
   "contact": {
    "website": "https://www.walkagency.lk/",
@@ -347,10 +347,10 @@
   }
  },
  {
-  "name": "The Walk Academy",
+  "name": "The Walk Model Academy",
   "type": "academy",
   "city": "Pepiliyana",
-  "description": "Modelling courses run by The Walk Agency.",
+  "description": "Modelling courses by The Walk Agency in Pepiliyana, with a path from training to bookings.",
   "url": "https://www.walkagency.lk/",
   "source": "https://www.walkagency.lk/",
   "color": "#a8782f",
@@ -361,7 +361,7 @@
   "logo": "/img/logos/the-walk-agency.png",
   "logo_bg": "#000000",
   "about": [
-   "The Walk Academy is the training arm of The Walk Agency in Pepiliyane. It runs professional modelling courses taught by people who work in the industry.",
+   "The Walk Model Academy (often called The Walk Academy) is the training arm of The Walk Agency in Pepiliyana. It runs professional modelling courses taught by people who work in the industry.",
    "Graduates can launch a profile on The Walk's booking platform, which gives a clear path from training to paid work. Ask the academy for current course dates, length and fees."
   ],
   "contact": {
@@ -378,7 +378,8 @@
     "title": "The Walk Agency website",
     "url": "https://www.walkagency.lk/"
    }
-  ]
+  ],
+  "slug": "the-walk-academy"
  },
  {
   "name": "Abhisha Tennekoon Photography",

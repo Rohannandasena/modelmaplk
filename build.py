@@ -131,7 +131,8 @@ def breadcrumbs(path, title):
 def head(path, title, desc, ld=None):
     bc = breadcrumbs(path, title)
     if bc:
-        ld = {"@context": "https://schema.org", "@graph": ([{k: v for k, v in ld.items() if k != "@context"}] if ld else []) + [bc]}
+        _items = (ld.get('@graph') if ld and '@graph' in ld else ([{k: v for k, v in ld.items() if k != "@context"}] if ld else []))
+        ld = {"@context": "https://schema.org", "@graph": list(_items) + [bc]}
     url = SITE + path
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     return f'''<!doctype html>
@@ -709,12 +710,32 @@ def crown_art(c, i, cls='pfart'):
     return (f'<div class="{cls}" style="background:linear-gradient(150deg,{a},{b})"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M8 34 L18 8 L40 26 L62 8 L72 34 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>'
             f'<span class="ini">{e(ini(c["name"]))}</span></div>')
 
+WINLIST = [('miss universe', 'miss-sri-lanka-winners-list', 'Miss Universe Sri Lanka winners list'), ('miss world', 'miss-world-sri-lanka-winners-list', 'Miss World Sri Lanka winners list'), ('mr', 'mr-sri-lanka-winners-list', 'Mr Sri Lanka winners list'), ('mister', 'mr-sri-lanka-winners-list', 'Mr Sri Lanka winners list')]
+def _winlist(c):
+    t = c['title'].lower()
+    for k, slug, name in WINLIST:
+        if t.startswith(k) and os.path.exists(os.path.join(ROOT, 'content', 'guides', slug + '.md')):
+            return slug, name
+    return None
+IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>'
 for i, c in enumerate(CROWNS):
     srcs = [c['source']] + c.get('more_sources', [])
     from urllib.parse import urlparse
     src_html = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(urlparse(u).netloc.replace("www.", ""))} ↗</a></li>' for u in srcs)
     cred = f'<p class="cred">Photo: {e(c["credit"])}</p>' if c.get('credit') else ''
-    others = [o for o in CROWNS if o is not c][:4]
+    men = is_men(c)
+    others = ([o for o in CROWNS if o is not c and is_men(o) == men] + [o for o in CROWNS if o is not c and is_men(o) != men])[:4]
+    paras = c.get('about') or ''
+    paras = paras if isinstance(paras, list) else [paras]
+    about_html = ''.join(f'<p class="pfabout">{e(p)}</p>' for p in paras if p)
+    aka = f'<p class="pfaka">Also written as {", ".join(e(a) for a in c["alt_names"][:2])}</p>' if c.get('alt_names') else ''
+    igb = f'<a class="pfig" href="{e(c["instagram"])}" target="_blank" rel="noopener">{IG}<span>Instagram</span></a>' if c.get('instagram') else ''
+    facts = c.get('facts') or [['Title', _tt(c)], ['Highlight', c.get('note', '')]]
+    facts_html = ''.join(f'<div class="pff"><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in facts if v)
+    wl = _winlist(c)
+    wl_html = (f'<a class="pfwl" href="/guides/{wl[0]}/"><span class="pfwlk">The full list</span><b>{e(wl[1])}</b><span class="pfwlm">Every winner by year, with a news source <i>→</i></span></a>') if wl else ''
+    fq = c.get('faq') or [[f'Who is {c["name"]}?', f'{c["name"]} is {_tt(c)}. {c.get("note", "")}'.strip()]]
+    FQH, FQLD = faq([(q, e(a)) for q, a in fq], f'About {c["name"]}')
     body = f'''<main>
 <section class="band dark pf">
 <div class="wrap pfgrid">
@@ -723,12 +744,16 @@ for i, c in enumerate(CROWNS):
   <a class="crumb" href="/titleholders/" data-t="allth">← All titleholders</a>
   <p class="pftitle">{e(c["title"])} · {e(str(c["year"]))}</p>
   <h1>{e(c["name"])}</h1>
+  {aka}
   <p class="pflede">{e(c.get("note", ""))}</p>
-  <p class="pfabout">{e(c.get("about", ""))}</p>
+  <div class="pffacts">{facts_html}</div>
+  {about_html}
+  <div class="pfrow">{igb}{wl_html}</div>
   <div class="pfsrc"><b data-t="srcl">News sources</b><ul>{src_html}</ul></div>
  </div>
 </div>
 </section>
+{FQH}
 <section class="band dark">
 <div class="wrap">
  <div class="head"><div><h2 data-t="moreth">More titleholders</h2></div></div>
@@ -737,11 +762,17 @@ for i, c in enumerate(CROWNS):
 </section>
 </main>
 '''
-    desc = (c.get('about') or c.get('note', ''))[:155]
-    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "name": f'{c["name"]}, {c["title"]} {c["year"]}',
-          "mainEntity": {"@type": "Person", "name": c['name'], "award": f'{c["title"]} {c["year"]}', "nationality": "Sri Lankan"},
-          "url": f"{SITE}/titleholders/{c['slug']}/"}
-    write(f'titleholders/{c["slug"]}/index.html', page(f'/titleholders/{c["slug"]}/', f'{c["name"]}, {c["title"]} {c["year"]} | Model Map LK', desc, body, ld))
+    d0 = (f'{c["name"]} is {_tt(c)}. ' + (c.get('note') or '')).rstrip('. ') + '.'
+    desc = d0 if len(d0) <= 158 else d0[:155].rsplit(' ', 1)[0] + '…'
+    person = {"@type": "Person", "@id": f"{SITE}/titleholders/{c['slug']}/#person", "name": c['name'], "award": _tt(c), "nationality": {"@type": "Country", "name": "Sri Lanka"},
+              "description": d0}
+    if c.get('alt_names'): person['alternateName'] = c['alt_names']
+    if c.get('photo'): person['image'] = SITE + c['photo']
+    if c.get('instagram'): person['sameAs'] = [c['instagram']]
+    if men: person['gender'] = 'Male'
+    else: person['gender'] = 'Female'
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "name": f'{c["name"]} – {_tt(c)}', "url": f"{SITE}/titleholders/{c['slug']}/", "mainEntity": person}, FQLD]}
+    write(f'titleholders/{c["slug"]}/index.html', page(f'/titleholders/{c["slug"]}/', f'{c["name"]} – {_tt(c)} | Model Map LK', desc, body, ld))
 
 # grooming
 GICON = {

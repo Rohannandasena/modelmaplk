@@ -1225,3 +1225,22 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
 .grkit ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .grkit li{font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 @media(max-width:820px){.gsec,.gsec:nth-of-type(even){grid-template-columns:1fr}.gsec:nth-of-type(even) .gsm{order:0}.gsm{min-height:300px}.grkit{grid-template-columns:1fr}}
+
+/* titleholder profile: richer layout */
+.pfaka{margin:-4px 0 14px;font-size:13.5px;color:var(--soft);letter-spacing:.02em}
+.pffacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0 24px}
+.pff{padding:14px 16px;border-radius:16px;background:rgb(255 255 255 / .04);border:1px solid var(--line)}
+.pff span{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.pff b{font-weight:600;font-size:15px;line-height:1.35}
+.pftext .pfabout{margin:0 0 14px;line-height:1.7;max-width:62ch}
+.pfrow{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin:22px 0}
+.pfig{display:inline-flex;align-items:center;gap:10px;padding:0 22px;min-height:56px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14px;transition:border-color .25s,background-color .25s}
+.pfig svg{width:20px;height:20px}
+.pfig:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.pfwl{flex:1 1 280px;display:flex;flex-direction:column;gap:3px;padding:14px 20px;border-radius:20px;background:radial-gradient(300px 120px at 100% 0%,color-mix(in srgb,var(--gold) 24%,transparent),transparent 70%),rgb(255 255 255 / .04);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));transition:transform .25s}
+.pfwl:hover{transform:translateY(-2px)}
+.pfwlk{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pfwl b{font:500 19px/1.25 "Fraunces",Georgia,serif}
+.pfwlm{font-size:13px;color:var(--soft)}
+.pfwlm i{font-style:normal;color:var(--acc)}
+.pftext a.pfwl,.pftext a.pfwl *,.pftext a.pfig{text-decoration:none}
