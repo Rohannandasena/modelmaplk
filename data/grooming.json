@@ -7,38 +7,69 @@
     "id": "skin",
     "title": "Skin",
     "image": "/img/grooming/men-skin.jpg",
-    "focus": "50% 30%",
+    "focus": "50% 45%",
     "lead": "The camera picks up shine, shaving rash and dry patches before anything else. A three-step routine is enough.",
     "routine": {
-     "Morning": ["Cleanse with a gentle, non-foaming face wash", "Moisturise with a light, oil-free gel", "Finish with a matte sunscreen, SPF 30 or higher"],
-     "Night": ["Cleanse again to remove sweat and sunscreen", "Use a niacinamide serum if you get oil or dark marks", "Moisturise"]
+     "Morning": [
+      "Cleanse with a gentle, non-foaming face wash",
+      "Moisturise with a light, oil-free gel",
+      "Finish with a matte sunscreen, SPF 30 or higher"
+     ],
+     "Night": [
+      "Cleanse again to remove sweat and sunscreen",
+      "Use a niacinamide serum if you get oil or dark marks",
+      "Moisturise"
+     ]
     },
-    "tips": ["Shave the night before a shoot, with a sharp blade and with the grain", "Carry blotting papers for shine on set", "Use a plain lip balm so lips don't look dry on camera"],
+    "tips": [
+     "Shave the night before a shoot, with a sharp blade and with the grain",
+     "Carry blotting papers for shine on set",
+     "Use a plain lip balm so lips don't look dry on camera"
+    ],
     "products": []
    },
    {
     "id": "hair",
     "title": "Hair & beard",
     "image": "/img/grooming/men-hair.jpg",
-    "focus": "50% 30%",
+    "focus": "50% 35%",
     "lead": "Agencies book the look in your digitals, so keep your cut and beard consistent and neat.",
     "routine": {
-     "Weekly": ["Wash two or three times a week with a mild shampoo", "Condition the lengths, even on short hair", "Trim the beard line and neckline"],
-     "Every month": ["Get a trim every three to four weeks", "Tidy brows lightly; never over-thin them"]
+     "Weekly": [
+      "Wash two or three times a week with a mild shampoo",
+      "Condition the lengths, even on short hair",
+      "Trim the beard line and neckline"
+     ],
+     "Every month": [
+      "Get a trim every three to four weeks",
+      "Tidy brows lightly; never over-thin them"
+     ]
     },
-    "tips": ["Style with a matte clay or paste; wet-look gel shines on camera", "Use a few drops of beard oil so the beard looks soft, not dry", "Ask your agency before a big cut, colour or beard change"],
+    "tips": [
+     "Style with a matte clay or paste; wet-look gel shines on camera",
+     "Use a few drops of beard oil so the beard looks soft, not dry",
+     "Ask your agency before a big cut, colour or beard change"
+    ],
     "products": []
    },
    {
     "id": "body",
     "title": "Body & fitness",
     "image": "/img/grooming/men-body.jpg",
-    "focus": "50% 25%",
+    "focus": "50% 30%",
     "lead": "Brands want a healthy, athletic build and strong posture more than big muscles.",
     "routine": {
-     "Each week": ["Strength training three times a week", "Walking, running or swimming on other days", "Ten minutes of posture and mobility work daily"]
+     "Each week": [
+      "Strength training three times a week",
+      "Walking, running or swimming on other days",
+      "Ten minutes of posture and mobility work daily"
+     ]
     },
-    "tips": ["Stand tall with shoulders relaxed: it changes every photo", "Eat regular, balanced meals and drink plenty of water", "Sleep well the night before castings and shoots"],
+    "tips": [
+     "Stand tall with shoulders relaxed: it changes every photo",
+     "Eat regular, balanced meals and drink plenty of water",
+     "Sleep well the night before castings and shoots"
+    ],
     "products": []
    },
    {
@@ -48,25 +79,50 @@
     "focus": "50% 30%",
     "lead": "At a casting, the clothes should disappear so the team can see you.",
     "routine": {
-     "Your casting outfit": ["A fitted plain black or white T-shirt", "Dark, straight-leg jeans", "Clean plain sneakers or simple black shoes"]
+     "Your casting outfit": [
+      "A fitted plain black or white T-shirt",
+      "Dark, straight-leg jeans",
+      "Clean plain sneakers or simple black shoes"
+     ]
     },
-    "tips": ["No logos, prints or loose fits", "Iron everything and check for lint", "Learn which colours suit your skin tone"],
+    "tips": [
+     "No logos, prints or loose fits",
+     "Iron everything and check for lint",
+     "Learn which colours suit your skin tone"
+    ],
     "products": []
    },
    {
     "id": "details",
     "title": "Hands & details",
     "image": "/img/grooming/men-details.jpg",
-    "focus": "50% 45%",
+    "focus": "50% 55%",
     "lead": "Close-ups and product shoots show hands, nails and teeth.",
     "routine": {
-     "Every week": ["Keep nails short, filed and clean", "Moisturise hands, especially knuckles", "Keep teeth clean and breath fresh"]
+     "Every week": [
+      "Keep nails short, filed and clean",
+      "Moisturise hands, especially knuckles",
+      "Keep teeth clean and breath fresh"
+     ]
     },
-    "tips": ["Use unscented deodorant on shoot days, so you don't mark the clothes", "Bring a lint roller and a small comb to every job"],
+    "tips": [
+     "Use unscented deodorant on shoot days, so you don't mark the clothes",
+     "Bring a lint roller and a small comb to every job"
+    ],
     "products": []
    }
   ],
-  "kit": ["Plain black and white T-shirts", "Dark jeans and plain shoes", "Matte moisturiser and sunscreen", "Blotting papers", "Lip balm", "Comb and matte hair clay", "Unscented deodorant", "Lint roller", "Water and a snack"]
+  "kit": [
+   "Plain black and white T-shirts",
+   "Dark jeans and plain shoes",
+   "Matte moisturiser and sunscreen",
+   "Blotting papers",
+   "Lip balm",
+   "Comb and matte hair clay",
+   "Unscented deodorant",
+   "Lint roller",
+   "Water and a snack"
+  ]
  },
  "women": {
   "label": "Women",
@@ -79,10 +135,22 @@
     "focus": "50% 30%",
     "lead": "Castings often ask for a bare face, so your skin needs to look good on its own.",
     "routine": {
-     "Morning": ["Cleanse with a gentle face wash", "Apply a light moisturiser", "Finish with sunscreen, SPF 30 or higher"],
-     "Night": ["Remove all makeup first with micellar water or a cleansing oil", "Cleanse again", "Moisturise; add a hydrating serum if skin is dry"]
+     "Morning": [
+      "Cleanse with a gentle face wash",
+      "Apply a light moisturiser",
+      "Finish with sunscreen, SPF 30 or higher"
+     ],
+     "Night": [
+      "Remove all makeup first with micellar water or a cleansing oil",
+      "Cleanse again",
+      "Moisturise; add a hydrating serum if skin is dry"
+     ]
     },
-    "tips": ["Patch-test new products on a small area first", "Don't try new products in the week before a shoot", "Drink water and sleep well before castings"],
+    "tips": [
+     "Patch-test new products on a small area first",
+     "Don't try new products in the week before a shoot",
+     "Drink water and sleep well before castings"
+    ],
     "products": []
    },
    {
@@ -92,22 +160,40 @@
     "focus": "50% 40%",
     "lead": "Bring your hair natural and clean to castings: stylists need to see what they will work with.",
     "routine": {
-     "Weekly": ["Wash with a mild shampoo and always condition", "Oil the ends if you wear your hair long", "Use a heat protectant before any heat styling"],
-     "Every two months": ["Trim the ends to keep them healthy"]
+     "Weekly": [
+      "Wash with a mild shampoo and always condition",
+      "Oil the ends if you wear your hair long",
+      "Use a heat protectant before any heat styling"
+     ],
+     "Every two months": [
+      "Trim the ends to keep them healthy"
+     ]
     },
-    "tips": ["Avoid very hot water; it dries hair out", "Carry soft hair ties and clips that don't leave dents", "Ask your agency before a big cut or colour change"],
+    "tips": [
+     "Avoid very hot water; it dries hair out",
+     "Carry soft hair ties and clips that don't leave dents",
+     "Ask your agency before a big cut or colour change"
+    ],
     "products": []
    },
    {
     "id": "makeup",
     "title": "Makeup",
     "image": "/img/grooming/women-makeup.jpg",
-    "focus": "50% 40%",
+    "focus": "50% 30%",
     "lead": "For castings and digitals, less is more. On shoots there is usually a makeup artist.",
     "routine": {
-     "Casting look": ["A skin tint or light foundation, only where needed", "Concealer for spots and under-eyes", "Brushed-up brows, a coat of mascara and a neutral lip"]
+     "Casting look": [
+      "A skin tint or light foundation, only where needed",
+      "Concealer for spots and under-eyes",
+      "Brushed-up brows, a coat of mascara and a neutral lip"
+     ]
     },
-    "tips": ["Arrive at shoots with a clean, moisturised face unless told otherwise", "Keep a small kit for touch-ups between looks", "Clean your brushes every week"],
+    "tips": [
+     "Arrive at shoots with a clean, moisturised face unless told otherwise",
+     "Keep a small kit for touch-ups between looks",
+     "Clean your brushes every week"
+    ],
     "products": []
    },
    {
@@ -117,24 +203,50 @@
     "focus": "50% 25%",
     "lead": "Brands look for a healthy, toned body and confident posture, not a number on the scale.",
     "routine": {
-     "Each week": ["Strength or pilates two or three times a week", "Walking, dancing or swimming on other days", "Practise your walk in heels for ten minutes a day"]
+     "Each week": [
+      "Strength or pilates two or three times a week",
+      "Walking, dancing or swimming on other days",
+      "Practise your walk in heels for ten minutes a day"
+     ]
     },
-    "tips": ["Eat regular, balanced meals; avoid crash diets", "Stand tall with shoulders back: it shows in every photo", "Keep nails clean and hands moisturised"],
+    "tips": [
+     "Eat regular, balanced meals; avoid crash diets",
+     "Stand tall with shoulders back: it shows in every photo",
+     "Keep nails clean and hands moisturised"
+    ],
     "products": []
    },
    {
     "id": "style",
     "title": "Casting style",
     "image": "/img/grooming/women-style.jpg",
-    "focus": "50% 35%",
+    "focus": "50% 25%",
     "lead": "Wear simple, fitted clothes so the team can see your shape and how you move.",
     "routine": {
-     "Your casting outfit": ["A fitted black top or bodysuit", "Straight or skinny jeans", "Simple heels, with flats in your bag"]
+     "Your casting outfit": [
+      "A fitted black top or bodysuit",
+      "Straight or skinny jeans",
+      "Simple heels, with flats in your bag"
+     ]
     },
-    "tips": ["No patterns, logos or heavy jewellery", "Iron everything and check for lint", "Learn which colours suit your skin tone"],
+    "tips": [
+     "No patterns, logos or heavy jewellery",
+     "Iron everything and check for lint",
+     "Learn which colours suit your skin tone"
+    ],
     "products": []
    }
   ],
-  "kit": ["Fitted black top and jeans", "Heels and flats", "Nude seamless underwear", "Makeup remover wipes", "Small touch-up kit", "Hair ties and clips", "Moisturiser and lip balm", "Lint roller", "Water and a snack"]
+  "kit": [
+   "Fitted black top and jeans",
+   "Heels and flats",
+   "Nude seamless underwear",
+   "Makeup remover wipes",
+   "Small touch-up kit",
+   "Hair ties and clips",
+   "Moisturiser and lip balm",
+   "Lint roller",
+   "Water and a snack"
+  ]
  }
 }
