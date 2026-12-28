@@ -1174,9 +1174,18 @@ def listing_page(d):
     if c.get('website'): ld['sameAs'] = [u for u in [c.get('website'), c.get('instagram'), c.get('facebook')] if u]
     if c.get('address'): ld['address'] = {"@type": "PostalAddress", "streetAddress": c['address'], "addressCountry": "LK"}
     if c.get('phone') and d['type'] != 'academy': ld['telephone'] = c['phone']
-    title = f'{d["name"]}: {TYPE_EN[d["type"]]} in {d["city"]} | Model Map LK'
-    desc = (d.get('about') or [d['description']])[0]
-    desc = desc if len(desc) <= 160 else desc[:157].rsplit(' ', 1)[0] + '...'
+    where = f' in {d["city"]}' if d['city'] != 'Sri Lanka' else ''
+    has_map = bool(c.get('address'))
+    if d['type'] == 'agency':
+        title = f'{d["name"]} – Contact' + (', Location' if has_map else '') + ' & How to Join | Model Map LK'
+        lead = f'{d["name"]}{where}: ' + ('address, map and contact details' if has_map else 'contact details') + ', and what to know before you approach them as a new model.'
+    elif d['type'] == 'academy':
+        title = f'{d["name"]} – Courses, Contact' + (' & Location' if has_map else '') + ' | Model Map LK'
+        lead = f'{d["name"]}{where}: what the courses cover, ' + ('where to find them, ' if has_map else '') + 'and how to send an enquiry.'
+    else:
+        title = f'{d["name"]} – Portfolio Shoots & Contact | Model Map LK'
+        lead = f'{d["name"]}{where}: see their work, the kind of shoots they do, and how to book a portfolio shoot as a model.'
+    desc = lead if len(lead) <= 158 else lead[:155].rsplit(' ', 1)[0] + '…'
     write(f'agencies/{d["slug"]}/index.html', page(f'/agencies/{d["slug"]}/', title, desc, body, ld))
 
 for d in LIST:
