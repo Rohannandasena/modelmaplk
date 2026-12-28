@@ -288,6 +288,12 @@ def tile_svg(a, b, i):
      '<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"><rect x="70" y="140" width="160" height="110" rx="10"/><circle cx="150" cy="195" r="36"/><circle cx="150" cy="195" r="20"/><rect x="110" y="124" width="44" height="16" rx="3"/></g><circle cx="150" cy="195" r="36" fill="#fff" fill-opacity=".07"/>']
     return f'<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tg{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="tl{i}" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="400" fill="url(#tg{i})"/><rect width="300" height="400" fill="url(#tl{i})"/>{shapes[i]}</svg>'
 
+def tile_bg(k, a, b, i):
+    p = f'/img/tiles/{k}.jpg'
+    if os.path.exists(os.path.join(ROOT, 'src', p.lstrip('/'))):
+        return f'<img class="tbg" src="{p}" alt="" loading="lazy" decoding="async"><span class="tshade" aria-hidden="true"></span>'
+    return tile_svg(a, b, i)
+
 def crown_card(c, i):
     if c.get('photo'):
         cred = f'<span class="cred">Photo: {e(c["credit"])}</span>' if c.get('credit') else ''
@@ -455,7 +461,7 @@ def tile_preview(k):
     return f'<span class="tprev"><span class="tlogos">{logos}</span><span class="tnames">{e(names)}{more}</span></span>'
 
 cnt = lambda k: sum(1 for d in LIST if d['type'] == k)
-tiles = ''.join(f'<a class="tile{" has-prev" if any(d["type"] == k for d in LIST) else ""}" id="tile-{k}" href="/agencies/#{k}" style="background:linear-gradient(160deg,{a},{b})">{tile_svg(a, b, i)}<span class="ttag" data-t="dir">Directory</span><span class="tarr" aria-hidden="true">↗</span>{tile_preview(k)}<b data-t="{t}">{e(T["en"][t])}</b><small>{cnt(k)} <span data-t="{"tc1" if cnt(k) == 1 else "tc"}">{"listing" if cnt(k) == 1 else "listings"}</span></small></a>'
+tiles = ''.join(f'<a class="tile{" has-prev" if any(d["type"] == k for d in LIST) else ""}" id="tile-{k}" href="/agencies/#{k}" style="background:linear-gradient(160deg,{a},{b});--ta:{a};--tb:{b}">{tile_bg(k, a, b, i)}<span class="ttag" data-t="dir">Directory</span><span class="tarr" aria-hidden="true">↗</span>{tile_preview(k)}<b data-t="{t}">{e(T["en"][t])}</b><small>{cnt(k)} <span data-t="{"tc1" if cnt(k) == 1 else "tc"}">{"listing" if cnt(k) == 1 else "listings"}</span></small></a>'
                 for i, (k, t, a, b) in enumerate(TILE_INFO))
 c0 = CROWNS[0] if CROWNS else None
 l0 = LIST[0] if LIST else None

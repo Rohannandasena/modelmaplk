@@ -1332,3 +1332,9 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
  .ocard b{font-size:17px}
  .ocard p{font-size:13px}
 }
+
+/* directory tiles: photo backgrounds tinted with each tile's colour */
+.tile .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);filter:saturate(.9)}
+.tile:hover .tbg{transform:scale(1.06)}
+.tile .tshade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ta) 35%,transparent) 0%,color-mix(in srgb,var(--ta) 62%,transparent) 45%,color-mix(in srgb,var(--tb) 92%,#000) 100%)}
+@media (prefers-reduced-motion:reduce){.tile .tbg{transition:none}}
