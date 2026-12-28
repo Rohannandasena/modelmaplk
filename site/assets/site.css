@@ -1244,3 +1244,91 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
 .pfwlm{font-size:13px;color:var(--soft)}
 .pfwlm i{font-style:normal;color:var(--acc)}
 .pftext a.pfwl,.pftext a.pfwl *,.pftext a.pfig{text-decoration:none}
+
+/* date fields: keep the label floated so it never overlaps the date placeholder */
+.ef input[type=date] + span{top:7px;font-size:11px;letter-spacing:.06em;color:var(--acc);font-weight:600}
+
+/* ================= MOBILE POLISH (phones only; desktop unchanged) ================= */
+@media (max-width:720px){
+ html{-webkit-tap-highlight-color:transparent}
+ a.btn:active,button:active,a.org:active,.gcard:active,.opc:active,.orc:active{transform:scale(.985)}
+
+ /* hero: one clean eyebrow line */
+ .cmeta span:nth-child(2){display:none}
+
+ /* directory cards: compact, logo left, badges + button on one row */
+ a.org:not(.spot){display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;height:auto;gap:6px 8px;position:relative;padding:16px 16px 16px 96px;min-height:96px;text-align:left}
+ a.org:not(.spot) .logoc{position:absolute;left:16px;top:16px;width:64px;height:64px;margin:0}
+ a.org:not(.spot) > b{flex:1 1 100%;font-size:16px;line-height:1.25}
+ a.org:not(.spot) > span:not(.badge):not(.pin):not(.more):not(.desc){flex:1 1 100%;font-size:13px;color:var(--soft)}
+ a.org:not(.spot) .desc{flex:1 1 100%;margin:2px 0 6px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ a.org:not(.spot) .badge,a.org:not(.spot) .pin{margin:0;font-size:11.5px;padding:4px 9px}
+ a.org:not(.spot) .more{grid-column:auto;margin:0 0 0 auto;padding:7px 14px;font-size:12.5px}
+ .grid:has(> a.org){gap:10px}
+
+ /* spotlight card */
+ a.org.spot{grid-template-columns:1fr;justify-items:start;gap:14px;padding:22px 20px}
+ a.org.spot .logoc.xl{width:92px;height:92px}
+ a.org.spot .spb b{font-size:26px}
+ a.org.spot .spf{flex-wrap:wrap;gap:10px;width:100%}
+ a.org.spot .spf .more{margin-left:auto}
+
+ /* "not listed" box: hide the floating logo orbit on phones */
+ .notlisted .orbit{display:none}
+ .notlisted{padding:32px 20px;margin-top:32px}
+
+ /* footer: tidy two-column grid */
+ .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+ .fgrid .fbrand{grid-column:1 / -1}
+ .fgrid .fcol:last-child{grid-column:1 / -1}
+ .fgrid .fcol:last-child{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ .fgrid .fcol:last-child b{grid-column:1 / -1}
+ .fbase .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+ /* grooming: sticky Men / Women switch, swipeable section chips, lighter routine boxes */
+ .grtabs{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:4;box-shadow:0 10px 30px -12px rgb(0 0 0 / .6)}
+ .grtabs button{padding:11px 26px}
+ .grintro{font-size:18px;margin:16px 0 14px}
+ nav.grjump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;background:none;padding:0 0 4px;margin:0 -16px 20px;padding-inline:16px;border-radius:0;box-shadow:none;backdrop-filter:none}
+ nav.grjump::-webkit-scrollbar{display:none}
+ nav.grjump a{flex:none;padding:9px 15px;opacity:1}
+ nav.grjump a::after{display:none}
+ .gsec{border-radius:24px;margin-bottom:16px}
+ .gsm{min-height:0;aspect-ratio:4/3.4}
+ .gsb{padding:22px 20px 24px}
+ .gsb h3{font-size:30px}
+ .glead{font-size:15.5px;margin-bottom:18px}
+ .grts{gap:10px;margin-bottom:18px}
+ .grt{background:rgb(255 255 255 / .035);border-color:transparent;padding:14px 16px}
+ .grkit{padding:22px 20px;gap:14px}
+
+ /* opportunities: organisers as compact rows */
+ .orgrid{gap:10px}
+ .orc{display:grid;grid-template-columns:92px 1fr;align-items:center;border-radius:20px}
+ .orc .orv{height:100%;min-height:104px}
+ .orc .orv::after{display:none}
+ .orc .ortag{display:none}
+ .orini{font-size:28px}
+ .orc .orbd{padding:14px 16px}
+ .orc .orbd h3{font-size:19px;margin:0 0 4px}
+ .orc .orlead{font-size:13px;margin:0 0 8px}
+ .orc .orfol{padding:7px 12px;font-size:12px}
+
+ /* titleholder profiles */
+ .pffacts{grid-template-columns:1fr 1fr;gap:8px}
+ .pff{padding:12px 14px}
+ .pff b{font-size:14px}
+ .pfrow{flex-direction:column}
+ .pfrow .pfwl{flex:none}
+ .pfig{justify-content:center}
+}
+@media (max-width:720px){
+ a.org.spot > *{grid-column:auto}
+ a.org.spot{height:auto;min-height:0}
+ div.notlisted.hasorbit,.wrap.notlisted.hasorbit{padding-top:32px}
+ .erow{grid-template-columns:1fr}
+ .ocgrid{grid-template-columns:1fr 1fr;gap:10px}
+ .ocard{padding:16px}
+ .ocard b{font-size:17px}
+ .ocard p{font-size:13px}
+}
