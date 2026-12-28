@@ -171,4 +171,12 @@ if(!reduce){
   setTimeout(()=>items.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add("in")}),2500);
  }
 }
+
+/* grooming tabs */
+$$(".grtabs button").forEach(b=>b.addEventListener("click",()=>{
+ $$(".grtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ $$(".grpanel").forEach(p=>{p.hidden=p.dataset.g!==b.dataset.g;if(!p.hidden)p.querySelectorAll(".reveal").forEach(c=>c.classList.add("in"))});
+ try{history.replaceState(null,"","#"+b.dataset.g)}catch(_){}
+}));
+(()=>{const h=location.hash.slice(1);const g=h.startsWith("women")?"women":h.startsWith("men")?"men":null;if(g){const b=document.querySelector('.grtabs button[data-g="'+g+'"]');if(b){b.click();if(h.includes("-")){const t=document.getElementById(h);t&&setTimeout(()=>t.scrollIntoView(),50)}}}})();
 }

@@ -750,20 +750,44 @@ GICON = {
  'Body & fitness': '<path d="M3 12h2M19 12h2M5 9v6M19 9v6M7 7v10M17 7v10M7 12h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
  'Style': '<path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .8-2 2v.5L3.5 16a1.5 1.5 0 0 0 .9 2.7h15.2a1.5 1.5 0 0 0 .9-2.7L12 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
 }
-GCOL = ['#7E1029', '#3a2a12', '#12281d', '#1c1c2e']
+GCOL = {'skin': '#7E1029', 'hair': '#3a2a12', 'body': '#12281d', 'style': '#1c1c2e', 'makeup': '#4a1a3a', 'details': '#2a2320'}
+GICON.update({'Hair & beard': GICON['Hair'], 'Casting style': GICON['Style'], 'Makeup': '<path d="M9 3h6l-1 6h-4z M8 9h8v12H8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>', 'Hands & details': '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 15l-.8-2a1.5 1.5 0 0 1 2.7-1.3L8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'})
 chk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-groom = ''.join(f'<div class="gcard" style="--gc:{GCOL[i % 4]}"><div class="gtop{" gimg" if g.get("image") else ""}">' + (f'<img src="{e(g["image"])}" alt="" loading="lazy" style="object-position:{e(g.get("focus", "50% 30%"))}">' if g.get('image') else '') + f'<span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(g["section"], GICON["Skin"])}</svg></span><h2>{e(g["section"])}</h2></div>'
-                f'<ul>{"".join(f"<li><span class=gck>{chk}</span><span>{e(x)}</span></li>" for x in g["tips"])}</ul></div>' for i, g in enumerate(GROOM))
-gr = f'''<main>
+def _hasimg(p): return bool(p) and os.path.exists(os.path.join(ROOT, 'src', p.lstrip('/')))
+def gproduct(p):
+    rel = 'sponsored nofollow noopener' if p.get('affiliate') else 'nofollow noopener'
+    img = f'<img src="{e(p["image"])}" alt="{e(p["name"])}" loading="lazy">' if p.get('image') else ''
+    return (f'<a class="gprod" href="{e(p["url"])}" target="_blank" rel="{rel}">{img}<span class="gpt">{e(p.get("type", ""))}</span>'
+            f'<b>{e(p["name"])}</b><span class="gpw">{e(p.get("why", ""))}</span>'
+            + (f'<span class="gpp">{e(p["price"])}</span>' if p.get('price') else '') + '<span class="gpl">View product →</span></a>')
+def gsection(s, gender):
+    has = _hasimg(s.get('image'))
+    media = (f'<div class="gsm{" noimg" if not has else ""}" style="--gc:{GCOL.get(s["id"], "#2a2320")}">' + (f'<img src="{e(s["image"])}" alt="{e(gender)} {e(s["title"].lower())} for models" loading="lazy" style="object-position:{e(s.get("focus", "50% 30%"))}">' if has else '')
+             + f'<span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">{GICON.get(s["title"], GICON["Skin"])}</svg></span></div>')
+    rout = ''.join(f'<div class="grt"><h4>{e(k)}</h4><ol>{"".join(f"<li>{e(x)}</li>" for x in v)}</ol></div>' for k, v in s.get('routine', {}).items())
+    tips = ''.join(f'<li><span class="gck">{chk}</span><span>{e(x)}</span></li>' for x in s.get('tips', []))
+    prods = s.get('products') or []
+    pr = f'<div class="gprods"><h4>Recommended</h4><div class="gpgrid">{"".join(gproduct(p) for p in prods)}</div></div>' if prods else ''
+    return (f'<article class="gsec" id="{gender.lower()}-{s["id"]}">{media}<div class="gsb"><h3>{e(s["title"])}</h3><p class="glead">{e(s["lead"])}</p>'
+            f'<div class="grts">{rout}</div><h4 class="gth">Pro tips</h4><ul class="gtips">{tips}</ul>{pr}</div></article>')
+def gpanel(key, g):
+    jump = ''.join(f'<a href="#{g["label"].lower()}-{s["id"]}">{e(s["title"])}</a>' for s in g['sections'])
+    kit = ''.join(f'<li>{e(x)}</li>' for x in g.get('kit', []))
+    return (f'<div class="grpanel" data-g="{key}"' + (' hidden' if key == 'women' else '') + f'><p class="grintro">{e(g["intro"])}</p><nav class="grjump" aria-label="Sections">{jump}</nav>'
+            + ''.join(gsection(s, g['label']) for s in g['sections'])
+            + f'<section class="grkit"><div><h3>Shoot-day bag</h3><p class="soft">Pack these for every casting and job.</p></div><ul>{kit}</ul></section></div>')
+groom = ('<div class="thtabs grtabs" role="tablist"><button role="tab" aria-selected="true" data-g="men">Men</button><button role="tab" aria-selected="false" data-g="women">Women</button></div>'
+         + ''.join(gpanel(k, GROOM[k]) for k in ('men', 'women')))
+gr = f"""<main>
 <section class="band alt phero" style="--bgimg:url(/img/bg/grooming.jpg)">
 <div class="wrap">
  <div class="head"><div>{h1("gh", "Skin, hair & grooming")}<p class="soft" data-t="gs">{e(T["en"]["gs"])}</p></div></div>
- <div class="groomgrid">{groom}</div>
+ {groom}
  <p class="legend" data-t="gd">{e(T["en"]["gd"])}</p>
 </div>
 </section>
 </main>
-'''
+"""
 # ---------- opportunities ----------
 OPPS = jl('data/opportunities.json')
 ORGS = jl('data/organisers.json')
