@@ -36,10 +36,10 @@ def shadow_paste(canvas, card, xy, angle=0, rad=26, off=(0, 18), alpha=110):
     canvas.paste(sh, (xy[0] - 60 + off[0], xy[1] - 60 + off[1]), sh)
     canvas.paste(card, xy, card)
 
-def polaroid(src, w, h, label=None, fy=.2):
+def polaroid(src, w, h, label=None, fy=.2, fs=30):
     p = Image.new('RGB', (w + 28, h + 86), '#fbf8f3'); p.paste(fit(ph(src), w, h, fy), (14, 14))
     if label:
-        d = ImageDraw.Draw(p); d.text((22, h + 30), label, font=F(SERIF_I, 30), fill='#3a302c')
+        d = ImageDraw.Draw(p); d.text((22, h + 30), label, font=F(SERIF_I, fs), fill='#3a302c')
     return p
 
 def rounded(im, r):
@@ -143,5 +143,33 @@ def agencies():
         shadow_paste(c, o, (x, y))
     save(c, 'agencies')
 
-for f in [types, digitals, portfolio, compcard, casting, become, scam, agencies]:
-    f()
+# 9-12. winners lists and male modelling: fanned year-labelled polaroids
+def T(k): return f'titleholders/{k}.jpg'
+def fan(name, c1, c2, items, label):
+    c = bg(c1, c2, T(items[0][0]), blur=50, op=.32)
+    n = len(items); pw, phh = (300, 380) if n <= 3 else (240, 320)
+    step = 380 if n == 2 else (W - 160 - pw) // max(1, n - 1); x0 = (W - (pw + 28 + step * (n - 1))) // 2; angles = [-7, 3, -3, 6][:n] if n > 2 else [-5, 5]
+    for i, (k, yr) in enumerate(items):
+        p = polaroid(T(k), pw, phh, yr, .12, 30 if n <= 3 else 24)
+        y = 200 + (30 if i % 2 else 0) - (20 if n <= 3 and i == 1 else 0)
+        shadow_paste(c, p, (x0 + i * step, y), angles[i], alpha=150)
+    d = ImageDraw.Draw(c)
+    pass
+    save(c, name)
+
+def winners_mu(): fan('winners-miss-universe', '#1a2236', '#3d5a8e', [('nimhara-sasindi', '2026'), ('lihasha-lindsay-white', '2025')], 'Miss Universe Sri Lanka')
+def winners_mw(): fan('winners-miss-world', '#12241b', '#2e6b4c', [('shwetha-liyanaduwa', '2026'), ('prathibha-liyanaarachchi', '2025'), ('anudi-gunasekara', '2024')], 'Miss World Sri Lanka')
+def winners_mr(): fan('winners-mr', '#2a1f10', '#8a6326', [('akesh-munasinghe', 'Mr. Sri Lanka'), ('shane-wijesooriya', 'Mister International'), ('shenal-adithya', 'Mister Global'), ('megha-sooriyaarachchi', 'Mr. World')], 'Mr Sri Lanka titleholders')
+def male():
+    c = bg('#241216', '#7a1a30', T('shane-wijesooriya'), blur=50, op=.3)
+    for i, k in enumerate(['shenal-adithya', 'shane-wijesooriya', 'akesh-munasinghe']):
+        p = fit(ph(T(k)), 300, 540 + (40 if i == 1 else 0), .1)
+        shadow_paste(c, rounded(p, 24), (130 + i * 330, 170 - (40 if i == 1 else 0)))
+
+    save(c, 'male')
+
+import sys
+ALL = {'types': types, 'digitals': digitals, 'portfolio': portfolio, 'comp-card': compcard, 'casting': casting, 'become': become, 'scam': scam, 'agencies': agencies,
+       'winners-miss-universe': winners_mu, 'winners-miss-world': winners_mw, 'winners-mr': winners_mr, 'male': male}
+for k in (sys.argv[1:] or ALL):
+    ALL[k]()

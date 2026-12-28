@@ -1,5 +1,5 @@
 ---
-title: "Mr Sri Lanka winners list: Mister International, Mister Global and Mr World Sri Lanka"
+title: Mr Sri Lanka winners list: Mister International, Mister Global and Mr World Sri Lanka
 subtitle: Every men's title kept separate, with a news source for each winner
 description: Mr Sri Lanka winners list: year-by-year winners of Mister International, Mister Global and Mr World Sri Lanka, with a news source for every row.
 published: 2026-12-27
