@@ -1410,3 +1410,65 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
 .chpop .chlogo{display:flex;align-items:baseline;justify-content:center;padding-top:9px}
 .chpop .chbrand{white-space:nowrap}
 @media (max-width:720px){.chpop{grid-template-columns:auto minmax(0,1fr);padding:14px 40px 14px 14px}.chpop .chbtn{grid-column:1 / -1;justify-content:center;margin-right:-26px}}
+
+/* ===== PHONE FIT (phone-only; nothing here applies at 760px and up) ===== */
+.gvmeta,.fcta{display:none}
+
+@media (max-width:759px){
+ /* footer: brand on top, link lists side by side, copyright last with a divider, 40px tap rows */
+ .foot{display:flex;flex-direction:column}
+ .foot .fbase{order:9}
+ .fcol a{display:flex;align-items:center;min-height:40px;padding:0}
+ .fgrid{row-gap:18px}
+
+ /* floating call to action on listing pages */
+ .fcta{display:block;position:fixed;z-index:55;left:0;right:0;bottom:0;pointer-events:none;
+  padding:36px max(5vw,16px,env(safe-area-inset-left,0px)) calc(84px + env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 55%);
+  transition:opacity .3s,transform .3s}
+ .fcta a{pointer-events:auto;display:flex;width:100%;min-height:50px;justify-content:center;box-shadow:0 14px 34px -12px rgb(0 0 0 / .45)}
+ .fcta.off{opacity:0;transform:translateY(18px)}
+ .fcta.off a{pointer-events:none}
+ body:has(.fcta){padding-bottom:72px}
+}
+@media (max-width:759px) and (prefers-reduced-motion:reduce){.fcta{transition:none}}
+
+@media (max-width:640px){
+ /* general: readable body text, easy taps */
+ body{font-size:16px}
+ .lparticle p,.body p,.body li{font-size:max(15px,1em)}
+ .cpill,.btn.pill,.langs button,.crumb{min-height:44px}
+ .crumb{display:inline-flex;align-items:center;gap:5px}
+
+ /* tables: wide tables become cards, no sideways scroll */
+ .table-scroll{overflow:visible}
+ .t-stack thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+ .t-stack tr{background:light-dark(#fff,var(--card));border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:none}
+ .t-stack td{grid-template-columns:40% minmax(0,1fr);gap:10px;padding:5px 0;font-size:15px;line-height:1.45}
+ .t-stack td::before{content:attr(data-label);font:400 13px/1.45 var(--txt);letter-spacing:0;text-transform:none;color:var(--soft);padding-top:1px}
+ .t-stack td:first-child{display:block;font:700 17px/1.3 var(--txt);letter-spacing:0;color:var(--ink);padding:0 0 6px}
+ .t-stack td:first-child::before{display:none}
+ .t-stack.tw td:nth-child(2){font:600 15px/1.45 var(--txt)}
+ .t-stack tbody tr:hover td{background:none}
+ .t-kv{display:table;width:100%}
+ .t-kv thead{display:none}
+ .t-kv tbody{display:table-row-group}
+ .t-kv tr{display:table-row;background:none;border:0;padding:0;margin:0}
+ .t-kv td{display:table-cell;padding:10px 12px;font-size:15px;line-height:1.45;border-bottom:1px solid var(--line)}
+ .t-kv td::before{display:none}
+ .t-kv td:first-child{width:36%;font-weight:700;background:color-mix(in srgb,var(--acc) 6%,transparent)}
+
+ /* guide card lists: compact rows */
+ .gvgrid{gap:10px}
+ .gv,.gvbig{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:center;padding:8px 14px 8px 8px;border-radius:18px}
+ .gv .gvart,.gvbig .gvart,.gv .gvart.hasimg{grid-row:1 / 4;width:96px;height:96px;aspect-ratio:1;min-height:0;border-radius:14px}
+ .gvbody,.gvbig .gvbody{padding:0;gap:3px;justify-content:center}
+ .gvmeta{display:block;font-size:12px;line-height:1.3;color:var(--soft)}
+ .gvbody b,.gvbig .gvbody b{font-size:17px;line-height:1.25}
+ :root[lang=si] .gvbody b,:root[lang=ta] .gvbody b{font-size:16px}
+ .gvsub,.gvbig .gvsub{display:none}
+ .gvmore{padding-top:4px;font-size:14px;min-height:28px}
+ .gvarr{width:24px;height:24px}
+}
+/* the hidden channel pop-up must not catch taps */
+.chpop:not(.in){pointer-events:none}

@@ -197,4 +197,14 @@ $$(".grtabs button").forEach(b=>b.addEventListener("click",()=>{
  document.getElementById("chx").addEventListener("click",()=>{save({c:Date.now()});hide()});
  document.getElementById("chgo").addEventListener("click",()=>{save({f:1});hide()});
 })();
+
+/* floating CTA: hide while the page top, the section it points to, the footer or the channel pop-up is on screen */
+(()=>{const f=document.getElementById("fcta");if(!f||!("IntersectionObserver" in window))return;
+ const a=f.querySelector("a"),tgt=document.querySelector(a.getAttribute("href")),pop=document.getElementById("chpop");
+ const watch=[document.querySelector(".lphero"),tgt,document.querySelector("footer")].filter(Boolean),on=new Set();
+ const upd=()=>f.classList.toggle("off",on.size>0||!!(pop&&pop.classList.contains("in")));
+ const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?on.add(x.target):on.delete(x.target));upd()});
+ watch.forEach(w=>io.observe(w));
+ if(pop){const mo=new MutationObserver(upd);mo.observe(pop,{attributes:true,attributeFilter:["class","hidden"]})}
+ upd()})();
 }

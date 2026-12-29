@@ -31,11 +31,12 @@ def _tables(html):
             def cell(cm):
                 lab = heads[i[0]] if i[0] < len(heads) else ''
                 i[0] += 1
-                return '<td data-l="' + lab.replace('"', '&quot;') + '"' + cm.group(1) + '>'
+                return '<td data-l="' + lab.replace('"', '&quot;') + '" data-label="' + lab.replace('"', '&quot;') + '"' + cm.group(1) + '>'
             return _r.sub(r'<td([^>]*)>', cell, rm.group(0))
         t = _r.sub(r'<tr>.*?</tr>', row, t, flags=_r.S)
-        cls = ' class="tw"' if any(h.lower() == 'winner' for h in heads) else ''
-        return '<div class="tbl"><table' + cls + '>' + t[len('<table>'):] + '</div>'
+        kv = len(heads) == 2 and not any(heads)
+        cls = ['t-kv' if kv else 't-stack'] + (['tw'] if any(h.lower() == 'winner' for h in heads) else [])
+        return '<div class="tbl table-scroll"><table class="' + ' '.join(cls) + '">' + t[len('<table>'):] + '</div>'
     return _r.sub(r'<table>.*?</table>', one, html, flags=_r.S)
 
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
@@ -511,7 +512,7 @@ def glist(gs, feature=True):
         out.append(f'<a class="gv{big}" href="/guides/{g["slug"]}/"><div class="gvart{" hasimg" if cv else ""}" style="--a:{a};--b:{b2}">{img}'
                    f'<svg class="gvico" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg><svg class="gvbg" viewBox="0 0 64 64" aria-hidden="true">{svg}</svg>'
                    f'<span class="gvtag" data-t="gtag">Guide</span><span class="gvtime">{readmins(g)} <span data-t="minread">min read</span></span></div>'
-                   f'<div class="gvbody"><b>{e(g["title"])}</b><span class="gvsub">{e(g["subtitle"])}</span>'
+                   f'<div class="gvbody"><span class="gvmeta"><span data-t="gtag">Guide</span> · {readmins(g)} <span data-t="minread">min read</span></span><b>{e(g["title"])}</b><span class="gvsub">{e(g["subtitle"])}</span>'
                    f'<span class="gvmore"><span data-t="readg">Read guide</span><span class="gvarr" aria-hidden="true">→</span></span></div></a>')
     return '<div class="gvgrid">' + ''.join(out) + '</div>'
 
@@ -1137,7 +1138,7 @@ def contact_card(d):
         rows += f'<div class="crow">{ic("hours")}<span><small>Hours</small>{e(c["hours"])}</span></div>'
     ask = quote(f'Hi Model Map LK, I would like to contact {d["name"]}.')
     upd = quote(f'Hi Model Map LK, I would like to update the listing for {d["name"]}.')
-    return (f'<aside class="ccard"><p class="eyebrow"><span data-t="cth">Contact</span></p>{rows}'
+    return (f'<aside class="ccard" id="contact"><p class="eyebrow"><span data-t="cth">Contact</span></p>{rows}'
             f'<a class="cpill wa wide" href="{WA}?text={ask}" target="_blank" rel="noopener">{WA_SVG}<span data-t="askmm">Ask Model Map LK</span></a>'
             f'<a class="cupd" href="{WA}?text={upd}" target="_blank" rel="noopener" data-t="ownbiz">Is this your business? Update this listing</a></aside>')
 
@@ -1248,6 +1249,7 @@ def listing_page(d):
  {enquiry_card(d) if d['type'] == 'academy' else contact_card(d)}
 </div>
 </section>
+{'<div class="fcta" id="fcta"><a class="btn pill cta" href="#enquire"><span data-t="enqbtn">Enquire about this course</span><span class="arr" aria-hidden="true">↓</span></a></div>' if d['type'] == 'academy' else '<div class="fcta" id="fcta"><a class="btn pill cta" href="#contact"><span data-t="seect">See contact details</span><span class="arr" aria-hidden="true">↓</span></a></div>'}
 <section class="band alt">
 <div class="wrap">
  <div class="head"><div><h2>More {kind}</h2></div></div>
