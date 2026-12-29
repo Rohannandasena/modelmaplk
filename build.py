@@ -229,8 +229,8 @@ def header(path):
 <nav class="tabbar" aria-label="Sections">{tabs(path)}</nav>
 <aside class="chpop" id="chpop" role="dialog" aria-label="WhatsApp channel" hidden>
  <span class="chlogo" aria-hidden="true">M<i>.</i></span>
- <div class="chtx"><small class="chbrand">Model Map LK</small><b data-t="chh">Get new castings on WhatsApp</b><span data-t="chp">Free updates. Your number stays private.</span></div>
- <a class="btn pill chbtn" id="chgo" href="{CHANNEL}" target="_blank" rel="noopener">{WA_SVG}<span data-t="chb">Follow</span></a>
+ <div class="chtx"><small class="chbrand" data-t="pbr">From Model Map LK</small><b data-t="ph">Our official WhatsApp channel</b><span data-t="pp">New castings and pageant calls from this site. Opens in WhatsApp, and your number stays private.</span></div>
+ <a class="btn pill chbtn" id="chgo" href="{CHANNEL}" target="_blank" rel="noopener" aria-label="Follow Model Map LK on WhatsApp">{WA_SVG}<span data-t="chb">Follow</span></a>
  <button class="chx" id="chx" type="button" aria-label="Close">×</button>
 </aside>
 '''

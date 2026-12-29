@@ -196,7 +196,10 @@
   "chp": "Free updates. Your number stays private.",
   "chb": "Follow",
   "chb2": "Get alerts",
-  "chf": "WhatsApp channel"
+  "chf": "WhatsApp channel",
+  "pbr": "From Model Map LK",
+  "ph": "Our official WhatsApp channel",
+  "pp": "New castings and pageant calls from this site. Opens in WhatsApp, and your number stays private."
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -395,7 +398,10 @@
   "chp": "නොමිලේ. ඔබේ අංකය පෞද්ගලිකයි.",
   "chb": "Follow කරන්න",
   "chb2": "Alerts ගන්න",
-  "chf": "WhatsApp channel"
+  "chf": "WhatsApp channel",
+  "pbr": "Model Map LK වෙතින්",
+  "ph": "අපේ නිල WhatsApp channel එක",
+  "pp": "මේ site එකේ අලුත් castings සහ pageant අවස්ථා. WhatsApp එකේ open වෙනවා, ඔබේ අංකය පෞද්ගලිකයි."
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -594,6 +600,9 @@
   "chp": "இலவசம். உங்கள் எண் தனிப்பட்டதாக இருக்கும்.",
   "chb": "பின்தொடர",
   "chb2": "அறிவிப்புகள்",
-  "chf": "WhatsApp சேனல்"
+  "chf": "WhatsApp சேனல்",
+  "pbr": "Model Map LK-இலிருந்து",
+  "ph": "எங்கள் அதிகாரப்பூர்வ WhatsApp சேனல்",
+  "pp": "இந்தத் தளத்தின் புதிய காஸ்டிங் மற்றும் போட்டி அழைப்புகள். WhatsApp-இல் திறக்கும், உங்கள் எண் தனிப்பட்டதாக இருக்கும்."
  }
 }
