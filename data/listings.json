@@ -476,5 +476,29 @@
   "contact": {
    "instagram": "https://www.instagram.com/dazza__photography/"
   }
+ },
+ {
+  "name": "Personal Records Photography",
+  "type": "photo",
+  "city": "Kandy",
+  "description": "Kandy photographer for portraits, creative concept shoots, weddings, cultural and corporate events.",
+  "url": "https://sites.google.com/view/guru-personalrecords/home",
+  "source": "https://sites.google.com/view/guru-personalrecords/home",
+  "color": "#1d2430",
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-29",
+  "rank": 5,
+  "about": [
+   "Personal Records Photography is run by Guruprakash, a photographer based in Kandy with more than three years of experience. The work covers portraits, creative and artistic concept shoots, products, weddings, traditional and cultural events, and corporate events, with printed albums on offer.",
+   "For models in the Kandy area, it is a local option for portraits and concept shoots. Message on WhatsApp or Instagram to ask about portfolio shoots and availability."
+  ],
+  "contact": {
+   "phone": "+94 77 141 9789",
+   "email": "personalrecords.guru@gmail.com",
+   "website": "https://sites.google.com/view/guru-personalrecords/home",
+   "facebook": "https://www.facebook.com/share/1CtnM3y1J3/",
+   "instagram": "https://www.instagram.com/personal._records/"
+  }
  }
 ]
