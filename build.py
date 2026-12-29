@@ -73,6 +73,10 @@ def load_guides():
         meta['slug'] = f[:-3]
         meta['md'] = m.group(2)
         meta['html'] = _tables(markdown.markdown(m.group(2), extensions=['tables', 'sane_lists']))
+        for _l in ('si', 'ta'):
+            _p = os.path.join(d, _l, f)
+            if os.path.exists(_p):
+                meta['html_' + _l] = _tables(markdown.markdown(open(_p, encoding='utf-8').read(), extensions=['tables', 'sane_lists']))
         if meta.get('draft', '').lower() == 'true':
             continue
         out.append(meta)
@@ -1064,8 +1068,8 @@ for g in GUIDES:
  {acover(g)}
  <h1>{e(g["title"])}</h1>
  <p class="lede">{e(g["subtitle"])}</p>
- <div class="body">{g["html"]}</div>
- <p class="note2"><span data-t="upd">Last updated</span>: {e(g["updated"])} · <span data-t="engonly">This guide is in English for now.</span></p>
+ <div class="body gb" data-gl="en">{g["html"]}</div>{''.join(f'<div class="body gb" data-gl="{_l}" lang="{_l}" hidden>{g["html_" + _l]}</div>' for _l in ('si', 'ta') if g.get("html_" + _l))}
+ <p class="note2"><span data-t="upd">Last updated</span>: {e(g["updated"])}{'' if g.get("html_si") else ' · <span data-t="engonly">This guide is in English for now.</span>'}</p>
 </article>
 </section>
 <section class="band alt">
