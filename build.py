@@ -32,7 +32,8 @@ def _tables(html):
                 lab = heads[i[0]] if i[0] < len(heads) else ''
                 i[0] += 1
                 return '<td data-l="' + lab.replace('"', '&quot;') + '" data-label="' + lab.replace('"', '&quot;') + '"' + cm.group(1) + '>'
-            return _r.sub(r'<td([^>]*)>', cell, rm.group(0))
+            row = _r.sub(r'<td([^>]*)>', cell, rm.group(0))
+            return _r.sub(r'(<td[^>]*>)(.*?)(</td>)', lambda m: m.group(1) + '<span class="tv">' + m.group(2) + '</span>' + m.group(3), row, flags=_r.S)
         t = _r.sub(r'<tr>.*?</tr>', row, t, flags=_r.S)
         kv = len(heads) == 2 and not any(heads)
         cls = ['t-kv' if kv else 't-stack'] + (['tw'] if any(h.lower() == 'winner' for h in heads) else [])
@@ -475,7 +476,7 @@ GART = [
 ]
 GDEF = ('', '#3d1424', '#8e1230', '<path d="M32 10l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>')
 
-COVER = {'miss-sri-lanka-winners': 'winners-miss-universe', 'miss-world-sri-lanka-winners': 'winners-miss-world', 'mr-sri-lanka-winners': 'winners-mr', 'male-modelling': 'male', 'scam': 'scam', 'digital': 'digitals', 'portfolio': 'portfolio', 'comp-card': 'comp-card', 'casting': 'casting', 'become': 'become'}
+COVER = {'mrs-sri-lanka-winners': 'winners-mrs', 'miss-sri-lanka-winners': 'winners-miss-universe', 'miss-world-sri-lanka-winners': 'winners-miss-world', 'mr-sri-lanka-winners': 'winners-mr', 'male-modelling': 'male', 'scam': 'scam', 'digital': 'digitals', 'portfolio': 'portfolio', 'comp-card': 'comp-card', 'casting': 'casting', 'become': 'become'}
 STEP_COVER = ['types', 'digitals', 'portfolio', 'comp-card', 'agencies', 'casting']
 
 def gcover(g):

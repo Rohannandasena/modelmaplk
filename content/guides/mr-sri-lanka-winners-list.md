@@ -110,3 +110,4 @@ We update these lists when new winners are reported. If you know of a news repor
 - [Miss World Sri Lanka winners list](/guides/miss-world-sri-lanka-winners-list/)
 - [How to become a male model in Sri Lanka](/guides/male-modelling-sri-lanka/)
 - [Browse agencies and academies](/agencies/)
+- [Mrs Sri Lanka winners list](/guides/mrs-sri-lanka-winners-list/)

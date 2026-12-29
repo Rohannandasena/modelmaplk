@@ -33,10 +33,10 @@
 |---|---|---|---|
 | 2026 | Nimhara Sasindi | 75 වන Miss Universe හි තරග කළා, පෝටෝ රිකෝ (2026 නොවැම්බර්). ස්ථානයක් වාර්තා වී නැත | [Ada Derana](https://adaderana.lk/news/251217), [Ada Derana](https://adaderana.lk/news/252237) |
 | 2025 | Lihasha Lindsay-White | 74 වන Miss Universe හි තරග කළා, බැංකොක් (2025 නොවැම්බර්). ස්ථානයක් වාර්තා වී නැත | [Sunday Observer](https://www.sundayobserver.lk/2025/07/29/explorer/58189/lihasha-lindsay-white-crowned-miss-universe-sri-lanka-2025), [The Morning](https://www.themorning.lk/articles/SnXJJMTOsGZfBBQSI0Ia) |
-| 2024 | Melloney Dassanayake | Miss Universe 2024 හි ශ්‍රී ලංකාව නියෝජනය කළා (Daily Mirror). ස්ථානයක් වාර්තා වී නැත | [Daily Mirror](https://www.dailymirror.lk/print/business-news/Amanté-powers-Miss-Universe-Sri-Lanka-2025-as-Official-Main-Sponsor/273-309102), [Sunday Observer](https://www.sundayobserver.lk/2025/07/27/explorer/57975/never-let-anyone-dim-your-light) |
+| 2024 | [Melloney Dassanayake](/titleholders/melloney-dassanayaka/) | Miss Universe 2024 හි ශ්‍රී ලංකාව නියෝජනය කළා (Daily Mirror). ස්ථානයක් වාර්තා වී නැත | [Daily Mirror](https://www.dailymirror.lk/print/business-news/Amanté-powers-Miss-Universe-Sri-Lanka-2025-as-Official-Main-Sponsor/273-309102), [Sunday Observer](https://www.sundayobserver.lk/2025/07/27/explorer/57975/never-let-anyone-dim-your-light) |
 | 2019–2023 | ශ්‍රී ලාංකික titleholder කෙනෙක් නැත | ශ්‍රී ලංකාව නියෝජිතයෙකු යැව්වේ නැත | [Sunday Observer](https://www.sundayobserver.lk/2025/05/25/explorer/52594/miss-universe-sri-lanka-in-major-partnership-with-amante), [Daily Mirror](https://www.dailymirror.lk/print/business-news/Amanté-powers-Miss-Universe-Sri-Lanka-2025-as-Official-Main-Sponsor/273-309102) |
-| 2018 | Ornella Gunesekere | Miss Universe 2018 හි Miss Congeniality, තායිලන්තය (2018 දෙසැම්බර්), අනෙක් තරගකාරියන්ගේ ඡන්දයෙන් | [Sunday Times](https://www.sundaytimes.lk/181007/plus/ornella-wins-a-title-and-lesson-in-patience-314412.html), [Sunday Times](https://www.sundaytimes.lk/190210/plus/the-queen-of-hearts-335146.html) |
-| 2017 | Christina Peiris | 66 වන Miss Universe හි Top 16, ලාස් වේගාස් (2017 නොවැම්බර්) | [Daily Mirror](https://dailymirror.lk/amp/breaking-news/Miss-Universe-Sri-Lanka-makes-it-to-top/108-141150), [Sunday Observer](https://archives1.sundayobserver.lk/node/10657), [Sunday Times](https://www.sundaytimes.lk/171022/plus/the-phone-call-that-changed-her-life-264764.html) |
+| 2018 | [Ornella Gunesekere](/titleholders/ornella-gunesekere/) | Miss Universe 2018 හි Miss Congeniality, තායිලන්තය (2018 දෙසැම්බර්), අනෙක් තරගකාරියන්ගේ ඡන්දයෙන් | [Sunday Times](https://www.sundaytimes.lk/181007/plus/ornella-wins-a-title-and-lesson-in-patience-314412.html), [Sunday Times](https://www.sundaytimes.lk/190210/plus/the-queen-of-hearts-335146.html) |
+| 2017 | [Christina Peiris](/titleholders/christina-peiris/) | 66 වන Miss Universe හි Top 16, ලාස් වේගාස් (2017 නොවැම්බර්) | [Daily Mirror](https://dailymirror.lk/amp/breaking-news/Miss-Universe-Sri-Lanka-makes-it-to-top/108-141150), [Sunday Observer](https://archives1.sundayobserver.lk/node/10657), [Sunday Times](https://www.sundaytimes.lk/171022/plus/the-phone-call-that-changed-her-life-264764.html) |
 | 2016 | Jayanthi De Silva | ස්ථානයක් වාර්තා වී නැත | [Sunday Times](https://www.sundaytimes.lk/171022/plus/the-phone-call-that-changed-her-life-264764.html), [Daily FT](https://www.ft.lk/Fashion/revlon-miss-universe-sri-lanka-2016-to-take-place-in-august/10404-555788) |
 | 2014 | Avanti Marianne Page | ස්ථානයක් වාර්තා වී නැත | [Sunday Times](https://www.sundaytimes.lk/140824/magazine/from-fashion-week-ramp-to-exciting-world-stage-114470.html) |
 | 2013 | Amanda Rathnayake | ස්ථානයක් වාර්තා වී නැත | [Sunday Times](https://www.sundaytimes.lk/130915/news/amanda-crowned-miss-lanka-62483.html) |
@@ -47,7 +47,7 @@
 | 2006 | Jacqueline Fernandez | Miss Universe 2006 හි තරග කළා, ලොස් ඇන්ජලීස්. Top 20 ට ළඟා වුණේ නැහැ (Daily FT) | [Sunday Times](https://www.sundaytimes.lk/060326/news/15.html), [Daily FT](https://ft.lk/columns/Jacqueline-Fernandez-Scintillating-jewel-of-Sri-Lanka/4-645318) |
 | 2005 | Rozanne Diasz | Miss Universe 2005 හි තරග කළා, බැංකොක්. ස්ථානයක් වාර්තා වී නැත | [Sunday Observer](https://archives.sundayobserver.lk/2005/06/26/mag03.html) |
 | 1995 | Shivani Wedanayake | Miss Universe 1995 හි 22 වන ස්ථානය, නැමීබියාව (Sunday Observer) | [Sunday Observer](https://archives1.sundayobserver.lk/node/56239) (archive පිටුව, දිනයක් දක්වා නැත) |
-| 1955 | Maureen Hingert (Miss Ceylon ලෙස) | Miss Universe 1955 හි දෙවන අනුශූරතාව, ලංකා නියෝජිතයෙකුට එහි ලැබුණු පළමු සම්මානය | [Ada Derana](https://adaderana.lk/news/110043), [Sunday Observer](https://www.sundayobserver.lk/2025/03/10/explorer/46808/maureen-hingert-a-beauty-queen-par-excellence-unmatched-to-date) |
+| 1955 | [Maureen Hingert (Miss Ceylon ලෙස)](/titleholders/maureen-hingert/) | Miss Universe 1955 හි දෙවන අනුශූරතාව, ලංකා නියෝජිතයෙකුට එහි ලැබුණු පළමු සම්මානය | [Ada Derana](https://adaderana.lk/news/110043), [Sunday Observer](https://www.sundayobserver.lk/2025/03/10/explorer/46808/maureen-hingert-a-beauty-queen-par-excellence-unmatched-to-date) |
 
 ### වගුව පිළිබඳ සටහන්
 
@@ -83,3 +83,4 @@ Miss Universe Sri Lanka call එකක් විවෘත වී අපට එ�
 - [Mr Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mr-sri-lanka-winners-list/)
 - [ශ්‍රී ලංකාවේ model කෙනෙක් වෙන්නේ කොහොමද](/guides/how-to-become-a-model-in-sri-lanka/)
 - [Modelling වංචාවක් හඳුනාගන්නේ කොහොමද](/guides/modelling-scams-sri-lanka/)
+- [Mrs Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mrs-sri-lanka-winners-list/)
