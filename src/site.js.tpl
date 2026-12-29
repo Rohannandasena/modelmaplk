@@ -34,7 +34,7 @@ $$("form.w3f").forEach(f=>{
   e.preventDefault();
   const m=f.querySelector(".fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;b.classList.add("busy");m.textContent="";
   try{
-   const d=Object.fromEntries(new FormData(f));d.page=location.href;if(!d.guardian)delete d.guardian;
+   const d=Object.fromEntries(new FormData(f));d.page=location.href;if(!d.guardian)delete d.guardian;const who=(d.name||d.organiser||"").trim();if(who)d.from_name=who.slice(0,60)+" via Model Map LK";
    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
    const j=await r.json();if(!j.success)throw 0;
    f.reset();sync();
@@ -105,7 +105,7 @@ if(f){
   const m=$("#fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;m.textContent="";
   try{
    const d=Object.fromEntries(new FormData(f));
-   d.subject="New listing: "+[(d.business||"").trim(),[d.type,d.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+   d.subject="New listing: "+[(d.business||"").trim(),[d.type,d.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");if((d.business||"").trim())d.from_name=d.business.trim().slice(0,60)+" via Model Map LK";if(!d.email)delete d.email;
    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
    const j=await r.json();
    if(!j.success)throw 0;

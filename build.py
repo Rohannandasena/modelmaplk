@@ -700,6 +700,7 @@ ag = f'''<main>
    <label><span data-t="fp">Phone or WhatsApp</span><input id="f-phone" name="phone" type="tel" required></label>
    <label><span data-t="fi">Instagram or Facebook</span><input id="f-social" name="social"></label>
    <label><span data-t="fw">Website (optional)</span><input id="f-web" name="website" type="url" placeholder="https://"></label>
+   <label><span data-t="fe">Email (optional)</span><input id="f-email" name="email" type="email" autocomplete="email"></label>
    <button class="btn" type="submit" data-t="fs">Send listing request</button>
    <p class="fmsg" id="fmsg" role="status"></p>
   </form>
