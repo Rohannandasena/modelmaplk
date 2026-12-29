@@ -869,7 +869,11 @@ for i, c in enumerate(CROWNS):
 </section>
 </main>
 '''
-    d0 = (f'{c["name"]} is {_tt(c)}. ' + (c.get('note') or '')).rstrip('. ') + '.'
+    _aka = (c.get('alt_names') or [None])[0]
+    d0 = (f'{c["name"]}' + (f' ({_aka})' if _aka else '') + f' is {_tt(c)}. ' + (c.get('note') or '')).rstrip('. ') + '.'
+    _tail = ' Profile, photo' + (', Instagram' if c.get('instagram') else '') + ' and news sources.'
+    if len(d0) + len(_tail) <= 158:
+        d0 += _tail
     desc = d0 if len(d0) <= 158 else d0[:155].rsplit(' ', 1)[0] + '…'
     person = {"@type": "Person", "@id": f"{SITE}/titleholders/{c['slug']}/#person", "name": c['name'], "award": _tt(c), "nationality": {"@type": "Country", "name": "Sri Lanka"},
               "description": d0}
