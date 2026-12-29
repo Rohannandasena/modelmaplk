@@ -703,8 +703,8 @@ AFAQ, AFLD = faq([
  ("Is it free to list a modelling business on Model Map LK?", "Yes. Agencies, academies, photographers and studios can request a free listing using the form on this page."),
 ])
 ag = ag.replace('</main>', AFAQ + '\n</main>', 1)
-write('agencies/index.html', page('/agencies/', 'Modelling Agencies in Sri Lanka & Academies | Model Map LK',
-      'Modelling agencies, academies and photographers in Sri Lanka with contacts, locations and maps. Find where to train, get signed and build your portfolio.', ag, {"@context": "https://schema.org", **AFLD}))
+write('agencies/index.html', page('/agencies/', 'Model Agencies in Sri Lanka: Modelling Agencies & Academies',
+      'Model agencies, modelling academies and photographers in Sri Lanka, with contacts, locations and maps. Find where to train, get signed and build a portfolio.', ag, {"@context": "https://schema.org", **AFLD}))
 
 # titleholders
 th = f'''<main>

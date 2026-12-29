@@ -3,10 +3,12 @@ title: Miss Sri Lanka winners list: Miss Universe Sri Lanka by year
 subtitle: Every titleholder we could confirm in a news report, with their Miss Universe result
 description: Miss Sri Lanka winners list for Miss Universe, 2005 to 2026 plus 1955 and 1995, with results where reported and a news source.
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 The current Miss Universe Sri Lanka is **[Nimhara Sasindi](/titleholders/nimhara-sasindi/)** (2026). She represented Sri Lanka at the 75th Miss Universe in Puerto Rico in November 2026, and Ada Derana did not report a placement for her. Before her came [Lihasha Lindsay-White](/titleholders/lihasha-lindsay-white/) (2025) and Melloney Dassanayake (2024).
+
+**Looking for Miss Sri Lanka 2024?** Two women held national titles that year. **Melloney Dassanayake** was Miss Universe Sri Lanka 2024 (see the table below), and [Anudi Gunasekara](/titleholders/anudi-gunasekara/) was crowned Siyatha Miss World Sri Lanka 2024 and went on to Miss World 2025 in India.
 
 This page lists the winners of the pageant that sends Sri Lanka to **Miss Universe**. Every row below is backed by a Sri Lankan news report, and we link it so you can check.
 

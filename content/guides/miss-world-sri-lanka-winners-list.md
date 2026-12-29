@@ -3,12 +3,14 @@ title: Miss World Sri Lanka winners list
 subtitle: Every winner we can back with a news report, year by year
 description: Miss World Sri Lanka winners list: who won each year, how they did at Miss World, and a news source for every name.
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 Shwetha Liyanaduwa is **listed** as Sri Lanka's candidate for Miss World 2027 in Tanzania by the pageant site [Conan Daily](https://conandaily.com/2026/12/15/110-miss-world-2027-candidates-to-compete-in-tanzania/). We have not yet found a Sri Lankan news report of her crowning, so we are not calling her the winner yet.
 
 The most recent winner we can back with a news report is [Prathibha Liyanaarachchi](/titleholders/prathibha-liyanaarachchi/), who represented Sri Lanka at Miss World 2026. Before her came [Anudi Gunasekara](/titleholders/anudi-gunasekara/), who competed at Miss World 2025 in Hyderabad, India.
+
+For 2024, the title went to Anudi Gunasekara (Siyatha Miss World Sri Lanka 2024). If you're after Miss Universe Sri Lanka 2024, that was Melloney Dassanayake, on our [Miss Universe Sri Lanka list](/guides/miss-sri-lanka-winners-list/).
 
 Below is every winner we can back with a news report or the official Miss World site, with a link for every year.
 
