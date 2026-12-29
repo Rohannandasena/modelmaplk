@@ -179,4 +179,18 @@ $$(".grtabs button").forEach(b=>b.addEventListener("click",()=>{
  try{history.replaceState(null,"","#"+b.dataset.g)}catch(_){}
 }));
 (()=>{const h=location.hash.slice(1);const g=h.startsWith("women")?"women":h.startsWith("men")?"men":null;if(g){const b=document.querySelector('.grtabs button[data-g="'+g+'"]');if(b){b.click();if(h.includes("-")){const t=document.getElementById(h);t&&setTimeout(()=>t.scrollIntoView(),50)}}}})();
+
+/* WhatsApp channel pop-up: once, after reading half the page; hidden for 14 days after closing, for good after following */
+(()=>{const pop=document.getElementById("chpop");if(!pop)return;
+ let st={};try{st=JSON.parse(localStorage.getItem("mm-ch")||"{}")}catch(_){}
+ if(st.f||(st.c&&Date.now()-st.c<12096e5))return;
+ const save=o=>{try{localStorage.setItem("mm-ch",JSON.stringify(o))}catch(_){}};
+ const inline=document.querySelector(".chband");let shown=false;
+ const show=()=>{if(shown)return;if(inline){const r=inline.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return}shown=true;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add("in"));removeEventListener("scroll",onS)};
+ const onS=()=>{const h=document.documentElement;if((scrollY+innerHeight)/h.scrollHeight>.45)show()};
+ addEventListener("scroll",onS,{passive:true});
+ const hide=()=>{pop.classList.remove("in");setTimeout(()=>pop.hidden=true,300)};
+ document.getElementById("chx").addEventListener("click",()=>{save({c:Date.now()});hide()});
+ document.getElementById("chgo").addEventListener("click",()=>{save({f:1});hide()});
+})();
 }

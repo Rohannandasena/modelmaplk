@@ -1389,3 +1389,17 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
 .chtx p{font-size:14.5px}
 @media (max-width:720px){.chcard{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}.chbtn{grid-column:auto;padding:0 16px}.chtx h2{font-size:17px}.chtx p{font-size:13px}}
 @media (max-width:380px){.chcard{grid-template-columns:auto minmax(0,1fr)}.chbtn{grid-column:1 / -1;justify-content:center}}
+
+/* WhatsApp channel pop-up */
+.chpop{position:fixed;z-index:70;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 32px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 44px 14px 14px;border-radius:20px;background:var(--card);border:1px solid color-mix(in srgb,#25d366 40%,var(--line));box-shadow:0 24px 60px -18px rgb(0 0 0 / .55);transform:translateY(24px);opacity:0;transition:transform .35s var(--ease),opacity .35s}
+.chpop.in{transform:none;opacity:1}
+.chpop .chico{width:42px;height:42px;border-radius:13px}
+.chpop .chico svg{width:20px;height:20px}
+.chpop .chtx{display:flex;flex-direction:column;gap:2px}
+.chpop .chtx b{font-size:15px;line-height:1.25}
+.chpop .chtx span{font-size:12.5px;color:var(--soft)}
+.chpop .chbtn{padding:0 14px;min-height:40px;font-size:13.5px}
+.chx{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:var(--soft);font-size:22px;line-height:1;cursor:pointer;border-radius:50%}
+.chx:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+@media (max-width:720px){.chpop{left:16px;right:16px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.chpop{transition:none}}

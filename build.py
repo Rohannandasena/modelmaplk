@@ -200,6 +200,8 @@ TAB_ICONS = {
  '/guides/': '<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h5M9 13h5"/>',
 }
 
+CHANNEL = 'https://whatsapp.com/channel/0029VbAAZJHIiRomJcusM60b'
+BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 def tabs(path):
     SHORT = {'/opportunities/': ('tb5', 'Calls'), '/titleholders/': ('tb2', 'Titles')}
     items = [('/', 'home', 'Home')] + [(h, *SHORT.get(h, (k, v))) for h, k, v in NAV]
@@ -225,6 +227,12 @@ def header(path):
 </div>
 </header>
 <nav class="tabbar" aria-label="Sections">{tabs(path)}</nav>
+<aside class="chpop" id="chpop" role="dialog" aria-label="WhatsApp channel" hidden>
+ <span class="chico">{BELL}</span>
+ <div class="chtx"><b data-t="chh">Get new castings on WhatsApp</b><span data-t="chp">Free updates. Your number stays private.</span></div>
+ <a class="btn pill chbtn" id="chgo" href="{CHANNEL}" target="_blank" rel="noopener">{WA_SVG}<span data-t="chb">Follow</span></a>
+ <button class="chx" id="chx" type="button" aria-label="Close">×</button>
+</aside>
 '''
 
 PHONE_DISPLAY = '+94 78 880 6575'
@@ -238,8 +246,6 @@ def contact_row(extra=''):
             f'<a class="cpill wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>'
             f'<a class="cpill" href="tel:{PHONE_TEL}">{TEL_SVG}<span>{PHONE_DISPLAY}</span></a></div>')
 
-CHANNEL = 'https://whatsapp.com/channel/0029VbAAZJHIiRomJcusM60b'
-BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 CH_BANNER = (f'<section class="band chband"><div class="wrap"><div class="chcard">'
              f'<span class="chico">{BELL}</span>'
              f'<div class="chtx"><h2 data-t="chh">Get new castings on WhatsApp</h2><p data-t="chp">Free updates. Your number stays private.</p></div>'
