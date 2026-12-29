@@ -1368,3 +1368,24 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
  .tw td:first-child{display:block;font-size:12px;letter-spacing:.12em;color:var(--acc);padding-bottom:2px}
  .tw td:first-child::before{display:none}
 }
+
+/* WhatsApp channel banner */
+.chband{padding-block:clamp(18px,3vw,36px)}
+.chcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vw,28px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:radial-gradient(520px 220px at 100% 0%,rgb(37 211 102 / .22),transparent 65%),var(--card);border:1px solid color-mix(in srgb,#25d366 35%,var(--line))}
+.chico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#1f9d55;color:#fff}
+.chico svg{width:28px;height:28px}
+.chtx h2{font-size:clamp(22px,2.4vw,30px);margin:0 0 6px}
+.chtx p{margin:0;color:var(--soft);max-width:62ch}
+.chbtn{background:#1f9d55;color:#fff;border-color:#1f9d55;white-space:nowrap}
+.chbtn svg{width:18px;height:18px}
+.chbtn:hover{background:#178a48}
+.chpill{display:inline-flex;align-items:center;gap:6px}
+.chpill svg{width:15px;height:15px}
+@media (max-width:720px){.chcard{grid-template-columns:auto minmax(0,1fr)}.chbtn{grid-column:1 / -1;justify-content:center}}
+.chcard{padding:clamp(16px,2.2vw,22px) clamp(18px,2.4vw,26px);border-radius:22px}
+.chico{width:46px;height:46px;border-radius:14px}
+.chico svg{width:22px;height:22px}
+.chtx h2{font-size:clamp(19px,2vw,24px);margin:0 0 2px}
+.chtx p{font-size:14.5px}
+@media (max-width:720px){.chcard{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}.chbtn{grid-column:auto;padding:0 16px}.chtx h2{font-size:17px}.chtx p{font-size:13px}}
+@media (max-width:380px){.chcard{grid-template-columns:auto minmax(0,1fr)}.chbtn{grid-column:1 / -1;justify-content:center}}

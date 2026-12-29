@@ -238,6 +238,13 @@ def contact_row(extra=''):
             f'<a class="cpill wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>'
             f'<a class="cpill" href="tel:{PHONE_TEL}">{TEL_SVG}<span>{PHONE_DISPLAY}</span></a></div>')
 
+CHANNEL = 'https://whatsapp.com/channel/0029VbAAZJHIiRomJcusM60b'
+BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+CH_BANNER = (f'<section class="band chband"><div class="wrap"><div class="chcard">'
+             f'<span class="chico">{BELL}</span>'
+             f'<div class="chtx"><h2 data-t="chh">Get new castings on WhatsApp</h2><p data-t="chp">Free updates. Your number stays private.</p></div>'
+             f'<a class="btn pill chbtn" href="{CHANNEL}" target="_blank" rel="noopener">{WA_SVG}<span data-t="chb">Follow on WhatsApp</span></a>'
+             f'</div></div></section>')
 FOOT = f'''<footer class="foot">
 <div class="band"><div class="wrap fgrid">
  <div class="fbrand">
@@ -249,7 +256,7 @@ FOOT = f'''<footer class="foot">
   <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
-  <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
+  <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{CHANNEL}" target="_blank" rel="noopener" data-t="chf">WhatsApp channel</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
  </div>
  <div class="fcol"><b data-t="n4">Guides</b>
   <a href="/guides/how-to-become-a-model-in-sri-lanka/">How to become a model</a><a href="/guides/modelling-scams-sri-lanka/">Spot a modelling scam</a><a href="/guides/how-to-make-a-comp-card/">Make a comp card</a>
@@ -609,6 +616,7 @@ def _ofType(k): return [d for d in LIST if d['type'] == k]
 def _th(pred):
     return [c for c in CROWNS if pred(c['title'].lower())]
 
+home = home.replace('</main>', CH_BANNER + '\n</main>', 1)
 _ag = ', '.join(_lnk(d) for d in _ofType('agency'))
 _ac = ', '.join(_lnk(d) for d in _ofType('academy'))
 HFAQ, HFLD = faq([
@@ -908,11 +916,12 @@ opp = f'''<main>
 <div class="wrap">
  <div class="ophead">
   <div>{h1("oh", "Modelling & pageant opportunities in Sri Lanka")}<p class="soft" data-t="os">{e(T["en"]["os"])}</p></div>
-  <div class="opstat"><span class="opl"><i></i>{n_open} {"call" if n_open == 1 else "calls"} open now</span><a class="cpill" href="#post" data-t="oppost">Post a call →</a></div>
+  <div class="opstat"><span class="opl"><i></i>{n_open} {"call" if n_open == 1 else "calls"} open now</span><a class="cpill chpill" href="{CHANNEL}" target="_blank" rel="noopener">{BELL}<span data-t="chb2">Get alerts</span></a><a class="cpill" href="#post" data-t="oppost">Post a call →</a></div>
  </div>
  <div class="opgrid">{open_html}</div>
 </div>
 </section>
+{CH_BANNER}
 <section class="band" style="padding-top:clamp(24px,3vw,40px)">
 <div class="wrap">
  <div class="head"><div><h2 data-t="orgh">Pageant organisers to follow</h2></div></div>

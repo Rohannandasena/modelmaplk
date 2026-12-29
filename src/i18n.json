@@ -191,7 +191,12 @@
   "getdir": "Get directions",
   "mapnote": "Map location is approximate. Confirm the exact address with the business before you visit.",
   "spot": "Spotlight",
-  "onmap": "On map"
+  "onmap": "On map",
+  "chh": "Get new castings on WhatsApp",
+  "chp": "Free updates. Your number stays private.",
+  "chb": "Follow",
+  "chb2": "Get alerts",
+  "chf": "WhatsApp channel"
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -385,7 +390,12 @@
   "getdir": "මාර්ගය ලබා ගන්න",
   "mapnote": "සිතියමේ ස්ථානය ආසන්න වශයෙනි. පැමිණීමට පෙර නිවැරදි ලිපිනය ව්‍යාපාරයෙන් තහවුරු කරගන්න.",
   "spot": "විශේෂ අවධානය",
-  "onmap": "සිතියමේ"
+  "onmap": "සිතියමේ",
+  "chh": "අලුත් castings WhatsApp එකෙන්",
+  "chp": "නොමිලේ. ඔබේ අංකය පෞද්ගලිකයි.",
+  "chb": "Follow කරන්න",
+  "chb2": "Alerts ගන්න",
+  "chf": "WhatsApp channel"
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -579,6 +589,11 @@
   "getdir": "வழி காட்டு",
   "mapnote": "வரைபட இருப்பிடம் தோராயமானது. செல்வதற்கு முன் சரியான முகவரியை வணிகத்திடம் உறுதிப்படுத்துங்கள்.",
   "spot": "சிறப்பு",
-  "onmap": "வரைபடத்தில்"
+  "onmap": "வரைபடத்தில்",
+  "chh": "புதிய காஸ்டிங் WhatsApp-இல்",
+  "chp": "இலவசம். உங்கள் எண் தனிப்பட்டதாக இருக்கும்.",
+  "chb": "பின்தொடர",
+  "chb2": "அறிவிப்புகள்",
+  "chf": "WhatsApp சேனல்"
  }
 }
