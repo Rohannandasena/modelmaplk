@@ -200,7 +200,10 @@
   "pbr": "From Model Map LK",
   "ph": "Our official WhatsApp channel",
   "pp": "New castings and pageant calls from this site. Opens in WhatsApp, and your number stays private.",
-  "fe": "Email (optional)"
+  "fe": "Email (optional)",
+  "rk_agency": "in our agencies list",
+  "rk_academy": "in our academies list",
+  "rk_photo": "in our photographers list"
  },
  "si": {
   "n1": "ඒජන්සි",
@@ -403,7 +406,10 @@
   "pbr": "Model Map LK වෙතින්",
   "ph": "අපේ නිල WhatsApp channel එක",
   "pp": "මේ site එකේ අලුත් castings සහ pageant අවස්ථා. WhatsApp එකේ open වෙනවා, ඔබේ අංකය පෞද්ගලිකයි.",
-  "fe": "Email (අවශ්‍ය නම්)"
+  "fe": "Email (අවශ්‍ය නම්)",
+  "rk_agency": "අපේ agencies ලැයිස්තුවේ",
+  "rk_academy": "අපේ academies ලැයිස්තුවේ",
+  "rk_photo": "අපේ photographers ලැයිස්තුවේ"
  },
  "ta": {
   "n1": "ஏஜென்சிகள்",
@@ -606,6 +612,9 @@
   "pbr": "Model Map LK-இலிருந்து",
   "ph": "எங்கள் அதிகாரப்பூர்வ WhatsApp சேனல்",
   "pp": "இந்தத் தளத்தின் புதிய காஸ்டிங் மற்றும் போட்டி அழைப்புகள். WhatsApp-இல் திறக்கும், உங்கள் எண் தனிப்பட்டதாக இருக்கும்.",
-  "fe": "மின்னஞ்சல் (விருப்பம்)"
+  "fe": "மின்னஞ்சல் (விருப்பம்)",
+  "rk_agency": "எங்கள் ஏஜென்சி பட்டியலில்",
+  "rk_academy": "எங்கள் அகாடமி பட்டியலில்",
+  "rk_photo": "எங்கள் புகைப்படக் கலைஞர் பட்டியலில்"
  }
 }

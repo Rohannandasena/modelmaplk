@@ -1126,7 +1126,7 @@ def listing_page(d):
     kind = {'agency': 'agencies', 'academy': 'academies', 'photo': 'photographers'}[d['type']]
     badges = ('<span class="badge">✓ <span data-t="ok">Checked</span></span>' if d.get('checked') else '')
     if rank:
-        badges += f'<span class="badge rk">No. {rank} <span>in our {kind} list</span></span>'
+        badges += f'<span class="badge rk">No. {rank} <span data-t="rk_{d["type"]}">in our {kind} list</span></span>'
     c = d.get('contact') or {}
     acts = ''
     if c.get('website'):
