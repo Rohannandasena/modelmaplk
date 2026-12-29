@@ -104,7 +104,9 @@ if(f){
   e.preventDefault();
   const m=$("#fmsg"),b=f.querySelector("button[type=submit]");b.disabled=true;m.textContent="";
   try{
-   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+   const d=Object.fromEntries(new FormData(f));
+   d.subject="New listing: "+[(d.business||"").trim(),[d.type,d.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
    const j=await r.json();
    if(!j.success)throw 0;
    f.reset();m.textContent=T[L].fok;
