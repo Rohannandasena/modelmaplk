@@ -12,6 +12,7 @@ function apply(){
  const t=T[L];
  document.documentElement.lang=L;
  $$("[data-t]").forEach(el=>{const v=get(t,el.dataset.t);if(typeof v==="string")el.textContent=v});
+ $$(".tx").forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.textContent;el.textContent=(L!=="en"&&el.dataset[L])||el.dataset.en});
  $$("[data-ph]").forEach(el=>{const v=get(t,el.dataset.ph);if(typeof v==="string")el.placeholder=v});
  $$(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 }

@@ -305,8 +305,71 @@ def _imgdims(html):
         return tag[:-1].rstrip('/').rstrip() + f' width="{d[0]}" height="{d[1]}">' if d else tag
     html = re.sub(r'<img\b[^>]*>', f, html)
     return html
+TXC = jl('data/i18n_content.json') if os.path.exists('data/i18n_content.json') else {}
+_TXM = {}
+for _en, _v in TXC.items():
+    for _f in {html.escape(_en), html.escape(_en, quote=False), _en.replace('&', '&amp;')}:
+        _TXM[_f] = _v
+_SKIP = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<select\b.*?</select>)', re.S)
+_TN = re.compile(r'>(\s*)([^<>]*?[^\s<>][^<>]*?)(\s*)<')
+
+def _tl(x, l):
+    v = TXC.get(x) or TXC.get(x + '.') 
+    return v[l] if v else x
+
+_PATS = [
+    (r'Who is (.+)\?', '{0} කවුද?', '{0} யார்?'),
+    (r'is (.+? \d{{4}})\.', '{0} යි.', '{0} ஆவார்.'),
+    (r'Also written as (.+)', 'මෙලෙසද ලියනවා: {0}', 'இப்படியும் எழுதப்படும்: {0}'),
+    (r'About (.+)', '{0} ගැන', '{0} பற்றி'),
+    (r'Photo: (.+)', 'ඡායාරූපය: {0}', 'புகைப்படம்: {0}'),
+    (r'Posted (\d+) days? ago', 'දින {0}කට පෙර පළ කළා', '{0} நாட்களுக்கு முன் பதிவிடப்பட்டது'),
+    (r'Posted today', 'අද පළ කළා', 'இன்று பதிவிடப்பட்டது'),
+    (r'(\d+) calls? open now', 'දැන් calls {0}ක් විවෘතයි', 'இப்போது {0} அழைப்புகள் திறந்துள்ளன'),
+]
+_PATS = [(re.compile(p.replace('{{', '{').replace('}}', '}') + '$'), a, b) for p, a, b in _PATS]
+_NOTE = re.compile(r'(.+?) is (.+? \d{4})\. (.+)$')
+
+def _tx_pat(t):
+    m = _NOTE.match(t)
+    if m:
+        n, ti, no = m.groups()
+        return {'si': f'{n}, {ti} යි. {_tl(no, "si")}', 'ta': f'{n}, {ti} ஆவார். {_tl(no, "ta")}'}
+    for p, a, b in _PATS:
+        m = p.match(t)
+        if m:
+            return {'si': a.format(*m.groups()), 'ta': b.format(*m.groups())}
+    return None
+
+def _tx_part(part, lang):
+    def rep(m):
+        v = _TXM.get(m.group(2)) or _tx_pat(html.unescape(m.group(2)))
+        if not v:
+            return m.group(0)
+        start = part.rfind('<', 0, m.start() + 1)
+        tag = re.match(r'<\s*([a-zA-Z0-9]+)', part[start:])
+        if tag and tag.group(1).lower() in ('title', 'option'):
+            return m.group(0)
+        si, ta = html.escape(v['si']), html.escape(v['ta'])
+        if lang in ('si', 'ta'):
+            shown = si if lang == 'si' else ta
+            return f'>{m.group(1)}<span class="tx" data-en="{html.escape(html.unescape(m.group(2)))}" data-si="{si}" data-ta="{ta}">{shown}</span>{m.group(3)}<'
+        return f'>{m.group(1)}<span class="tx" data-si="{si}" data-ta="{ta}">{m.group(2)}</span>{m.group(3)}<'
+    return _TN.sub(rep, part)
+
+def _translate(content, rel):
+    if not _TXM or '<body' not in content:
+        return content
+    lang = rel.split('/')[0] if rel.split('/')[0] in ('si', 'ta') else 'en'
+    i = content.index('<body')
+    head, body = content[:i], content[i:]
+    parts = _SKIP.split(body)
+    body = ''.join(p if k % 2 else _tx_part(p, lang) for k, p in enumerate(parts))
+    return head + body
+
 def write(rel, content):
     if rel.endswith('.html'):
+        content = _translate(content, rel)
         content = _imgdims(content)
         PAGES[rel] = content
     p = os.path.join(OUT, rel)
