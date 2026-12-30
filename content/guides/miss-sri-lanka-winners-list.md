@@ -3,7 +3,7 @@ title: Miss Sri Lanka winners list: Miss Universe Sri Lanka by year
 subtitle: Every titleholder we could confirm in a news report, with their Miss Universe result
 description: Miss Sri Lanka winners list for Miss Universe, 2005 to 2026 plus 1955 and 1995, with results where reported and a news source.
 published: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 The current Miss Universe Sri Lanka is **[Nimhara Sasindi](/titleholders/nimhara-sasindi/)** (2026). She represented Sri Lanka at the 75th Miss Universe in Puerto Rico in November 2026, and Ada Derana did not report a placement for her. Before her came [Lihasha Lindsay-White](/titleholders/lihasha-lindsay-white/) (2025) and Melloney Dassanayake (2024).
@@ -77,6 +77,22 @@ We only list a year when we found a news report for it. These years are left out
 We update this list when new winners are reported. Have a news report for a missing year, or spotted a mistake? Send us a correction and we'll check it.
 
 You can read more about recent winners on our [titleholders page](/titleholders/).
+
+## Who is Miss Sri Lanka 2026?
+
+[Nimhara Sasindi](/titleholders/nimhara-sasindi/) is Miss Universe Sri Lanka 2026. Ada Derana called her "the 48th Miss Universe Sri Lanka". She competed at the 75th Miss Universe in Puerto Rico in November 2026.
+
+## Who is Miss Sri Lanka 2025?
+
+[Lihasha Lindsay-White](/titleholders/lihasha-lindsay-white/) was Miss Universe Sri Lanka 2025, the Sunday Observer reported. She competed at the 74th Miss Universe in Bangkok in November 2025.
+
+## Who is Miss Sri Lanka 2024?
+
+[Melloney Dassanayake](/titleholders/melloney-dassanayaka/) was Miss Universe Sri Lanka 2024, and represented Sri Lanka at Miss Universe 2024 (Daily Mirror). That year [Anudi Gunasekara](/titleholders/anudi-gunasekara/) also won Siyatha Miss World Sri Lanka 2024, a separate title.
+
+## Who was the first Miss Sri Lanka at Miss Universe to place?
+
+[Maureen Hingert](/titleholders/maureen-hingert/), crowned Miss Ceylon 1955. She finished second runner-up at Miss Universe 1955, and no Sri Lankan has done better since.
 
 ## Want to enter?
 

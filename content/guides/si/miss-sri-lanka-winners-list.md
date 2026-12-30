@@ -71,6 +71,22 @@
 
 මෑත ජයග්‍රාහකයින් ගැන තවත් අපේ [titleholders පිටුවෙන්](/titleholders/) කියවිය හැක.
 
+## Miss Sri Lanka 2026 කවුද?
+
+[Nimhara Sasindi](/titleholders/nimhara-sasindi/) තමයි Miss Universe Sri Lanka 2026. Ada Derana ඇයව හැඳින්වූයේ "48 වන Miss Universe Sri Lanka" ලෙස. ඇය 2026 නොවැම්බර් පෝටෝ රිකෝහි පැවති 75 වන Miss Universe හි තරග කළා.
+
+## Miss Sri Lanka 2025 කවුද?
+
+[Lihasha Lindsay-White](/titleholders/lihasha-lindsay-white/) Miss Universe Sri Lanka 2025 වුණා කියලා Sunday Observer වාර්තා කළා. ඇය 2025 නොවැම්බර් බැංකොක්හි පැවති 74 වන Miss Universe හි තරග කළා.
+
+## Miss Sri Lanka 2024 කවුද?
+
+[Melloney Dassanayake](/titleholders/melloney-dassanayaka/) Miss Universe Sri Lanka 2024 වූ අතර, Miss Universe 2024 හි ශ්‍රී ලංකාව නියෝජනය කළා (Daily Mirror). එම වසරේම [Anudi Gunasekara](/titleholders/anudi-gunasekara/) වෙනම title එකක් වන Siyatha Miss World Sri Lanka 2024 දිනුවා.
+
+## Miss Universe හි ස්ථානයක් ලැබූ පළමු ශ්‍රී ලාංකිකයා කවුද?
+
+Miss Ceylon 1955 ලෙස ඔටුනු පැළඳූ [Maureen Hingert](/titleholders/maureen-hingert/). ඇය Miss Universe 1955 හි දෙවන අනුශූරිය වුණා. එදා සිට කිසිම ශ්‍රී ලාංකිකයෙක් ඊට වඩා ඉහළට ඇවිත් නැහැ.
+
 ## ඉදිරිපත් වීමට කැමතිද?
 
 Miss Universe Sri Lanka call එකක් විවෘත වී අපට එය තහවුරු කළ හැකි වූ විට, අපි එය අපේ [opportunities පිටුවේ](/opportunities/) ලැයිස්තුගත කරනවා.
