@@ -1,0 +1,36 @@
+name: Post to Facebook Page
+
+on:
+  push:
+    branches: [main]
+    paths: ['ops/facebook/queue/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'   # retry anything still queued every 6 hours
+
+permissions:
+  contents: write
+
+concurrency:
+  group: facebook-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Post queued items
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 tools/fb_publish.py
+      - name: Save what was posted
+        run: |
+          git config user.name "Model Map bot"
+          git config user.email "modelmaplk@gmail.com"
+          git add -A ops/facebook
+          git diff --cached --quiet || (git commit -m "Facebook: mark queued posts as posted [skip ci]" && git pull --rebase origin main && git push)

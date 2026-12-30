@@ -53,4 +53,7 @@ The full story lives on the site; Facebook gets a short post that links to it.
 
 ## 6. Publishing (only when Rohan says "publish")
 Set `draft: false`, set `published`/`updated` to today, build, push. The story then appears at `/stories/<slug>/`, on the Stories page, on the Guides page and in the sitemap. Delete `src/img/og/stories-<slug>.jpg` first if the people changed, so the share image rebuilds.
-Then give Rohan the Facebook kit from `ops/facebook/<slug>.md`: the Sinhala caption, the English caption and the two image links. He posts or schedules it in Meta Business Suite. Only post after the story is live, so the link works.
+Then queue the Facebook post: create `ops/facebook/queue/<YYYY-MM-DD>-<slug>.json` with
+`{"message": "<the Sinhala caption from ops/facebook/<slug>.md>", "image": "https://modelmap.lk/img/fb/<slug>-si.jpg", "link": "https://modelmap.lk/stories/<slug>/"}`
+and push it in the same commit. The GitHub Action `.github/workflows/facebook.yml` waits for the site to deploy, posts it to the Model Map LK Page and moves the file to `ops/facebook/posted/`. Rohan does not post anything by hand.
+Other Facebook posts (new castings, new titleholders) use the same queue: one JSON file per post, Sinhala first, always with a modelmap.lk link.
