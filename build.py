@@ -87,6 +87,55 @@ def load_guides():
 
 GUIDES = load_guides()
 
+def load_stories():
+    out = []
+    d = os.path.join(ROOT, 'content/stories')
+    if not os.path.isdir(d):
+        return out
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.md'):
+            continue
+        raw = open(os.path.join(d, f), encoding='utf-8').read()
+        m = re.match(r'^---\n(.*?)\n---\n(.*)$', raw, re.S)
+        if not m:
+            sys.exit(f'content/stories/{f}: missing front matter block')
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+        for k in ('title', 'summary', 'description', 'published', 'updated'):
+            if not meta.get(k):
+                sys.exit(f'content/stories/{f}: missing {k}')
+        meta['slug'] = f[:-3]
+        meta['draft'] = meta.get('draft', '').lower() == 'true'
+        meta['people'] = [p.strip() for p in meta.get('people', '').split(',') if p.strip()]
+        meta['facts'] = [tuple(x.split('=', 1)) for x in meta.get('facts', '').split(' | ') if '=' in x]
+        meta['md'] = m.group(2)
+        meta['html'] = _story_html(m.group(2))
+        for _l in ('si', 'ta'):
+            _p = os.path.join(d, _l, f)
+            if os.path.exists(_p):
+                meta['html_' + _l] = _story_html(open(_p, encoding='utf-8').read())
+        out.append(meta)
+    out.sort(key=lambda x: x['published'], reverse=True)
+    return out
+
+def _story_html(md):
+    h = _tables(markdown.markdown(md, extensions=['tables', 'sane_lists']))
+    def tl(m):
+        items = re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
+        if items and all(re.match(r'<strong>[^<]*\d{4}[^<]*</strong>', i.strip()) for i in items):
+            li = ''.join('<li>' + re.sub(r'^\s*<strong>([^<]*)</strong>\s*[:\u2013\u2014-]?\s*', r'<span class="tly">\1</span><span class="tlt">', i.strip(), count=1) + '</span></li>' for i in items)
+            return '<ol class="sttl">' + li + '</ol>'
+        return m.group(0)
+    h = re.sub(r'<ul>(.*?)</ul>', tl, h, flags=re.S)
+    h = h.replace('<blockquote>', '<aside class="dyk">').replace('</blockquote>', '</aside>')
+    return h
+
+STORIES = load_stories()
+LIVE_STORIES = [x for x in STORIES if not x['draft']]
+
 # ---------- safety checks ----------
 def check():
     errs = []
@@ -143,7 +192,7 @@ def og_image(path):
         return f'{SITE}/img/og/{key}.jpg'
     return f'{SITE}/img/og/home.jpg'
 
-CRUMB = {'agencies': 'Directory', 'titleholders': 'Titleholders', 'guides': 'Guides', 'grooming': 'Grooming'}
+CRUMB = {'agencies': 'Directory', 'titleholders': 'Titleholders', 'guides': 'Guides', 'grooming': 'Grooming', 'stories': 'Stories'}
 def breadcrumbs(path, title):
     parts = [p for p in path.strip('/').split('/') if p]
     if len(parts) != 2 or parts[0] not in CRUMB: return None
@@ -213,13 +262,13 @@ def tabs(path):
     items = [('/', 'home', 'Home')] + [(h, *SHORT.get(h, (k, v))) for h, k, v in NAV]
     out = ''
     for h, k, v in items:
-        cur = (path == '/') if h == '/' else path.startswith(h)
+        cur = (path == '/') if h == '/' else (path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/'))))
         out += (f'<a href="{h}"{" aria-current=page" if cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{TAB_ICONS[h]}</svg>'
                 f'<span data-t="{k}">{v}</span></a>')
     return out
 
 def header(path):
-    links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) else ""}>{v}</a>' for h, k, v in NAV)
+    links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/'))) else ""}>{v}</a>' for h, k, v in NAV)
     return f'''<header class="band" style="padding-block:10px">
 <div class="wrap bar">
  <a class="logo" href="/" aria-label="Model Map LK home">Model Map<i>.</i></a>
@@ -265,7 +314,7 @@ FOOT = f'''<footer class="foot">
   <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
  </div>
  <div class="fcol"><b data-t="explore">Explore</b>
-  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
+  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/stories/" data-t="n6">Stories</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
   <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{CHANNEL}" target="_blank" rel="noopener" data-t="chf">WhatsApp channel</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
@@ -1045,24 +1094,7 @@ write('opportunities/index.html', page('/opportunities/', 'Open Pageant & Model 
 write('grooming/index.html', page('/grooming/', 'Skin, Hair & Grooming Tips for Models in Sri Lanka | Model Map LK',
       'Simple skin, hair, fitness and style habits for new models in Sri Lanka, for castings and shoots. General tips, not medical advice.', gr))
 
-# guides index
-gi = f'''<main>
-<section class="band phero" style="--bgimg:url(/img/bg/guides.jpg)">
-<div class="wrap">
- <div class="head"><div>{h1("sh", "Starting out")}<p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
- {steps_html()}
-</div>
-</section>
-<section class="band alt">
-<div class="wrap">
- <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
- {glist(GUIDES)}
-</div>
-</section>
-</main>
-'''
-write('guides/index.html', page('/guides/', 'How to Become a Model in Sri Lanka: Guides | Model Map LK',
-      'Free guides for new models in Sri Lanka: starting steps, modelling scam warning signs, digitals, portfolios, comp cards and castings.', gi))
+
 
 # guide pages
 for g in GUIDES:
@@ -1096,6 +1128,121 @@ for g in GUIDES:
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != '@context'},
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}]}
     write(f'guides/{g["slug"]}/index.html', page(f'/guides/{g["slug"]}/', f'{g["title"]} | Model Map LK', g['description'], body, ld))
+
+# ---------- Stories ----------
+CBYSLUG = {c['slug']: c for c in CROWNS}
+def story_people(x):
+    return [CBYSLUG[p] for p in x['people'] if p in CBYSLUG]
+
+def story_mins(x):
+    return max(2, round(len(re.findall(r'\w+', x['md'])) / 200 + 0.4))
+
+def story_art(x, big=False):
+    ppl = [c for c in story_people(x) if c.get('photo')][:4]
+    if x.get('cover'):
+        return f'<div class="start one"><img src="{e(x["cover"])}" alt="" loading="lazy"></div>'
+    if not ppl:
+        return '<div class="start none"><span>Model Map<i>.</i></span></div>'
+    pics = ''.join(f'<figure style="--i:{i}"><img src="{e(c["photo"])}" alt="{e(c["name"])}" loading="{"eager" if big else "lazy"}"><figcaption>{e(str(c["year"]))}</figcaption></figure>' for i, c in enumerate(ppl))
+    return f'<div class="start n{len(ppl)}">{pics}</div>'
+
+def story_card(x, big=False):
+    return (f'<a class="stc{" stbig" if big else ""}" href="/stories/{x["slug"]}/">{story_art(x)}'
+            f'<div class="stb"><span class="stm"><span data-t="stag">Story</span> · {story_mins(x)} <span data-t="minread">min read</span></span>'
+            f'<b>{e(x["title"])}</b><span class="sts">{e(x["summary"])}</span>'
+            f'<span class="gvmore"><span data-t="reads">Read story</span><span class="gvarr" aria-hidden="true">→</span></span></div></a>')
+
+def story_og(x):
+    """Builds a 1200x630 share image from the people in the story, once."""
+    out = os.path.join(ROOT, 'src', 'img', 'og', f'stories-{x["slug"]}.jpg')
+    ppl = [c for c in story_people(x) if c.get('photo')][:4]
+    if os.path.exists(out) or not ppl:
+        return
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return
+    W, H = 1200, 630
+    cv = Image.new('RGB', (W, H), '#120E0D')
+    n = len(ppl); w = W // n
+    for i, c in enumerate(ppl):
+        im = Image.open(os.path.join(ROOT, 'src', c['photo'].lstrip('/'))).convert('RGB')
+        im = ImageOps.fit(im, (w - 8, H), centering=(.5, .2))
+        cv.paste(im, (i * w + 4, 0))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cv.save(out, 'JPEG', quality=84)
+
+def story_page(x, path):
+    ppl = story_people(x)
+    facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in x['facts'])
+    factbox = f'<aside class="qf"><h2 data-t="qfacts">Quick facts</h2><dl>{facts}</dl></aside>' if facts else ''
+    pcards = ''.join(crown_card(c, 200 + i) for i, c in enumerate(ppl))
+    pband = (f'<section class="band alt"><div class="wrap"><div class="head"><div><h2 data-t="inthis">People in this story</h2></div></div>'
+             f'<div class="crowns">{pcards}</div></div></section>') if ppl else ''
+    others = [o for o in LIVE_STORIES if o['slug'] != x['slug']][:3]
+    more = (f'<section class="band"><div class="wrap"><div class="head"><div><h2 data-t="morest">More stories</h2></div></div>'
+            f'<div class="stgrid">{"".join(story_card(o) for o in others)}</div></div></section>') if others else ''
+    langs = ''.join(f'<div class="body story gb" data-gl="{_l}" lang="{_l}" hidden>{x["html_" + _l]}</div>' for _l in ('si', 'ta') if x.get('html_' + _l))
+    banner = '<div class="draftbar"><b>Draft preview</b> · not published and hidden from Google. Tell Claude "publish" to put it live.</div>' if x['draft'] else ''
+    return (f'<main>\n{banner}<section class="band sthero">\n <div class="wrap sthw">\n  <div class="sthtx">\n'
+            f'   <a class="crumb" href="/stories/" data-t="backst">\u2190 All stories</a>\n'
+            f'   <p class="eyebrow"><span data-t="stag">Story</span> · {story_mins(x)} <span data-t="minread">min read</span></p>\n'
+            f'   <h1>{e(x["title"])}</h1>\n   <p class="lede">{e(x["summary"])}</p>\n  </div>\n  {story_art(x, big=True)}\n </div>\n</section>\n'
+            f'<section class="band">\n<article class="article starticle">\n {factbox}\n'
+            f' <div class="body story gb" data-gl="en">{x["html"]}</div>{langs}\n'
+            f' <p class="note2"><span data-t="upd">Last updated</span>: {e(x["updated"])}</p>\n</article>\n</section>\n'
+            f'{pband}{more}\n</main>\n')
+
+for x in STORIES:
+    story_og(x)
+    path = f'/drafts/{x["slug"]}/' if x['draft'] else f'/stories/{x["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": x['title'], "description": x['description'],
+          "inLanguage": "en", "datePublished": x['published'], "dateModified": x['updated'],
+          "mainEntityOfPage": SITE + path, "image": og_image(f'/stories/{x["slug"]}/'),
+          "author": {"@type": "Organization", "name": "Model Map LK", "url": SITE + "/"},
+          "publisher": {"@type": "Organization", "name": "Model Map LK", "url": SITE + "/"},
+          "about": [{"@type": "Person", "name": c['name'], "url": f"{SITE}/titleholders/{c['slug']}/"} for c in story_people(x)]}
+    _sh = page(path, f'{x["title"]} | Model Map LK', x['description'], story_page(x, path), ld)
+    if x['draft']:
+        _sh = _sh.replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex, nofollow">', 1)
+    write(path.strip('/') + '/index.html', _sh)
+
+_feat = LIVE_STORIES[0] if LIVE_STORIES else None
+_stfirst = story_card(_feat, big=True) if _feat else '<p class="note2" data-t="soon">The first stories are on the way.</p>'
+_strest = ''.join(story_card(o) for o in LIVE_STORIES[1:])
+_wl = glist([g for g in GUIDES if 'winners' in g['slug'] or 'firsts' in g['slug']], feature=False)
+st_body = (f'<main>\n<section class="band sthero stix">\n <div class="wrap">\n  <p class="eyebrow" data-t="sey">Stories</p>\n'
+           f'  <h1 data-t="sh1">Stories from Sri Lankan modelling and pageants</h1>\n'
+           f'  <p class="lede" data-t="sl">The history behind the crowns, the winners who made headlines and the people who shaped the industry. Easy reads, every fact sourced.</p>\n'
+           f' </div>\n</section>\n<section class="band">\n <div class="wrap">\n  {_stfirst}\n  <div class="stgrid">{_strest}</div>\n </div>\n</section>\n'
+           f'<section class="band alt">\n <div class="wrap">\n  <div class="head"><div><h2 data-t="wlists">Winners lists</h2></div></div>\n  {_wl}\n </div>\n</section>\n</main>\n')
+_stld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Stories | Model Map LK", "url": SITE + "/stories/",
+         "hasPart": [{"@type": "Article", "headline": x['title'], "url": f"{SITE}/stories/{x['slug']}/"} for x in LIVE_STORIES]}
+write('stories/index.html', page('/stories/', 'Stories: Sri Lankan pageant history and winners | Model Map LK',
+      'Easy-to-read stories on Sri Lankan pageant history, winners and the modelling industry, with sources for every fact.', st_body, _stld))
+
+_stpromo = (f'<section class="band"><div class="wrap"><div class="head"><div><h2 data-t="sey">Stories</h2><p class="soft" data-t="sl">{e(T["en"]["sl"])}</p></div>'
+            f'<a class="btn pill" href="/stories/"><span data-t="allst">All stories</span><span class="arr" aria-hidden="true">→</span></a></div>'
+            f'<div class="stgrid">{"".join(story_card(o) for o in LIVE_STORIES[:3])}</div></div></section>') if LIVE_STORIES else ''
+# guides index
+gi = f'''<main>
+<section class="band phero" style="--bgimg:url(/img/bg/guides.jpg)">
+<div class="wrap">
+ <div class="head"><div>{h1("sh", "Starting out")}<p class="soft" data-t="ss">{e(T["en"]["ss"])}</p></div></div>
+ {steps_html()}
+</div>
+</section>
+<section class="band alt">
+<div class="wrap">
+ <div class="head"><div><h2 data-t="ah">Guides</h2><p class="soft" data-t="as">{e(T["en"]["as"])}</p></div></div>
+ {glist(GUIDES)}
+</div>
+</section>
+{_stpromo}
+</main>
+'''
+write('guides/index.html', page('/guides/', 'How to Become a Model in Sri Lanka: Guides | Model Map LK',
+      'Free guides for new models in Sri Lanka: starting steps, modelling scam warning signs, digitals, portfolios, comp cards and castings.', gi))
 
 # 404
 nf = '''<main><section class="band"><div class="wrap notlisted"><h1 style="font-size:clamp(34px,4.6vw,52px)">Page not found</h1>
@@ -1367,11 +1514,11 @@ for path, (rel, langs) in LOCAL.items():
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
+urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [('/stories/', today)] + [(f'/stories/{x["slug"]}/', x['updated']) for x in LIVE_STORIES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 _bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'meta-externalagent', 'CCBot']
-write('robots.txt', 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {x}\nAllow: /\n\n' for x in _bots) + f'Sitemap: {SITE}/sitemap.xml\n')
+write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /drafts/\n\n' + ''.join(f'User-agent: {x}\nAllow: /\n\n' for x in _bots) + f'Sitemap: {SITE}/sitemap.xml\n')
 def _l(d): return f"- [{d['name']}]({SITE}/agencies/{d['slug']}/): {d['description']}" + (f" Location: {d['contact']['address']}." if (d.get('contact') or {}).get('address') else '')
 _llms = f"""# Model Map LK
 
@@ -1400,7 +1547,7 @@ Contact: modelmaplk@gmail.com, +94 78 880 6575 (WhatsApp).
 """ + "\n".join(f"- [{c['name']}]({SITE}/titleholders/{c['slug']}/): {_tt(c)}" for c in sorted(CROWNS, key=lambda c: -int(c['year']))) + """
 
 ## Guides
-""" + "\n".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['description']}" for g in GUIDES) + "\n"
+""" + "\n".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['description']}" for g in GUIDES) + "\n" + (("\n## Stories\n" + "\n".join(f"- [{x['title']}]({SITE}/stories/{x['slug']}/): {x['description']}" for x in LIVE_STORIES) + "\n") if LIVE_STORIES else "")
 write('llms.txt', _llms)
 
 print(f'Built {len(urls) + 1} pages into site/ ({len(GUIDES)} guides, {len(LIST)} listings, {len(CROWNS)} titleholders)')
