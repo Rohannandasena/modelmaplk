@@ -42,5 +42,15 @@ Write `content/stories/si/<slug>.md` and `content/stories/ta/<slug>.md` (body on
 - Commit and push to `main`. Tick the topic in `ops/story-topics.md` with the date.
 - Report: story title, the preview link `https://modelmap.lk/drafts/<slug>/`, the people pictured, and any person who needs a photo (no photo in data). Never add photos yourself.
 
+## 5b. Facebook post kit (every story)
+The full story lives on the site; Facebook gets a short post that links to it.
+- Make the post images: `node tools/fb_post.js <slug> si` and `node tools/fb_post.js <slug>` (English). They are saved to `src/img/fb/<slug>-si.jpg` and `src/img/fb/<slug>.jpg` and go live at `https://modelmap.lk/img/fb/...` after the push.
+- Write `ops/facebook/<slug>.md` with two ready-to-paste captions:
+  - **Sinhala** (main post): a 1-line hook, 2–3 short lines with the most interesting facts, then `සම්පූර්ණ කතාව 👇` and the link `https://modelmap.lk/stories/<slug>/`.
+  - **English** (for English groups/comments): same shape, shorter.
+  - Up to 3 hashtags at the end, e.g. `#ModelMapLK #MissSriLanka #SriLanka`. No "I made/we made" wording, no clickbait, nothing a source doesn't support.
+- Check the images look right (title not cut, faces visible) before pushing.
+
 ## 6. Publishing (only when Rohan says "publish")
 Set `draft: false`, set `published`/`updated` to today, build, push. The story then appears at `/stories/<slug>/`, on the Stories page, on the Guides page and in the sitemap. Delete `src/img/og/stories-<slug>.jpg` first if the people changed, so the share image rebuilds.
+Then give Rohan the Facebook kit from `ops/facebook/<slug>.md`: the Sinhala caption, the English caption and the two image links. He posts or schedules it in Meta Business Suite. Only post after the story is live, so the link works.
