@@ -4,8 +4,7 @@ Each file in ops/facebook/queue/*.json looks like:
   {"message": "caption text", "image": "https://modelmap.lk/img/fb/x-si.jpg", "link": "https://modelmap.lk/stories/x/"}
 "image" is optional (then the link is posted as a link preview).
 
-Runs in GitHub Actions (.github/workflows/facebook.yml) with two repository secrets:
-  FB_PAGE_ID     the Page's ID
+Runs in GitHub Actions (.github/workflows/facebook.yml) with one repository secret:
   FB_PAGE_TOKEN  a long-lived Page access token with pages_manage_posts
 Posted items move to ops/facebook/posted/ with the Facebook post id added.
 """
@@ -38,6 +37,18 @@ def live(url, tries=12, wait=15):
     print(f'{url}: not confirmed online ({last}), posting anyway')
     return True
 
+def page_id(token):
+    request = urllib.request.Request(
+        GRAPH + '/me?fields=id',
+        headers={**UA, 'Authorization': 'Bearer ' + token},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as r:
+            return json.load(r)['id']
+    except (urllib.error.URLError, KeyError, TypeError, ValueError) as e:
+        code = f' ({e.code})' if isinstance(e, urllib.error.HTTPError) else ''
+        sys.exit(f'Facebook could not resolve FB_PAGE_TOKEN to a Page{code}.')
+
 def post(path, data):
     body = urllib.parse.urlencode(data).encode()
     try:
@@ -47,12 +58,13 @@ def post(path, data):
         sys.exit(f'Facebook said no: {e.code} {e.read().decode()[:400]}')
 
 def main():
-    page, token = os.environ.get('FB_PAGE_ID'), os.environ.get('FB_PAGE_TOKEN')
+    token = os.environ.get('FB_PAGE_TOKEN')
     items = sorted(glob.glob(os.path.join(Q, '*.json')))
     if not items:
         print('Nothing queued.'); return
-    if not page or not token:
-        print('FB_PAGE_ID / FB_PAGE_TOKEN secrets are not set yet; leaving the queue as it is.'); return
+    if not token:
+        print('FB_PAGE_TOKEN secret is not set yet; leaving the queue as it is.'); return
+    page = page_id(token)
     os.makedirs(DONE, exist_ok=True)
     for f in items:
         it = json.load(open(f, encoding='utf-8'))
