@@ -25,7 +25,6 @@ jobs:
           python-version: '3.12'
       - name: Post queued items
         env:
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python3 tools/fb_publish.py
       - name: Save what was posted
