@@ -1,30 +1,30 @@
 # Facebook kit: The history of Miss Sri Lanka
 
-Images:
-- Sinhala: https://modelmap.lk/img/fb/history-of-miss-sri-lanka-si.jpg
-- English: https://modelmap.lk/img/fb/history-of-miss-sri-lanka.jpg
-
-Link: https://modelmap.lk/stories/history-of-miss-sri-lanka/ (works after publish)
+Images: https://modelmap.lk/img/fb/history-of-miss-sri-lanka-si.jpg · https://modelmap.lk/img/fb/history-of-miss-sri-lanka.jpg
+Link: https://modelmap.lk/stories/history-of-miss-sri-lanka/
 
 ## Sinhala caption
 
-1955 දී තැබූ වාර්තාවක් අදටත් කිසිවෙකු බිඳ නැහැ 👑
+1955 දී ලංකාවේ තරුණියක් Miss Universe වේදිකාවේ ලෝකයේ තුන්වන තැනට ආවා 👑
 
-Miss Ceylon 1955, Maureen Hingert, Miss Universe හි ලෝකයේ තුන්වන ස්ථානයට පැමිණියා. පසුව ඇය හොලිවුඩ් චිත්‍රපටවලත් රඟපෑවා.
-2017 දී Christina Peiris Top 16 ට, 2018 දී Ornella Gunesekere Miss Congeniality දිනුවා. වසර හයක විරාමයකින් පසු 2024 දී title එක නැවත ආවා.
+ඊට පස්සේ වසර 70ක් ගියා. Title එකේ නම කීප වතාවක් වෙනස් වුණා. වසර හයක් කිසිම ශ්‍රී ලාංකිකයෙක් Miss Universe වෙත ගියේවත් නැහැ.
 
-Miss Ceylon 1953 සිට Nimhara Sasindi 2026 දක්වා සම්පූර්ණ කතාව 👇
+ඒත් ඇය තැබූ වාර්තාව අදටත් කිසිවෙකු බිඳලා නැහැ. ඇය කවුද? ඊළඟට ඒ වාර්තාවට ළඟින්ම ආවේ කවුද?
+
+සම්පූර්ණ කතාව කියවන්න 👇
 https://modelmap.lk/stories/history-of-miss-sri-lanka/
 
 #ModelMapLK #MissSriLanka #MissUniverseSriLanka
 
 ## English caption
 
-A Sri Lankan record from 1955 that nobody has beaten 👑
+In 1955 a young woman from Ceylon finished third in the world at Miss Universe 👑
 
-Maureen Hingert, Miss Ceylon 1955, finished third at Miss Universe and went on to Hollywood. Christina Peiris reached the Top 16 in 2017, Ornella Gunesekere won Miss Congeniality in 2018, and the title came back in 2024 after six quiet years.
+Seventy years later, the title has changed its name, gone missing for six years and come back.
 
-The full story, from Miss Ceylon 1953 to Nimhara Sasindi 👇
+Her record still stands. Who was she, and who came closest to beating it?
+
+Read the full story 👇
 https://modelmap.lk/stories/history-of-miss-sri-lanka/
 
 #ModelMapLK #MissSriLanka #MissUniverseSriLanka

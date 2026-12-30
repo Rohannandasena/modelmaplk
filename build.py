@@ -112,11 +112,17 @@ def load_stories():
         meta['people'] = [p.strip() for p in meta.get('people', '').split(',') if p.strip()]
         meta['facts'] = [tuple(x.split('=', 1)) for x in meta.get('facts', '').split(' | ') if '=' in x]
         meta['md'] = m.group(2)
+        _bad = [ch for ch in ('\u2014', '\u2013') if ch in raw]
+        if _bad:
+            sys.exit(f'content/stories/{f}: remove long dashes ({" ".join(_bad)}). Stories must read like a person wrote them: use a full stop or a comma instead.')
         meta['html'] = _story_html(m.group(2))
         for _l in ('si', 'ta'):
             _p = os.path.join(d, _l, f)
             if os.path.exists(_p):
-                meta['html_' + _l] = _story_html(open(_p, encoding='utf-8').read())
+                _t = open(_p, encoding='utf-8').read()
+                if '\u2014' in _t or '\u2013' in _t:
+                    sys.exit(f'content/stories/{_l}/{f}: remove long dashes. Use a full stop or a comma instead.')
+                meta['html_' + _l] = _story_html(_t)
         out.append(meta)
     out.sort(key=lambda x: x['published'], reverse=True)
     return out

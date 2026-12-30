@@ -6,7 +6,7 @@ published: 2026-12-30
 updated: 2026-12-30
 people: maureen-hingert, christina-peiris, melloney-dassanayaka, nimhara-sasindi
 facts: First Miss Ceylon=Manel Illangakoon, 1953 | Best Miss Universe result=2nd runner-up, 1955 | Longest gap=2018 to 2024 | Current titleholder=Nimhara Sasindi, 2026
-draft: true
+draft: false
 ---
 
 In 1955, a young woman from Ceylon walked onto the Miss Universe stage and finished third in the world. Seventy years later, no Sri Lankan has done better. This is the story of the title that started with her, changed its name several times, went quiet for six years and came back.

@@ -14,3 +14,15 @@ Tick a topic when its draft is written: `- [x] Topic (draft 2027-01-06)`. Add ne
 - [ ] What Beauty With a Purpose projects Sri Lankan queens chose
 - [ ] Pageant names explained: Miss Ceylon, Miss Sri Lanka, Siyatha, Facia and more
 - [ ] Sri Lankan titleholders who went on to acting and TV
+- [ ] Jacqueline Fernandez: the Miss Sri Lanka who became a Bollywood star
+- [ ] Why the Miss Universe Sri Lanka crown went missing for six years
+- [ ] Sri Lanka's best nights at Miss World
+- [ ] The Siyatha years: how Miss World Sri Lanka found a home on TV
+- [ ] Mrs Sri Lanka World: the pageant for married women, explained
+- [ ] From Jaffna to the runway: young models from outside Colombo
+- [ ] The night Sri Lanka won Miss Congeniality
+- [ ] What it takes to represent Sri Lanka abroad: the pageant calendar
+- [ ] Sri Lanka at Manhunt International
+- [ ] Mister Global and Sri Lanka's first delegates
+- [ ] Ten Sri Lankan pageant moments everyone should know
+- [ ] The biggest Sri Lankan pageant results of 2026
