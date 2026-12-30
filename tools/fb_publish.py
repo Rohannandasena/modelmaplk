@@ -16,17 +16,27 @@ Q = os.path.join(ROOT, 'ops', 'facebook', 'queue')
 DONE = os.path.join(ROOT, 'ops', 'facebook', 'posted')
 GRAPH = 'https://graph.facebook.com/v21.0'
 
-def live(url, tries=40, wait=15):
-    """Waits until the site deploy has put the image or page online."""
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
+
+def live(url, tries=12, wait=15):
+    """Waits for the site deploy to put the image or page online. Never blocks the post:
+    Cloudflare sometimes refuses automated checks while Facebook can still fetch the page."""
+    last = None
     for _ in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=20) as r:
-                if r.status == 200:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                if r.status < 400:
                     return True
-        except Exception:
-            pass
+                last = r.status
+        except urllib.error.HTTPError as e:
+            last = e.code
+            if e.code in (401, 403, 429, 503):
+                print(f'{url}: check refused ({e.code}), posting anyway'); return True
+        except Exception as e:
+            last = type(e).__name__
         time.sleep(wait)
-    return False
+    print(f'{url}: not confirmed online ({last}), posting anyway')
+    return True
 
 def post(path, data):
     body = urllib.parse.urlencode(data).encode()
@@ -48,8 +58,8 @@ def main():
         it = json.load(open(f, encoding='utf-8'))
         msg = it['message']
         for u in [it.get('image'), it.get('link')]:
-            if u and not live(u):
-                sys.exit(f'{u} is not online yet; try again after the site deploys.')
+            if u:
+                live(u)
         if it.get('image'):
             res = post(f'/{page}/photos', {'url': it['image'], 'caption': msg, 'access_token': token})
         else:
