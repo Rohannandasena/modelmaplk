@@ -1534,3 +1534,12 @@ a.org.spot .more{display:inline-flex;align-items:center;gap:8px;padding:10px 20p
  .qf dl{grid-template-columns:1fr 1fr;gap:10px 14px}
  .story p{font-size:17px}
 }
+/* FASHION SHOWS */
+.shart{display:grid;place-items:center;background:radial-gradient(120% 120% at 15% 10%,var(--b),var(--a) 70%)}
+.shart b{position:relative;font:600 clamp(40px,6vw,64px)/1 var(--ttl);color:#fff;letter-spacing:.02em}
+.shart.big b{font-size:clamp(64px,9vw,112px)}
+.shring{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.18);right:-18%;top:-30%}
+.shring.r2{width:45%;left:-12%;right:auto;top:auto;bottom:-22%;border-color:rgba(255,255,255,.12)}
+.shacts{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 6px}
+.shnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.shnote p{margin:0;color:var(--soft)}

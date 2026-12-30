@@ -500,5 +500,143 @@
    "facebook": "https://www.facebook.com/share/1CtnM3y1J3/",
    "instagram": "https://www.instagram.com/personal._records/"
   }
+ },
+ {
+  "name": "AMESH",
+  "type": "designer",
+  "city": "Sri Lanka",
+  "description": "Amesh Wijesekera's label. LVMH Prize semi-finalist in 2022, shown at Mercedes-Benz Fashion Week Sri Lanka 2026.",
+  "url": "https://ameshstudios.com/",
+  "source": "https://www.lvmhprize.com/en/amesh",
+  "color": "#1f3b2c",
+  "about": [
+   "AMESH is the label of designer Amesh Wijesekera, who studied at the Academy of Design in Colombo. The brand launched in 2019 and was a semi-finalist for the LVMH Prize in 2022, according to the LVMH Prize.",
+   "His collection was part of the grand finale of Mercedes-Benz Fashion Week Sri Lanka 2026, the Sunday Times reported.",
+   "Designers cast models for runway shows, lookbooks and campaigns. Follow the label on Instagram for model calls, or send a short message with your digitals and measurements."
+  ],
+  "contact": {
+   "website": "https://ameshstudios.com/",
+   "instagram": "https://www.instagram.com/amesh.wijesekera/"
+  },
+  "shows": [
+   "mercedes-benz-fashion-week-sri-lanka"
+  ],
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-30",
+  "news": [
+   {
+    "url": "https://www.lvmhprize.com/en/amesh",
+    "title": "LVMH Prize: Amesh, 2022 semi-finalist"
+   },
+   {
+    "url": "https://www.sundaytimes.lk/261018/magazine/flamboyance-and-flair-light-up-grand-finale-660961.html",
+    "title": "Sunday Times: MBFW 2026 grand finale"
+   }
+  ]
+ },
+ {
+  "name": "Charini Suriyage",
+  "type": "designer",
+  "city": "Colombo",
+  "description": "Designer wear label first launched at Colombo Fashion Week in 2009, also shown at London Fashion Week.",
+  "url": "https://www.instagram.com/charini_official/",
+  "source": "https://colombofashionweek.com/?p=479",
+  "color": "#3a1f2a",
+  "about": [
+   "Charini Suriyage launched her designer wear brand at Colombo Fashion Week in 2009. It has since shown at London Fashion Week and sells in Europe and Sri Lanka, according to Colombo Fashion Week. She also co-founded ZUDHORA, a retail store in Colombo.",
+   "Her work was part of the grand finale of Mercedes-Benz Fashion Week Sri Lanka 2026, the Sunday Times reported.",
+   "Designers cast models for runway shows, lookbooks and campaigns. Follow the label on Instagram for model calls, or send a short message with your digitals and measurements."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/charini_official/"
+  },
+  "shows": [
+   "colombo-fashion-week",
+   "mercedes-benz-fashion-week-sri-lanka"
+  ],
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-30",
+  "news": [
+   {
+    "url": "https://colombofashionweek.com/?p=479",
+    "title": "Colombo Fashion Week: Charini Suriyage"
+   },
+   {
+    "url": "https://www.sundaytimes.lk/261018/magazine/flamboyance-and-flair-light-up-grand-finale-660961.html",
+    "title": "Sunday Times: MBFW 2026 grand finale"
+   }
+  ]
+ },
+ {
+  "name": "Amilani Perera",
+  "type": "designer",
+  "city": "Sri Lanka",
+  "description": "Luxury womenswear label launched at Colombo Fashion Week in 2013, ready-to-wear and bespoke.",
+  "url": "http://www.amilaniperera.com",
+  "source": "https://ausfashioncouncil.com/directory-listing/amilani-perera/",
+  "color": "#2b2b3a",
+  "about": [
+   "Amilani Perera is a luxury womenswear label founded in Sri Lanka and launched at Colombo Fashion Week in 2013. It makes ready-to-wear and bespoke pieces, and works with UNFPA to involve survivors of gender-based violence in making its textiles and garments, according to the Australian Fashion Council.",
+   "The label was part of The Unlabelled Runway 2026 in Colombo, the Daily Mirror reported.",
+   "Designers cast models for runway shows, lookbooks and campaigns. Follow the label on Instagram for model calls, or send a short message with your digitals and measurements."
+  ],
+  "contact": {
+   "website": "http://www.amilaniperera.com",
+   "instagram": "http://www.instagram.com/amilani_perera",
+   "email": "hello@amilaniperera.com"
+  },
+  "shows": [
+   "colombo-fashion-week",
+   "the-unlabelled-runway"
+  ],
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-30",
+  "news": [
+   {
+    "url": "https://ausfashioncouncil.com/directory-listing/amilani-perera/",
+    "title": "Australian Fashion Council: Amilani Perera"
+   },
+   {
+    "url": "https://www.dailymirror.lk/business-news/The-Unlabelled-Runway-2026-brings-fashion-inclusion-and-purpose/273-352207",
+    "title": "Daily Mirror: The Unlabelled Runway 2026"
+   }
+  ]
+ },
+ {
+  "name": "House of INDI",
+  "type": "designer",
+  "city": "Sri Lanka",
+  "description": "Indi Yapa Abeywardena's womenswear house, launched at Colombo Fashion Week in 2011, using batik, beeralu and handloom.",
+  "url": "https://www.instagram.com/houseofindi.lk/",
+  "source": "https://colombofashionweek.com/?p=482",
+  "color": "#3a2a14",
+  "about": [
+   "House of INDI is led by designer Indi Yapa Abeywardena. Its signature label, INDI, launched at Colombo Fashion Week in 2011 and uses local crafts like batik, beeralu lace and handloom, according to Colombo Fashion Week.",
+   "Her work was part of the grand finale of Mercedes-Benz Fashion Week Sri Lanka 2026, the Sunday Times reported.",
+   "Designers cast models for runway shows, lookbooks and campaigns. Follow the label on Instagram for model calls, or send a short message with your digitals and measurements."
+  ],
+  "contact": {
+   "instagram": "https://www.instagram.com/houseofindi.lk/"
+  },
+  "shows": [
+   "colombo-fashion-week",
+   "mercedes-benz-fashion-week-sri-lanka"
+  ],
+  "checked": false,
+  "featured": false,
+  "added": "2026-12-30",
+  "news": [
+   {
+    "url": "https://colombofashionweek.com/?p=482",
+    "title": "Colombo Fashion Week: Indi Yapa Abeywardena"
+   },
+   {
+    "url": "https://www.sundaytimes.lk/261018/magazine/flamboyance-and-flair-light-up-grand-finale-660961.html",
+    "title": "Sunday Times: MBFW 2026 grand finale"
+   }
+  ]
  }
 ]

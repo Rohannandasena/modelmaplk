@@ -46,7 +46,7 @@ def jl(p): return json.loads(rd(p))
 T = jl('src/i18n.json')
 LIST = jl('data/listings.json')
 # Rohan's ranking first (rank 1, 2, ...), then everything else in file order
-TYPE_ORDER = {'agency': 0, 'academy': 1, 'photo': 2}
+TYPE_ORDER = {'agency': 0, 'academy': 1, 'photo': 2, 'designer': 3}
 LIST.sort(key=lambda d: (TYPE_ORDER.get(d['type'], 9), d.get('rank') or 9999))
 for _d in LIST:
     _d.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _d['name'].lower()).strip('-'))
@@ -54,7 +54,7 @@ CROWNS = jl('data/titleholders.json')
 for _c in CROWNS:
     _c.setdefault('slug', re.sub(r'[^a-z0-9]+', '-', _c.get('name', '').lower()).strip('-'))
 GROOM = jl('data/grooming.json')
-TYPE_EN = {'agency': 'Agency', 'academy': 'Academy', 'photo': 'Photographer'}
+TYPE_EN = {'agency': 'Agency', 'academy': 'Academy', 'photo': 'Photographer', 'designer': 'Designer'}
 
 # ---------- guides ----------
 def load_guides():
@@ -164,7 +164,7 @@ def check():
             if not d.get(k):
                 errs.append(f'listings.json #{i} ({d.get("name")}): missing "{k}"')
         if d.get('type') not in TYPE_EN:
-            errs.append(f'listings.json #{i}: type must be agency, academy or photo')
+            errs.append(f'listings.json #{i}: type must be agency, academy, photo or designer')
         if d.get('source') == 'personal' and not d.get('checked'):
             errs.append(f'listings.json #{i}: source "personal" is only for listings Rohan has checked himself')
         if d.get('source') and d['source'] != 'personal' and not d['source'].startswith('https://'):
@@ -198,7 +198,7 @@ def og_image(path):
         return f'{SITE}/img/og/{key}.jpg'
     return f'{SITE}/img/og/home.jpg'
 
-CRUMB = {'agencies': 'Directory', 'titleholders': 'Titleholders', 'guides': 'Guides', 'grooming': 'Grooming', 'stories': 'Stories'}
+CRUMB = {'agencies': 'Directory', 'titleholders': 'Titleholders', 'guides': 'Guides', 'grooming': 'Grooming', 'stories': 'Stories', 'fashion-shows': 'Fashion shows'}
 def breadcrumbs(path, title):
     parts = [p for p in path.strip('/').split('/') if p]
     if len(parts) != 2 or parts[0] not in CRUMB: return None
@@ -269,13 +269,13 @@ def tabs(path):
     items = [('/', 'home', 'Home')] + [(h, *SHORT.get(h, (k, v))) for h, k, v in NAV]
     out = ''
     for h, k, v in items:
-        cur = (path == '/') if h == '/' else (path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/'))))
+        cur = (path == '/') if h == '/' else (path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/', '/fashion-shows/'))))
         out += (f'<a href="{h}"{" aria-current=page" if cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{TAB_ICONS[h]}</svg>'
                 f'<span data-t="{k}">{v}</span></a>')
     return out
 
 def header(path):
-    links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/'))) else ""}>{v}</a>' for h, k, v in NAV)
+    links = ''.join(f'<a href="{h}" data-t="{k}"{" aria-current=page" if path.startswith(h) or (h == '/guides/' and path.startswith(('/stories/', '/drafts/', '/fashion-shows/'))) else ""}>{v}</a>' for h, k, v in NAV)
     return f'''<header class="band" style="padding-block:10px">
 <div class="wrap bar">
  <a class="logo" href="/" aria-label="Model Map LK home">Model Map<i>.</i></a>
@@ -321,7 +321,7 @@ FOOT = f'''<footer class="foot">
   <a class="btn pill cta" href="/agencies/#list"><span data-t="lb">List your agency</span><span class="arr" aria-hidden="true">↗</span></a>
  </div>
  <div class="fcol"><b data-t="explore">Explore</b>
-  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/stories/" data-t="n6">Stories</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
+  <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/stories/" data-t="n6">Stories</a><a href="/fashion-shows/" data-t="fsy2">Fashion shows</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
   <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{CHANNEL}" target="_blank" rel="noopener" data-t="chf">WhatsApp channel</a><a href="{FACEBOOK}" target="_blank" rel="noopener me">Facebook</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
@@ -784,7 +784,7 @@ write('index.html', page('/', 'Model Map LK: Modelling in Sri Lanka, Agencies & 
 cities = sorted({d['city'] for d in LIST})
 city_opts = '<option value="all" data-t="allc">All cities</option>' + ''.join(f'<option value="{e(c)}">{e(c)}</option>' for c in cities)
 _cnt = lambda k: len(LIST) if k == 'all' else sum(1 for d in LIST if d['type'] == k)
-chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"><span data-t="{k}">{e(T["en"][k])}</span><i class="cc">{_cnt(k)}</i></button>' for k in ['all', 'agency', 'academy', 'photo'])
+chips = ''.join(f'<button id="c-{k}" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}"><span data-t="{k}">{e(T["en"][k])}</span><i class="cc">{_cnt(k)}</i></button>' for k in ['all', 'agency', 'academy', 'photo', 'designer'])
 def spot_card(d):
     tags = ''.join(f'<span>{e(t)}</span>' for t in d.get('tags', []))
     return (f'<a class="org spot" href="/agencies/{d["slug"]}/" data-type="{d["type"]}" data-city="{e(d["city"])}" data-name="{e(d["name"].lower())}" data-desc="{e(d["description"].lower())}" data-checked="1" data-contact="1" data-rank="{d.get("rank") or 999}">'
@@ -794,7 +794,7 @@ def spot_card(d):
 
 def dir_groups():
     out = ''
-    for k, t, n in [('agency', 'gh_ag', 'Modelling agencies'), ('academy', 'gh_ac', 'Modelling academies'), ('photo', 'gh_ph', 'Photographers')]:
+    for k, t, n in [('agency', 'gh_ag', 'Modelling agencies'), ('academy', 'gh_ac', 'Modelling academies'), ('photo', 'gh_ph', 'Photographers'), ('designer', 'gh_de', 'Fashion designers who work with models')]:
         items = [d for d in LIST if d['type'] == k and not d.get('featured')]
         if not items:
             continue
@@ -834,7 +834,7 @@ ag = f'''<main>
    <input type="hidden" name="from_name" value="Model Map LK website">
    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
    <label><span data-t="fn">Business name</span><input id="f-name" name="business" required></label>
-   <label><span data-t="ft">Type</span><select id="f-type" name="type"><option>Agency</option><option>Academy</option><option>Photographer</option><option>Studio</option></select></label>
+   <label><span data-t="ft">Type</span><select id="f-type" name="type"><option>Agency</option><option>Academy</option><option>Photographer</option><option>Studio</option><option>Designer</option></select></label>
    <label><span data-t="fc">City</span><input id="f-city" name="city" required></label>
    <label><span data-t="fp">Phone or WhatsApp</span><input id="f-phone" name="phone" type="tel" required></label>
    <label><span data-t="fi">Instagram or Facebook</span><input id="f-social" name="social"></label>
@@ -1253,6 +1253,102 @@ _stld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "S
 write('stories/index.html', page('/stories/', 'Stories: Sri Lankan pageant history and winners | Model Map LK',
       'Easy-to-read stories on Sri Lankan pageant history, winners and the modelling industry, with sources for every fact.', st_body, _stld))
 
+# ---------- Fashion shows ----------
+def load_shows():
+    out = []
+    d = os.path.join(ROOT, 'content/shows')
+    if not os.path.isdir(d):
+        return out
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.md'):
+            continue
+        raw = open(os.path.join(d, f), encoding='utf-8').read()
+        m = re.match(r'^---\n(.*?)\n---\n(.*)$', raw, re.S)
+        if not m:
+            sys.exit(f'content/shows/{f}: missing front matter block')
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+        for k in ('title', 'summary', 'description', 'updated', 'short', 'month', 'casting'):
+            if not meta.get(k):
+                sys.exit(f'content/shows/{f}: missing {k}')
+        if '\u2014' in raw or '\u2013' in raw:
+            sys.exit(f'content/shows/{f}: remove long dashes. Use a full stop or a comma instead.')
+        meta['slug'] = f[:-3]
+        meta['facts'] = [tuple(x.split('=', 1)) for x in meta.get('facts', '').split(' | ') if '=' in x]
+        meta['colors'] = (meta.get('colors') or '#2a1418,#6a2030').split(',')
+        meta['md'] = m.group(2)
+        meta['html'] = _story_html(m.group(2))
+        for _l in ('si', 'ta'):
+            _p = os.path.join(d, _l, f)
+            if os.path.exists(_p):
+                _t = open(_p, encoding='utf-8').read()
+                if '\u2014' in _t or '\u2013' in _t:
+                    sys.exit(f'content/shows/{_l}/{f}: remove long dashes.')
+                meta['html_' + _l] = _story_html(_t)
+        out.append(meta)
+    order = {'colombo-fashion-week': 0, 'mercedes-benz-fashion-week-sri-lanka': 1, 'ccwe-fashion-week': 2}
+    out.sort(key=lambda x: (order.get(x['slug'], 9), x['title']))
+    return out
+
+SHOWS = load_shows()
+
+def show_art(x, big=False):
+    a, b = x['colors'][0].strip(), x['colors'][-1].strip()
+    return (f'<div class="start shart{" big" if big else ""}" style="--a:{e(a)};--b:{e(b)}" aria-hidden="true">'
+            f'<span class="shring"></span><span class="shring r2"></span><b>{e(x["short"])}</b></div>')
+
+def show_card(x):
+    return (f'<a class="stc" href="/fashion-shows/{x["slug"]}/">{show_art(x)}'
+            f'<div class="stb"><span class="stm"><span data-t="usual">Usually held</span>: {e(x["month"])}</span>'
+            f'<b>{e(x["title"])}</b><span class="sts">{e(x["summary"])}</span>'
+            f'<span class="gvmore"><span data-t="seesh">See the show</span><span class="gvarr" aria-hidden="true">→</span></span></div></a>')
+
+def show_page(x):
+    rows = [('Usually held', x['month'])] + list(x['facts']) + [('How models get in', x['casting'])]
+    facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    langs = ''.join(f'<div class="body story gb" data-gl="{_l}" lang="{_l}" hidden>{x["html_" + _l]}</div>' for _l in ('si', 'ta') if x.get('html_' + _l))
+    others = [o for o in SHOWS if o['slug'] != x['slug']][:3]
+    site_btn = (f'<a class="btn pill" href="{e(x["website"])}" target="_blank" rel="noopener"><span data-t="offsrc">Official page or news</span><span class="arr" aria-hidden="true">↗</span></a>') if x.get('website') else ''
+    return (f'<main>\n<section class="band sthero">\n <div class="wrap sthw">\n  <div class="sthtx">\n'
+            f'   <a class="crumb" href="/fashion-shows/" data-t="backfs">\u2190 All fashion shows</a>\n'
+            f'   <p class="eyebrow" data-t="fsy">Fashion show</p>\n'
+            f'   <h1>{e(x["title"])}</h1>\n   <p class="lede">{e(x["summary"])}</p>\n  </div>\n  {show_art(x, big=True)}\n </div>\n</section>\n'
+            f'<section class="band">\n<article class="article starticle">\n <aside class="qf"><h2 data-t="qfacts">Quick facts</h2><dl>{facts}</dl></aside>\n'
+            f' <div class="body story gb" data-gl="en">{x["html"]}</div>{langs}\n'
+            f' <div class="shacts"><a class="btn pill cta" href="/opportunities/"><span data-t="seecalls">See open casting calls</span><span class="arr" aria-hidden="true">→</span></a>{site_btn}</div>\n'
+            f' <p class="note2"><span data-t="upd">Last updated</span>: {e(x["updated"])}</p>\n</article>\n</section>\n'
+            f'<section class="band alt"><div class="wrap"><div class="head"><div><h2 data-t="morefs">More fashion shows</h2></div></div>'
+            f'<div class="stgrid">{"".join(show_card(o) for o in others)}</div></div></section>\n</main>\n')
+
+for x in SHOWS:
+    path = f'/fashion-shows/{x["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": x['title'], "description": x['description'],
+          "inLanguage": "en", "dateModified": x['updated'], "mainEntityOfPage": SITE + path,
+          "publisher": {"@type": "Organization", "name": "Model Map LK", "url": SITE + "/"}}
+    write(path.strip('/') + '/index.html', page(path, f'{x["title"]}: dates, designers and model castings | Model Map LK', x['description'], show_page(x), ld))
+
+_fsq = [(f'When is {x["title"]}?', e(f'{x["title"]} is usually held in {x["month"]}. {x["summary"]}')) for x in SHOWS]
+FSFAQ, FSLD = faq(_fsq, 'Fashion show dates')
+fs_body = (f'<main>\n<section class="band sthero stix">\n <div class="wrap">\n  <p class="eyebrow" data-t="fsy2">Fashion shows</p>\n'
+           f'  <h1 data-t="fsh1">Fashion shows in Sri Lanka</h1>\n'
+           f'  <p class="lede" data-t="fsl">The big runways, when they usually happen, who runs them and how models get picked. Every fact sourced.</p>\n'
+           f' </div>\n</section>\n<section class="band">\n <div class="wrap">\n  <div class="stgrid">{"".join(show_card(x) for x in SHOWS)}</div>\n'
+           f'  <div class="shnote"><p data-t="fsn">When a show opens a model casting, we list it on the Opportunities page.</p>'
+           f'<a class="btn pill cta" href="/opportunities/"><span data-t="seecalls">See open casting calls</span><span class="arr" aria-hidden="true">→</span></a></div>\n </div>\n</section>\n'
+           f'{FSFAQ}\n</main>\n')
+_fsld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Fashion shows in Sri Lanka", "url": SITE + "/fashion-shows/",
+         "hasPart": [{"@type": "Article", "headline": x['title'], "url": f"{SITE}/fashion-shows/{x['slug']}/"} for x in SHOWS]}] + ([{k: v for k, v in FSLD.items() if k != '@context'}] if isinstance(FSLD, dict) else [])}
+write('fashion-shows/index.html', page('/fashion-shows/', 'Fashion Shows in Sri Lanka: CFW, MBFW, Dates & Castings | Model Map LK',
+      'Fashion shows in Sri Lanka: Colombo Fashion Week, Mercedes-Benz Fashion Week Sri Lanka and more. When they happen, who runs them and how models get cast.', fs_body, _fsld))
+_fspromo = (f'<section class="band alt"><div class="wrap"><div class="head"><div><h2 data-t="fsy2">Fashion shows</h2><p class="soft" data-t="fsl">{e(T["en"]["fsl"])}</p></div>'
+            f'<a class="btn pill" href="/fashion-shows/"><span data-t="allfs">All fashion shows</span><span class="arr" aria-hidden="true">→</span></a></div>'
+            f'<div class="stgrid">{"".join(show_card(o) for o in SHOWS[:3])}</div></div></section>') if SHOWS else ''
+write('opportunities/index.html', page('/opportunities/', 'Open Pageant & Model Casting Calls in Sri Lanka | Model Map LK',
+      'Open pageant applications, auditions and model castings in Sri Lanka, plus the national pageant organisers to follow. Checked and removed when they close.', opp.replace('</main>', _fspromo + '\n</main>', 1)))
+
 _stpromo = (f'<section class="band"><div class="wrap"><div class="head"><div><h2 data-t="sey">Stories</h2><p class="soft" data-t="sl">{e(T["en"]["sl"])}</p></div>'
             f'<a class="btn pill" href="/stories/"><span data-t="allst">All stories</span><span class="arr" aria-hidden="true">→</span></a></div>'
             f'<div class="stgrid">{"".join(story_card(o) for o in LIVE_STORIES[:3])}</div></div></section>') if LIVE_STORIES else ''
@@ -1271,6 +1367,7 @@ gi = f'''<main>
 </div>
 </section>
 {_stpromo}
+{_fspromo}
 </main>
 '''
 write('guides/index.html', page('/guides/', 'How to Become a Model in Sri Lanka: Guides | Model Map LK',
@@ -1380,7 +1477,7 @@ def listing_page(d):
     is_ph = d['type'] == 'photo'
     rank = d.get('rank')
     same = [o for o in LIST if o['type'] == d['type'] and o is not d][:4]
-    kind = {'agency': 'agencies', 'academy': 'academies', 'photo': 'photographers'}[d['type']]
+    kind = {'agency': 'agencies', 'academy': 'academies', 'photo': 'photographers', 'designer': 'designers'}[d['type']]
     badges = ('<span class="badge">✓ <span data-t="ok">Checked</span></span>' if d.get('checked') else '')
     if rank:
         badges += f'<span class="badge rk">No. {rank} <span data-t="rk_{d["type"]}">in our {kind} list</span></span>'
@@ -1405,6 +1502,10 @@ def listing_page(d):
     if d.get('news'):
         news = '<h2 data-t="inthenews">Sources &amp; press</h2><ul class="news">' + ''.join(
             f'<li><a href="{e(n["url"])}" target="_blank" rel="noopener"><span>{e(n["title"])}</span><span aria-hidden="true">↗</span></a></li>' for n in d['news']) + '</ul>'
+    if d.get('shows'):
+        _sb = {x['slug']: x for x in SHOWS}
+        news += '<h2 data-t="shownat">Shown at</h2><ul class="news">' + ''.join(
+            f'<li><a href="/fashion-shows/{s}/"><span>{e(_sb[s]["title"])}</span><span aria-hidden="true">→</span></a></li>' for s in d['shows'] if s in _sb) + '</ul>'
     checks = ''.join(f'<li><span class="gck">{chk}</span><span>{e(x)}</span></li>' for x in CHECKS)
     body = f'''<main>
 <section class="band phero lphero" style="--bgimg:url(/img/bg/ambient.jpg)">
@@ -1546,7 +1647,7 @@ for path, (rel, langs) in LOCAL.items():
 
 # sitemap + robots
 today = datetime.date.today().isoformat()
-urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [('/stories/', today)] + [(f'/stories/{x["slug"]}/', x['updated']) for x in LIVE_STORIES] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
+urls = [('/', today), ('/about/', today), ('/opportunities/', today), ('/agencies/', today), ('/titleholders/', today), ('/grooming/', today), ('/guides/', today)] + [(f'/guides/{g["slug"]}/', g['updated']) for g in GUIDES] + [('/stories/', today)] + [(f'/stories/{x["slug"]}/', x['updated']) for x in LIVE_STORIES] + [('/fashion-shows/', today)] + [(f'/fashion-shows/{x["slug"]}/', x['updated']) for x in SHOWS] + [(f'/titleholders/{c["slug"]}/', today) for c in CROWNS] + [(f'/agencies/{d["slug"]}/', today) for d in LIST] + [(lurl(p, l), today) for p in LOCAL for l in ('si', 'ta')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 write('sitemap.xml', sm)
 _bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'meta-externalagent', 'CCBot']
@@ -1574,6 +1675,12 @@ Contact: modelmaplk@gmail.com, +94 76 999 3467 (WhatsApp).
 
 ## Photographers for models in Sri Lanka
 """ + "\n".join(_l(d) for d in _ofType('photo')) + """
+
+## Fashion designers who work with models in Sri Lanka
+""" + "\n".join(_l(d) for d in _ofType('designer')) + """
+
+## Fashion shows in Sri Lanka
+""" + "\n".join(f"- [{x['title']}]({SITE}/fashion-shows/{x['slug']}/): {x['summary']}" for x in SHOWS) + """
 
 ## Sri Lankan titleholders
 """ + "\n".join(f"- [{c['name']}]({SITE}/titleholders/{c['slug']}/): {_tt(c)}" for c in sorted(CROWNS, key=lambda c: -int(c['year']))) + """

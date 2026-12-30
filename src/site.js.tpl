@@ -52,7 +52,7 @@ const dir=$("#dir");
 if(dir){
  let type="all";
  const P=new URLSearchParams(location.search),h=location.hash.slice(1);
- if(["agency","academy","photo"].includes(h))type=h;
+ if(["agency","academy","photo","designer"].includes(h))type=h;
  if(P.get("q"))$("#dq").value=P.get("q");
  if(P.get("city")&&[...$("#city").options].some(o=>o.value===P.get("city")))$("#city").value=P.get("city");
   const orgs=$$(".org");
@@ -77,7 +77,7 @@ if(dir){
   dq.addEventListener("input",()=>{if(!dq.value)filter()});}
  ["#city","#fchk","#fcon","#fsort"].forEach(s=>$(s)?.addEventListener("change",()=>filter()));
  
- addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(["all","agency","academy","photo"].includes(k)){type=k;filter(false)}});
+ addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(["all","agency","academy","photo","designer"].includes(k)){type=k;filter(false)}});
  filter(false);
 }
 
