@@ -38,21 +38,43 @@ def live(url, tries=12, wait=15):
     print(f'{url}: not confirmed online ({last}), posting anyway')
     return True
 
-def post(path, data):
-    body = urllib.parse.urlencode(data).encode()
+def call(path, data=None):
+    """GET when data is None, else POST. Exits with Facebook's own error text on failure."""
+    req = urllib.request.Request(GRAPH + path, data=urllib.parse.urlencode(data).encode() if data is not None else None)
     try:
-        with urllib.request.urlopen(urllib.request.Request(GRAPH + path, data=body), timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        sys.exit(f'Facebook said no: {e.code} {e.read().decode()[:400]}')
+        sys.exit(f'Facebook said no ({path.split("?")[0]}): {e.code} {e.read().decode()[:500]}')
+
+def page_access(token, want_id=None):
+    """Works with either kind of key.
+    - System user / user key: lists the Pages it manages and uses Model Map LK's own Page key.
+    - Page key: /me is the Page itself."""
+    try:
+        pages = call('/me/accounts?' + urllib.parse.urlencode({'fields': 'id,name,access_token', 'access_token': token})).get('data', [])
+    except SystemExit:
+        pages = []
+    if pages:
+        pick = next((p for p in pages if want_id and p['id'] == want_id), None) \
+            or next((p for p in pages if 'model map' in p.get('name', '').lower()), None) or pages[0]
+        print(f"Posting as Page: {pick.get('name')} ({pick['id']})")
+        return pick['id'], pick['access_token']
+    me = call('/me?' + urllib.parse.urlencode({'fields': 'id,name', 'access_token': token}))
+    print(f"Posting with a Page key: {me.get('name')} ({me['id']})")
+    return me['id'], token
+
+def post(path, data):
+    return call(path, data)
 
 def main():
     page, token = os.environ.get('FB_PAGE_ID'), os.environ.get('FB_PAGE_TOKEN')
     items = sorted(glob.glob(os.path.join(Q, '*.json')))
     if not items:
         print('Nothing queued.'); return
-    if not page or not token:
-        print('FB_PAGE_ID / FB_PAGE_TOKEN secrets are not set yet; leaving the queue as it is.'); return
+    if not token:
+        print('FB_PAGE_TOKEN secret is not set yet; leaving the queue as it is.'); return
+    page, token = page_access(token, page)
     os.makedirs(DONE, exist_ok=True)
     for f in items:
         it = json.load(open(f, encoding='utf-8'))
