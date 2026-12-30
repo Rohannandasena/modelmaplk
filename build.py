@@ -290,9 +290,9 @@ def header(path):
 </aside>
 '''
 
-PHONE_DISPLAY = '+94 78 880 6575'
-PHONE_TEL = '+94788806575'
-WA = 'https://wa.me/94788806575'
+PHONE_DISPLAY = '+94 76 999 3467'
+PHONE_TEL = '+94769993467'
+WA = 'https://wa.me/94769993467'
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.1 1.6 2.5 2.9 4.2 3.7.5.2 1 .4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.1-.5 1.4-1 .2-.4.2-.8.1-1.2l-.4-.3z"/></svg>'
 TEL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
 
@@ -702,7 +702,7 @@ home += f'''<section class="band" id="titles">
 </main>
 '''
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Model Map LK", "logo": SITE + "/img/brand/icon-512.png", "alternateName": ["ModelMap LK", "modelmap.lk"],
-       "url": SITE + "/", "email": "modelmaplk@gmail.com", "telephone": "+94788806575",
+       "url": SITE + "/", "email": "modelmaplk@gmail.com", "telephone": "+94769993467",
        "description": "Model Map LK is a free, independent guide and directory for modelling in Sri Lanka. It lists modelling agencies, academies and photographers, profiles Sri Lankan pageant titleholders, and publishes beginner guides in English, Sinhala and Tamil.",
        "areaServed": {"@type": "Country", "name": "Sri Lanka"}, "foundingDate": "2026", "knowsLanguage": ["en", "si", "ta"]}
 ld_home = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "Model Map LK", "url": SITE + "/",
@@ -721,7 +721,7 @@ about = f'''<main>
  <h2>Our guides</h2>
  <p>Our guides are written for beginners and checked against public sources. They never give body or diet targets, and we never accuse a named business of being a scam.</p>
  <h2>Contact</h2>
- <p>Email <a href="mailto:modelmaplk@gmail.com">modelmaplk@gmail.com</a> or WhatsApp <a href="{WA}" target="_blank" rel="noopener">+94 78 880 6575</a>. Businesses can <a href="/agencies/#list">list or update a profile</a> for free.</p>
+ <p>Email <a href="mailto:modelmaplk@gmail.com">modelmaplk@gmail.com</a> or WhatsApp <a href="{WA}" target="_blank" rel="noopener">+94 76 999 3467</a>. Businesses can <a href="/agencies/#list">list or update a profile</a> for free.</p>
 </div>
 </section>
 </main>
@@ -1524,7 +1524,7 @@ _llms = f"""# Model Map LK
 
 > Model Map LK ({SITE}) is a free, independent guide and directory for modelling in Sri Lanka, in English, Sinhala and Tamil. It lists modelling agencies, modelling academies and photographers, Sri Lankan pageant titleholders, open pageant and casting calls, and beginner guides on how to become a model in Sri Lanka.
 
-Contact: modelmaplk@gmail.com, +94 78 880 6575 (WhatsApp).
+Contact: modelmaplk@gmail.com, +94 76 999 3467 (WhatsApp).
 
 ## Main pages
 - [Modelling agencies, academies and photographers in Sri Lanka]({SITE}/agencies/)
