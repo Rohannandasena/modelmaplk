@@ -54,3 +54,4 @@ Mrs. World is for married women. When a Mrs. Sri Lanka World call is open and we
 - [Miss World Sri Lanka winners list](/guides/miss-world-sri-lanka-winners-list/)
 - [Mr Sri Lanka winners list](/guides/mr-sri-lanka-winners-list/)
 - [All Sri Lankan titleholders](/titleholders/)
+- [Sri Lanka pageant firsts and records](/guides/sri-lanka-pageant-firsts/)

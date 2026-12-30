@@ -476,7 +476,7 @@ GART = [
 ]
 GDEF = ('', '#3d1424', '#8e1230', '<path d="M32 10l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>')
 
-COVER = {'mrs-sri-lanka-winners': 'winners-mrs', 'miss-sri-lanka-winners': 'winners-miss-universe', 'miss-world-sri-lanka-winners': 'winners-miss-world', 'mr-sri-lanka-winners': 'winners-mr', 'male-modelling': 'male', 'scam': 'scam', 'digital': 'digitals', 'portfolio': 'portfolio', 'comp-card': 'comp-card', 'casting': 'casting', 'become': 'become'}
+COVER = {'pageant-firsts': 'firsts', 'mrs-sri-lanka-winners': 'winners-mrs', 'miss-sri-lanka-winners': 'winners-miss-universe', 'miss-world-sri-lanka-winners': 'winners-miss-world', 'mr-sri-lanka-winners': 'winners-mr', 'male-modelling': 'male', 'scam': 'scam', 'digital': 'digitals', 'portfolio': 'portfolio', 'comp-card': 'comp-card', 'casting': 'casting', 'become': 'become'}
 STEP_COVER = ['types', 'digitals', 'portfolio', 'comp-card', 'agencies', 'casting']
 
 def gcover(g):
@@ -1090,6 +1090,11 @@ for g in GUIDES:
           "inLanguage": "en", "datePublished": g['published'], "dateModified": g['updated'],
           "mainEntityOfPage": f"{SITE}/guides/{g['slug']}/",
           "publisher": {"@type": "Organization", "name": "Model Map LK", "url": SITE + "/"}}
+    _qa = [(q.strip(), re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', a).replace('**', '').strip())
+           for q, a in re.findall(r'^##+ ([^\n]+\?)\n\n([^\n]+)', g['md'], re.M)]
+    if len(_qa) >= 2:
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != '@context'},
+              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]}]}
     write(f'guides/{g["slug"]}/index.html', page(f'/guides/{g["slug"]}/', f'{g["title"]} | Model Map LK', g['description'], body, ld))
 
 # 404

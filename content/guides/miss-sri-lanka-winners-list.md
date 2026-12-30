@@ -91,3 +91,4 @@ When a Miss Universe Sri Lanka call is open and we can confirm it, we list it on
 - [How to become a model in Sri Lanka](/guides/how-to-become-a-model-in-sri-lanka/)
 - [How to spot a modelling scam](/guides/modelling-scams-sri-lanka/)
 - [Mrs Sri Lanka winners list](/guides/mrs-sri-lanka-winners-list/)
+- [Sri Lanka pageant firsts and records](/guides/sri-lanka-pageant-firsts/)

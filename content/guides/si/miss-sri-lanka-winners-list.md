@@ -84,3 +84,4 @@ Miss Universe Sri Lanka call එකක් විවෘත වී අපට එ�
 - [ශ්‍රී ලංකාවේ model කෙනෙක් වෙන්නේ කොහොමද](/guides/how-to-become-a-model-in-sri-lanka/)
 - [Modelling වංචාවක් හඳුනාගන්නේ කොහොමද](/guides/modelling-scams-sri-lanka/)
 - [Mrs Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mrs-sri-lanka-winners-list/)
+- [ශ්‍රී ලංකා pageant පළමුවැන්නන් සහ වාර්තා](/guides/sri-lanka-pageant-firsts/)

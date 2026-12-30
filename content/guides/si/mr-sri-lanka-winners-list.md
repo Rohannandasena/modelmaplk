@@ -104,3 +104,4 @@ Sajith Bulathsinghala ද Man of the Globe 2024 දිනුවා (Daily FT). �
 - [ශ්‍රී ලංකාවේ male model කෙනෙක් වෙන්නේ කොහොමද](/guides/male-modelling-sri-lanka/)
 - [Agencies සහ academies බලන්න](/agencies/)
 - [Mrs Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mrs-sri-lanka-winners-list/)
+- [ශ්‍රී ලංකා pageant පළමුවැන්නන් සහ වාර්තා](/guides/sri-lanka-pageant-firsts/)

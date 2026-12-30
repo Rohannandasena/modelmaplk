@@ -160,6 +160,7 @@ def fan(name, c1, c2, items, label):
 def winners_mu(): fan('winners-miss-universe', '#1a2236', '#3d5a8e', [('nimhara-sasindi', '2026'), ('lihasha-lindsay-white', '2025')], 'Miss Universe Sri Lanka')
 def winners_mw(): fan('winners-miss-world', '#12241b', '#2e6b4c', [('shwetha-liyanaduwa', '2026'), ('prathibha-liyanaarachchi', '2025'), ('anudi-gunasekara', '2024')], 'Miss World Sri Lanka')
 def winners_mrs(): fan('winners-mrs', '#2a1410', '#8a4a2f', [('nishadi-ekanayake', '2026'), ('sabina-yousaf', '2025')], 'Mrs. Sri Lanka World')
+def firsts(): fan('firsts', '#1a1414', '#6a2a1a', [('maureen-hingert', '1955'), ('christina-peiris', '2017'), ('megha-sooriyaarachchi', '2024'), ('shane-wijesooriya', '2026')], 'Sri Lanka pageant firsts')
 def winners_mr(): fan('winners-mr', '#2a1f10', '#8a6326', [('akesh-munasinghe', 'Mr. Sri Lanka'), ('shane-wijesooriya', 'Mister International'), ('shenal-adithya', 'Mister Global'), ('megha-sooriyaarachchi', 'Mr. World')], 'Mr Sri Lanka titleholders')
 def male():
     c = bg('#241216', '#7a1a30', T('shane-wijesooriya'), blur=50, op=.3)
@@ -171,6 +172,6 @@ def male():
 
 import sys
 ALL = {'types': types, 'digitals': digitals, 'portfolio': portfolio, 'comp-card': compcard, 'casting': casting, 'become': become, 'scam': scam, 'agencies': agencies,
-       'winners-miss-universe': winners_mu, 'winners-miss-world': winners_mw, 'winners-mr': winners_mr, 'winners-mrs': winners_mrs, 'male': male}
+       'winners-miss-universe': winners_mu, 'winners-miss-world': winners_mw, 'winners-mr': winners_mr, 'winners-mrs': winners_mrs, 'firsts': firsts, 'male': male}
 for k in (sys.argv[1:] or ALL):
     ALL[k]()

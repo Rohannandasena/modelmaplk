@@ -46,3 +46,4 @@ Mrs. World විවාහක කාන්තාවන් සඳහායි. Mr
 - [Miss World Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/miss-world-sri-lanka-winners-list/)
 - [Mr Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mr-sri-lanka-winners-list/)
 - [සියලුම ශ්‍රී ලාංකික titleholders](/titleholders/)
+- [ශ්‍රී ලංකා pageant පළමුවැන්නන් සහ වාර්තා](/guides/sri-lanka-pageant-firsts/)

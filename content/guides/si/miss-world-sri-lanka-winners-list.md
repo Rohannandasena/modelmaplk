@@ -68,3 +68,4 @@
 - [ශ්‍රී ලංකාවේ model කෙනෙක් වෙන්නේ කොහොමද](/guides/how-to-become-a-model-in-sri-lanka/)
 - [සියලුම ශ්‍රී ලාංකික titleholders](/titleholders/)
 - [Mrs Sri Lanka ජයග්‍රාහකයින්ගේ ලැයිස්තුව](/guides/mrs-sri-lanka-winners-list/)
+- [ශ්‍රී ලංකා pageant පළමුවැන්නන් සහ වාර්තා](/guides/sri-lanka-pageant-firsts/)

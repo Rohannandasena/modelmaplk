@@ -75,3 +75,4 @@ We update this page when a new winner is reported in the news. If you spot a mis
 - [How to become a model in Sri Lanka](/guides/how-to-become-a-model-in-sri-lanka/)
 - [All Sri Lankan titleholders](/titleholders/)
 - [Mrs Sri Lanka winners list](/guides/mrs-sri-lanka-winners-list/)
+- [Sri Lanka pageant firsts and records](/guides/sri-lanka-pageant-firsts/)

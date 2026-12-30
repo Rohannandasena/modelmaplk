@@ -46,3 +46,4 @@ Mrs. World திருமணமான பெண்களுக்கானத�
 - [Miss World Sri Lanka வெற்றியாளர் பட்டியல்](/guides/miss-world-sri-lanka-winners-list/)
 - [Mr Sri Lanka வெற்றியாளர் பட்டியல்](/guides/mr-sri-lanka-winners-list/)
 - [அனைத்து இலங்கைப் பட்டதாரிகள்](/titleholders/)
+- [இலங்கை அழகிப் போட்டி முதல்களும் சாதனைகளும்](/guides/sri-lanka-pageant-firsts/)

@@ -68,3 +68,4 @@
 - [இலங்கையில் மாடல் ஆவது எப்படி](/guides/how-to-become-a-model-in-sri-lanka/)
 - [அனைத்து இலங்கைப் பட்டதாரிகள்](/titleholders/)
 - [Mrs Sri Lanka வெற்றியாளர் பட்டியல்](/guides/mrs-sri-lanka-winners-list/)
+- [இலங்கை அழகிப் போட்டி முதல்களும் சாதனைகளும்](/guides/sri-lanka-pageant-firsts/)

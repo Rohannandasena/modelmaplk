@@ -84,3 +84,4 @@ Miss Universe Sri Lanka அழைப்பு திறந்து, அதை �
 - [இலங்கையில் மாடல் ஆவது எப்படி](/guides/how-to-become-a-model-in-sri-lanka/)
 - [மாடலிங் மோசடியை அடையாளம் காண்பது எப்படி](/guides/modelling-scams-sri-lanka/)
 - [Mrs Sri Lanka வெற்றியாளர் பட்டியல்](/guides/mrs-sri-lanka-winners-list/)
+- [இலங்கை அழகிப் போட்டி முதல்களும் சாதனைகளும்](/guides/sri-lanka-pageant-firsts/)
