@@ -256,6 +256,7 @@ TAB_ICONS = {
 }
 
 CHANNEL = 'https://whatsapp.com/channel/0029VbAAZJHIiRomJcusM60b'
+FACEBOOK = 'https://www.facebook.com/profile.php?id=61597897576479'
 BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 def tabs(path):
     SHORT = {'/opportunities/': ('tb5', 'Calls'), '/titleholders/': ('tb2', 'Titles')}
@@ -317,7 +318,7 @@ FOOT = f'''<footer class="foot">
   <a href="/agencies/" data-t="n1">Agencies</a><a href="/titleholders/" data-t="n2">Titleholders</a><a href="/grooming/" data-t="n3">Grooming</a><a href="/guides/" data-t="n4">Guides</a><a href="/stories/" data-t="n6">Stories</a><a href="/opportunities/" data-t="n5">Opportunities</a><a href="/about/" data-t="abt">About</a>
  </div>
  <div class="fcol"><b data-t="cth">Contact</b>
-  <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{CHANNEL}" target="_blank" rel="noopener" data-t="chf">WhatsApp channel</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
+  <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{CHANNEL}" target="_blank" rel="noopener" data-t="chf">WhatsApp channel</a><a href="{FACEBOOK}" target="_blank" rel="noopener me">Facebook</a><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="/agencies/#list" data-t="lb">List your business</a>
  </div>
  <div class="fcol"><b data-t="n4">Guides</b>
   <a href="/guides/how-to-become-a-model-in-sri-lanka/">How to become a model</a><a href="/guides/modelling-scams-sri-lanka/">Spot a modelling scam</a><a href="/guides/how-to-make-a-comp-card/">Make a comp card</a>
@@ -704,7 +705,8 @@ home += f'''<section class="band" id="titles">
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Model Map LK", "logo": SITE + "/img/brand/icon-512.png", "alternateName": ["ModelMap LK", "modelmap.lk"],
        "url": SITE + "/", "email": "modelmaplk@gmail.com", "telephone": "+94769993467",
        "description": "Model Map LK is a free, independent guide and directory for modelling in Sri Lanka. It lists modelling agencies, academies and photographers, profiles Sri Lankan pageant titleholders, and publishes beginner guides in English, Sinhala and Tamil.",
-       "areaServed": {"@type": "Country", "name": "Sri Lanka"}, "foundingDate": "2026", "knowsLanguage": ["en", "si", "ta"]}
+       "areaServed": {"@type": "Country", "name": "Sri Lanka"}, "foundingDate": "2026", "knowsLanguage": ["en", "si", "ta"],
+       "sameAs": [FACEBOOK, CHANNEL]}
 ld_home = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "Model Map LK", "url": SITE + "/",
            "description": "A free guide and directory for modelling in Sri Lanka.", "publisher": {"@id": SITE + "/#org"}, "inLanguage": ["en", "si", "ta"],
            "potentialAction": {"@type": "SearchAction", "target": SITE + "/agencies/?q={search_term_string}", "query-input": "required name=search_term_string"}}]}
