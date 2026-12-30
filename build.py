@@ -381,6 +381,8 @@ def _tl(x, l):
 
 _PATS = [
     (r'Who is (.+)\?', '{0} කවුද?', '{0} யார்?'),
+    (r'How old is (.+)\?', '{0} ගේ වයස කීයද?', '{0} இன் வயது என்ன?'),
+    (r'How tall is (.+)\?', '{0} ගේ උස කීයද?', '{0} எவ்வளவு உயரம்?'),
     (r'is (.+? \d{{4}})\.', '{0} යි.', '{0} ஆவார்.'),
     (r'Also written as (.+)', 'මෙලෙසද ලියනවා: {0}', 'இப்படியும் எழுதப்படும்: {0}'),
     (r'About (.+)', '{0} ගැන', '{0} பற்றி'),
@@ -392,7 +394,18 @@ _PATS = [
 _PATS = [(re.compile(p.replace('{{', '{').replace('}}', '}') + '$'), a, b) for p, a, b in _PATS]
 _NOTE = re.compile(r'(.+?) is (.+? \d{4})\. (.+)$')
 
+_AGEQ = re.compile(r'(.+?) was (.+), according to (.+)\.$')
+_HTQ = re.compile(r'(.+?) is (.+) tall, according to (.+)\.$')
+
 def _tx_pat(t):
+    m = _AGEQ.match(t)
+    if m and (m.group(2) in TXC):
+        n, a, o = m.groups()
+        return {'si': f'{o} වාර්තා කළ පරිදි {n} ගේ වයස {_tl(a, "si")}.', 'ta': f'{o} தகவலின்படி {n} வயது {_tl(a, "ta")}.'}
+    m = _HTQ.match(t)
+    if m:
+        n, h, o = m.groups()
+        return {'si': f'{o} වාර්තා කළ පරිදි {n} ගේ උස {h}.', 'ta': f'{o} தகவலின்படி {n} உயரம் {h}.'}
     m = _NOTE.match(t)
     if m:
         n, ti, no = m.groups()
@@ -886,6 +899,17 @@ def _winlist(c):
 IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>'
 for i, c in enumerate(CROWNS):
     srcs = [c['source']] + c.get('more_sources', [])
+    _xf, _xq = [], []
+    for _k, _lab in (('born', 'Born'), ('died', 'Died'), ('age', 'Age'), ('height', 'Height')):
+        if c.get(_k):
+            _xf.append([_lab, c[_k][0]])
+            if c[_k][2] not in srcs: srcs.append(c[_k][2])
+    if c.get('age'):
+        _xq.append([f'How old is {c["name"]}?', f'{c["name"]} was {c["age"][0]}, according to {c["age"][1]}.'])
+    if c.get('born'):
+        _xq.append([f'How old was {c["name"]}?', f'{c["name"]} was born on {c["born"][0].replace(", ", " in ")} and died in {c["died"][0]}, according to {c["born"][1]}.'])
+    if c.get('height'):
+        _xq.append([f'How tall is {c["name"]}?', f'{c["name"]} is {c["height"][0]} tall, according to {c["height"][1]}.'])
     from urllib.parse import urlparse
     src_html = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(urlparse(u).netloc.replace("www.", ""))} ↗</a></li>' for u in srcs)
     cred = f'<p class="cred">Photo: {e(c["credit"])}</p>' if c.get('credit') else ''
@@ -896,11 +920,11 @@ for i, c in enumerate(CROWNS):
     about_html = ''.join(f'<p class="pfabout">{e(p)}</p>' for p in paras if p)
     aka = f'<p class="pfaka">Also written as {", ".join(e(a) for a in c["alt_names"][:2])}</p>' if c.get('alt_names') else ''
     igb = f'<a class="pfig" href="{e(c["instagram"])}" target="_blank" rel="noopener">{IG}<span>Instagram</span></a>' if c.get('instagram') else ''
-    facts = c.get('facts') or [['Title', _tt(c)], ['Highlight', c.get('note', '')]]
+    facts = list(c.get('facts') or [['Title', _tt(c)], ['Highlight', c.get('note', '')]]) + _xf
     facts_html = ''.join(f'<div class="pff"><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in facts if v)
     wl = _winlist(c)
     wl_html = (f'<a class="pfwl" href="/guides/{wl[0]}/"><span class="pfwlk">The full list</span><b>{e(wl[1])}</b><span class="pfwlm">Every winner by year, with a news source <i>→</i></span></a>') if wl else ''
-    fq = c.get('faq') or [[f'Who is {c["name"]}?', f'{c["name"]} is {_tt(c)}. {c.get("note", "")}'.strip()]]
+    fq = list(c.get('faq') or [[f'Who is {c["name"]}?', f'{c["name"]} is {_tt(c)}. {c.get("note", "")}'.strip()]]) + _xq
     FQH, FQLD = faq([(q, e(a)) for q, a in fq], f'About {c["name"]}')
     body = f'''<main>
 <section class="band dark pf">
