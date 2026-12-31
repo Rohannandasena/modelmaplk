@@ -9,10 +9,10 @@ Status: `use` = share stories here, `later` = fine but use less often, `skip` = 
 | Model Shoot | (search name in share box) | use | 2026-12-30 (history-of-miss-sri-lanka) |
 | PHOTOGRAPHY AND MODELS (P.V.T) Ltd | (search name in share box) | use | 2026-12-30 (history-of-miss-sri-lanka) |
 | Trending Fashions Sri Lanka | https://www.facebook.com/groups/2847562292002290/ | use | 2026-12-30 (history-of-miss-sri-lanka) |
-| Creative Photographers Sri Lanka | https://www.facebook.com/groups/creativephotographerslk/ | use | |
-| FASHION HOUSE | https://www.facebook.com/groups/1604789986462660/ | use | |
-| Fashion | https://www.facebook.com/groups/1987790408035291/ | use | |
-| Women fashion | https://www.facebook.com/groups/493746292217823/ | use | |
+| Creative Photographers Sri Lanka | https://www.facebook.com/groups/creativephotographerslk/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
+| FASHION HOUSE | https://www.facebook.com/groups/1604789986462660/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
+| Fashion | https://www.facebook.com/groups/1987790408035291/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
+| Women fashion | https://www.facebook.com/groups/493746292217823/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
 | Photography යාලුවෝ...📸 | https://www.facebook.com/groups/6903239186433333/ | later | |
 | Photography වලට කැමති අපි | https://www.facebook.com/groups/291298528781162/ | later | |
 | Photography ඉගෙන ගනිමු. | https://www.facebook.com/groups/amalprasad43/ | later | |
@@ -34,3 +34,4 @@ Status: `use` = share stories here, `later` = fine but use less often, `skip` = 
 
 ## Share log
 - 2026-12-30 history-of-miss-sri-lanka → Modeling and Photography Club, Model photography and MUA, Model Shoot (short caption); PHOTOGRAPHY AND MODELS, Trending Fashions Sri Lanka (long caption). Post had 12 shares before these.
+- 2026-12-31 maureen-hingert-miss-ceylon-to-hollywood → Creative Photographers Sri Lanka, FASHION HOUSE, Women fashion, Fashion (Sinhala group caption). 4 shares.
