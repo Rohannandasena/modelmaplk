@@ -4,7 +4,7 @@ Tick a topic when its draft is written: `- [x] Topic (draft 2027-01-06)`. Add ne
 
 - [x] The history of Miss Sri Lanka: from Miss Ceylon 1953 to today (draft 2026-12-30)
 - [x] Maureen Hingert: from Miss Ceylon to Hollywood (draft 2026-12-30)
-- [ ] Sri Lanka's two Mrs. World winners: Rosy Senanayake and Caroline Jurie
+- [x] Sri Lanka's two Mrs. World winners: Rosy Senanayake and Caroline Jurie (draft 2027-01-01, waiting for Rohan's photos)
 - [ ] Sri Lanka at Miss Universe, decade by decade
 - [ ] How Sri Lankan men's pageants grew: Mr World, Mister International, Manhunt
 - [ ] Sri Lanka at Miss World: 70 years of delegates
