@@ -40,9 +40,9 @@ Write `content/stories/si/<slug>.md` and `content/stories/ta/<slug>.md` (body on
 - Images: `node tools/fb_post.js <slug> si` and `node tools/fb_post.js <slug>`. Look at both: title not cut, faces visible.
 - Write `ops/facebook/<slug>.md` with a Sinhala caption and an English caption. People must get something to read on Facebook first, then the curious part. Caption shape:
   - Line 1: a hook that stops the scroll (a surprising number, a record, a "nobody expected" moment), with one emoji.
-  - Then 3 or 4 very short paragraphs (1 or 2 sentences each) that actually tell part of the story: names, years, what happened. Real facts from the story, so the post is worth reading on its own.
+  - Then 6 to 8 short paragraphs (1 or 2 sentences each) that tell a good part of the story on Facebook: who, when, where, what happened, a quote or a surprising detail. Real facts from the story, so the post is worth reading on its own and people feel they're already into it.
   - Stop before the ending. The last paragraph is a cliffhanger question the story answers (who, what happened next, which record), then `සම්පූර්ණ කතාව කියවන්න 👇` (Sinhala) or `Read the full story 👇` (English) and the link `https://modelmap.lk/stories/<slug>/`.
-  - Around 80 to 120 words. 2 or 3 emojis at most, up to 3 hashtags. No long dashes, no "I/we made", no clickbait that the story doesn't deliver.
+  - Around 150 to 220 words. 2 or 3 emojis at most, up to 3 hashtags. No long dashes, no "I/we made", no clickbait that the story doesn't deliver.
   - Also write a **group caption**: the same short paragraphs and cliffhanger, without the link line or hashtags (the shared post already carries the link).
 - Queue it: `ops/facebook/queue/<YYYY-MM-DD>-<slug>.json` with `{"message": "<Sinhala caption>", "image": "https://modelmap.lk/img/fb/<slug>-si.jpg", "link": "https://modelmap.lk/stories/<slug>/"}`. The GitHub Action posts it to the Page after the site deploys and moves it to `ops/facebook/posted/`.
 
