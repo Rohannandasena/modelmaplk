@@ -13,6 +13,13 @@ Status: `use` = share stories here, `later` = fine but use less often, `skip` = 
 | FASHION HOUSE | https://www.facebook.com/groups/1604789986462660/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
 | Fashion | https://www.facebook.com/groups/1987790408035291/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
 | Women fashion | https://www.facebook.com/groups/493746292217823/ | use | 2026-12-31 (maureen-hingert-miss-ceylon-to-hollywood) |
+| photo Shoots Sri Lanka (31K) | (search name in share box) | use | joined 2026-12-31 |
+| Photographers & Models Club Sri Lanka (11K) | (search name in share box) | use | joined 2026-12-31 |
+| Sri Lankan Photographers & Models (36K) | (search name in share box) | use | joined 2026-12-31 |
+| Models & Photographer Club. (29K) | (search name in share box) | use | joined 2026-12-31 |
+| Photography, Modeling & Advertising In Srilanka (P.M.A.S) (29K) | (search name in share box) | use | joined 2026-12-31 |
+| Ceylon Models (31K) | (search name in share box) | use | joined 2026-12-31 |
+| Freelance Modeling / Acting / UGC - Sri Lanka (10K) | (search name in share box) | needs Rohan: participant questions + rules not answered; may not allow posts yet | joined 2026-12-31 |
 | Photography යාලුවෝ...📸 | https://www.facebook.com/groups/6903239186433333/ | later | |
 | Photography වලට කැමති අපි | https://www.facebook.com/groups/291298528781162/ | later | |
 | Photography ඉගෙන ගනිමු. | https://www.facebook.com/groups/amalprasad43/ | later | |
@@ -35,3 +42,5 @@ Status: `use` = share stories here, `later` = fine but use less often, `skip` = 
 ## Share log
 - 2026-12-30 history-of-miss-sri-lanka → Modeling and Photography Club, Model photography and MUA, Model Shoot (short caption); PHOTOGRAPHY AND MODELS, Trending Fashions Sri Lanka (long caption). Post had 12 shares before these.
 - 2026-12-31 maureen-hingert-miss-ceylon-to-hollywood → Creative Photographers Sri Lanka, FASHION HOUSE, Women fashion, Fashion (Sinhala group caption). 4 shares.
+- 2026-12-31 joined as the Page: photo Shoots Sri Lanka, Photographers & Models Club Sri Lanka, Sri Lankan Photographers & Models, Models & Photographer Club., P.M.A.S, Ceylon Models, Freelance Modeling / Acting / UGC (questions skipped).
+- Next to join: Model Team lk (30K), Models And Photographers in Sri Lanka (3.4K), SRI LANKA MODELING (1.3K), Modeling Opportunities in Sri Lanka, Sri Lanka Modeling (8.4K).
