@@ -20,6 +20,35 @@ KEY = '475ef4e5-21b8-43ec-869b-23df940b0650'   # Web3Forms public access key (sa
 e = html.escape
 
 
+def _thumbs(t):
+    """In table cells, add a small photo next to any titleholder we have a photo for, and link the name."""
+    import re as _r
+    have = {c['slug']: c for c in globals().get('CROWNS', []) if c.get('photo')}
+    if not have:
+        return t
+    names = []
+    for c in have.values():
+        for n in [c['name']] + list(c.get('alt_names') or []):
+            names.append((n, c))
+    names.sort(key=lambda x: -len(x[0]))
+    def pic(c):
+        return (f'<img class="wth" src="/img/titleholders/th/{c["slug"]}.jpg" alt="{c["name"]}" '
+                f'width="36" height="36" loading="lazy" decoding="async">')
+    def cell(m):
+        inner = m.group(2)
+        if 'class="wth"' in inner:
+            return m.group(0)
+        lk = _r.search(r'<a href="/titleholders/([a-z0-9-]+)/">', inner)
+        if lk and lk.group(1) in have:
+            return m.group(1) + '<span class="wcell">' + pic(have[lk.group(1)]) + inner + '</span>' + m.group(3)
+        if '<a ' in inner:
+            return m.group(0)
+        for n, c in names:
+            if inner.startswith(n):
+                return (m.group(1) + '<span class="wcell">' + pic(c) + f'<a href="/titleholders/{c["slug"]}/">{n}</a>' + inner[len(n):] + '</span>' + m.group(3))
+        return m.group(0)
+    return _r.sub(r'(<span class="tv">)(.*?)(</span></td>)', cell, t, flags=_r.S)
+
 def _tables(html):
     """Wrap tables in a card and label each cell with its column, so phones can stack rows."""
     import re as _r
@@ -35,6 +64,7 @@ def _tables(html):
             row = _r.sub(r'<td([^>]*)>', cell, rm.group(0))
             return _r.sub(r'(<td[^>]*>)(.*?)(</td>)', lambda m: m.group(1) + '<span class="tv">' + m.group(2) + '</span>' + m.group(3), row, flags=_r.S)
         t = _r.sub(r'<tr>.*?</tr>', row, t, flags=_r.S)
+        t = _thumbs(t)
         kv = len(heads) == 2 and not any(heads)
         cls = ['t-kv' if kv else 't-stack'] + (['tw'] if any(h.lower() == 'winner' for h in heads) else [])
         return '<div class="tbl table-scroll"><table class="' + ' '.join(cls) + '">' + t[len('<table>'):] + '</div>'
