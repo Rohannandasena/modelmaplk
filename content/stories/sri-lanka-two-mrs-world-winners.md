@@ -4,14 +4,14 @@ summary: Sri Lanka won the very first Mrs. World in 1984. It took 35 years to wi
 description: Sri Lanka's Mrs. World winners: Rosy Senanayake in 1984 and Caroline Jurie in 2019, plus the runners-up who came close since. With sources.
 published: 2027-01-01
 updated: 2027-01-01
-people: ishadi-amanda, sabina-yousaf, nishadi-ekanayake
+people: rosy-senanayake, caroline-jurie, ishadi-amanda, sabina-yousaf
 facts: First crown=Rosy Senanayake, 1984 | Second crown=Caroline Jurie, 2019 | Gap=35 years | Closest since=1st runner-up, 2024 edition
-draft: true
+draft: false
 ---
 
 In 1984, a brand new pageant for married women held its first final in Australia. The very first winner was from Sri Lanka.
 
-Her name was Rosy Senanayake. Sri Lanka would wait 35 years for a second crown. When it finally came, it lasted less than a year and a half.
+Her name was [Rosy Senanayake](/titleholders/rosy-senanayake/). Sri Lanka would wait 35 years for a second crown. When it finally came, it lasted less than a year and a half.
 
 ## Who won the very first Mrs. World?
 
@@ -31,7 +31,7 @@ In March 2018 she took office as the first female Mayor of Colombo, Ada Derana r
 
 ## How did the second crown come home?
 
-On 6 December 2019, at the final in Las Vegas, Caroline Jurie was crowned Mrs. World 2020. There were 51 entrants, Ada Derana reported. Ireland and the US Virgin Islands were the runners-up.
+On 6 December 2019, at the final in Las Vegas, [Caroline Jurie](/titleholders/caroline-jurie/) was crowned Mrs. World 2020. There were 51 entrants, Ada Derana reported. Ireland and the US Virgin Islands were the runners-up.
 
 The Sunday Observer said she was 27, from Kandana, a mother of one and an old girl of St. Sebastian Girls' School. She was working in sales in Dubai. She had no sponsor, and told the paper, "I didn't have money at all, but the determination carried me to victory."
 
